@@ -21,7 +21,7 @@ def load_reference(path):
     return ref
 
 
-def score_pose(live, kf, lenient=1.5, tol_scale=1.0):
+def score_pose(live, kf, lenient=1.5, tol_scale=1.0, skip=None):
     """
     z = |live - target| / tolerance for each joint.
       - critical joints (weight 1) must have z <= 1
@@ -32,7 +32,10 @@ def score_pose(live, kf, lenient=1.5, tol_scale=1.0):
     joint, so score >= 70 exactly when the pose matches.
     """
     tgt, tol, w = kf["target"], kf["tol"] * tol_scale, kf["weight"]
-    judged = (w > 0) & ~np.isnan(tgt) & ~np.isnan(tol)
+    judged_all = (w > 0) & ~np.isnan(tgt) & ~np.isnan(tol)
+    # `skip`: joints the camera has not been able to see for a while. They are left out of the verdict so a
+    # hidden joint can never block progress, but we still require >= 3 other joints to be checked.
+    judged = judged_all & ~(np.zeros(len(tgt), bool) if skip is None else skip)
     seen = judged & ~np.isnan(live)
     unseen = judged & np.isnan(live) & (w >= 1)
     z = np.full(len(tgt), np.nan)
@@ -43,7 +46,7 @@ def score_pose(live, kf, lenient=1.5, tol_scale=1.0):
         ze = z / limit
         pts = np.where(ze <= 1, 100 - 30 * ze, np.clip(70 * (3 - ze) / 2, 0, 70))
     score = float(pts[seen].min()) if seen.any() else 0.0
-    need = min(3, int(judged.sum()))
+    need = min(3, int(judged_all.sum()))
     matched = bool(need > 0 and seen.sum() >= need and not bad.any() and not unseen.any())
     return {"z": z, "bad": np.flatnonzero(bad), "unseen": np.flatnonzero(unseen),
             "score": score, "matched": matched}

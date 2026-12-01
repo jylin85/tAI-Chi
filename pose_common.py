@@ -17,9 +17,10 @@ MODEL_URL = (
 )
 
 
-def create_landmarker(variant="lite", mode="video"):
-    """variant: 'lite' (fast, live use), 'full' or 'heavy' (more accurate, offline).
-    mode: 'video' (temporal tracking, increasing timestamps) or 'image' (independent frames)."""
+def create_landmarker(variant="lite", mode="video", conf=0.5):
+    """variant: 'lite' (fastest, least accurate), 'full' (good default for live use), 'heavy' (most accurate).
+    mode: 'video' (temporal tracking, increasing timestamps) or 'image' (independent frames).
+    conf: min confidence for pose detection / pose presence / tracking (lower = holds on to a pose longer)."""
     path = f"pose_landmarker_{variant}.task"
     if not os.path.exists(path):
         print(f"Downloading {variant} pose model...")
@@ -28,6 +29,9 @@ def create_landmarker(variant="lite", mode="video"):
         base_options=mp_python.BaseOptions(model_asset_path=path),
         running_mode=vision.RunningMode.IMAGE if mode == "image" else vision.RunningMode.VIDEO,
         num_poses=1,
+        min_pose_detection_confidence=conf,
+        min_pose_presence_confidence=conf,
+        min_tracking_confidence=conf,
     )
     return vision.PoseLandmarker.create_from_options(options)
 

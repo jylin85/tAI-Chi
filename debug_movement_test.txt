@@ -1,0 +1,24 @@
+MOVEMENT TEST: 341 frames over 20.0 s (17 fps)
+pose NOT found in 4.1% of frames
+joint       %vis<0.3  %held  %LOST   jumps  p95 step raw  smoothed
+L_elbow           0%     0%     4%       0           5.9       4.1
+R_elbow           0%     0%     4%       0           7.0       4.3
+L_shoulder        0%     0%     4%       0           5.8       4.4
+R_shoulder        0%     0%     4%       0           6.7       4.7
+L_hip             0%     0%     4%       0           2.9       1.5
+R_hip             0%     0%     4%       0           2.9       1.7
+L_knee            0%     0%     4%       0           1.8       1.1
+R_knee            0%     0%     4%       0           2.5       1.4
+landmark    mean vis  mean y  %y>0.95   (y: 0=top edge, 1=bottom edge)
+ 0 nose         1.00    0.13       0%
+11 L_shoulder     1.00    0.20       0%
+12 R_shoulder     1.00    0.21       0%
+23 L_hip        1.00    0.48       0%
+24 R_hip        1.00    0.48       0%
+25 L_knee       0.99    0.68       0%
+26 R_knee       0.99    0.68       0%
+27 L_ankle      0.98    0.88       2%
+28 R_ankle      0.98    0.88       0%
+ -> Framing looks fine (ankles confident and inside the frame).
+READING IT:
+ - Few dropouts or spikes. If angles still feel wrong, the issue is systematic bias (e.g. feet/knees), not noise.

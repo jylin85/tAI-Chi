@@ -365,7 +365,7 @@
    "sub_name": "Hands hold a big ball",
    "hold_s": 0.25,
    "instruction": "Move your hands to the right as you pivot right on your left foot. Imagine you start to hold a ball, your left hand supporting the bottom and your right hand supporting the top.",
-   "key_points": "Maintain your posture. Weight should be mostly on the left. Arms should be curved.",
+   "key_points": "Maintain your posture. Weight should be mostly on the left. Arms should be curved. Left hand should be by hip and right hand roughly at chest level.",
    "mistakes": "Hands too close together. Right should be around pelvis level and left at heart level.",
    "target": [
     null,
@@ -446,10 +446,10 @@
    "index": 4,
    "movement_no": 3,
    "movement_name": "Ward Off Left",
-   "sub_name": "Ward off left",
+   "sub_name": "",
    "hold_s": 0.25,
-   "instruction": "Shift your weight to the right. Your right hand, palm down, comes down to your hips and your left hand, palm up, rises up to heart level. Step up with your left foot and shift your weight to your left.",
-   "key_points": "Weight should be mostly on your left. Arms should be curved. Right hand at hips and left hand at heart level.",
+   "instruction": "Shift your weight to the right and move up your left foot to your right. Your right hand, palm down, comes down to your hips and your left hand, palm up, rises up to heart level. Step up and slightly to the left with your left foot and shift your weight to your left.",
+   "key_points": "Weight should be mostly on your right. Arms should be curved. Right hand at hips and left hand at heart level.",
    "mistakes": "Hands in the wrong place (too high, too low, too far back), feet not wide enough apart",
    "target": [
     125.2,
@@ -554,68 +554,13 @@
    ]
   },
   {
-   "id": "M04.0",
-   "index": 5,
-   "movement_no": 4,
-   "movement_name": "Grasp the Bird's tail",
-   "sub_name": "Transition to ward off right",
-   "hold_s": 0.25,
-   "instruction": "Both hands turn over as you turn clockwise, pivoting on your left foot. Right foot steps in as your pivot right.",
-   "key_points": "Maintain your posture and your left side holds most of the weight here",
-   "mistakes": "",
-   "target": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "tol": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "cues": [],
-   "thumbnail": null,
-   "thumbnail_flip": false,
-   "sources": []
-  },
-  {
    "id": "M04.1",
-   "index": 6,
+   "index": 5,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Ward off right",
    "hold_s": 0.6,
-   "instruction": "Step forward with your right foot and your shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up.",
+   "instruction": "Step forward with your right foot and shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up. Left palm next to right elbow.",
    "key_points": "Make sure you are facing northeast relative to where you started (starting direction is north).",
    "mistakes": "",
    "target": [
@@ -722,12 +667,12 @@
   },
   {
    "id": "M04.2",
-   "index": 7,
+   "index": 6,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Roll back",
    "hold_s": 0.25,
-   "instruction": "Hands come back to your waist as your right hand turns over.",
+   "instruction": "Hands come back to your lower left waist as they hands turn over. Start shifting your weight back.",
    "key_points": "Your weight shifts left as your hands move back.",
    "mistakes": "",
    "target": [
@@ -834,7 +779,7 @@
   },
   {
    "id": "M04.3",
-   "index": 8,
+   "index": 7,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Press",
@@ -946,7 +891,7 @@
   },
   {
    "id": "M04.4",
-   "index": 9,
+   "index": 8,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Push",
@@ -1058,12 +1003,12 @@
   },
   {
    "id": "M05.1",
-   "index": 10,
+   "index": 9,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "Hands sweep across",
    "hold_s": 0.25,
-   "instruction": "Separate your hands, making sure your palms are turned downwards and keeping them at shoulder level. Keep your hands extended. Pivot counterclockwise until you are facing west",
+   "instruction": "Separate your hands, making sure your palms are turned downwards, keeping them at shoulder level. Keep your hands extended. Pivot counterclockwise until you are facing west.",
    "key_points": "Keep your arms extended and your palms down.",
    "mistakes": "",
    "target": [
@@ -1128,7 +1073,7 @@
   },
   {
    "id": "M05.2",
-   "index": 11,
+   "index": 10,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "Right hand forms a downward beak shape",
@@ -1212,12 +1157,12 @@
   },
   {
    "id": "M05.3",
-   "index": 12,
+   "index": 11,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "Left hand extends outwards",
    "hold_s": 0.6,
-   "instruction": "Left hand, bladed, extends west",
+   "instruction": "Left hand, bladed, extends west. Turn your left palm so that it is angled towards your right corner.",
    "key_points": "Lead with your hand's pisaform.",
    "mistakes": "Make sure your right arm is slightly behind the shoulder",
    "target": [
@@ -1324,7 +1269,7 @@
   },
   {
    "id": "M06.1",
-   "index": 13,
+   "index": 12,
    "movement_no": 6,
    "movement_name": "Step Forward and Raise Hands",
    "sub_name": "Hands come down",
@@ -1394,12 +1339,12 @@
   },
   {
    "id": "M06.2",
-   "index": 14,
+   "index": 13,
    "movement_no": 6,
    "movement_name": "Step Forward and Raise Hands",
    "sub_name": "Hands come back up, right foot now in front",
    "hold_s": 0.6,
-   "instruction": "Align your right hand so that it is angled away from you at chest level. Move your left towards your heart. Your right foot steps forward.",
+   "instruction": "Align your right hand so that it is angled away from you at shoulder level. Your palm should be facing your left corner. Move your left towards your heart. Your right foot steps forward.",
    "key_points": "Your heels should be between each other, on the same line. Your right heel should be directly in front of your left.",
    "mistakes": "Fingers straight",
    "target": [
@@ -1492,7 +1437,7 @@
   },
   {
    "id": "M07.1",
-   "index": 15,
+   "index": 14,
    "movement_no": 7,
    "movement_name": "White Crane Spreads Wings",
    "sub_name": "Shoulder strike",
@@ -1547,12 +1492,12 @@
   },
   {
    "id": "M07.2",
-   "index": 16,
+   "index": 15,
    "movement_no": 7,
    "movement_name": "White Crane Spreads Wings",
    "sub_name": "Right hand above head, left hand by hip",
    "hold_s": 0.6,
-   "instruction": "Raise your right hand above your head, and lower your left hand so that it is by your left hip",
+   "instruction": "Raise your right hand above your head, like you're asking a question in class, and lower your left hand so that it is by your left hip",
    "key_points": "Most of your weight should be on the right foot. Your left foot should barely be touching the ground; only the ball of your foot should be in contact. You should be in an empty stance",
    "mistakes": "If you feel off balance, shift a bit of weight on to your front foot.",
    "target": [
@@ -1659,7 +1604,7 @@
   },
   {
    "id": "M08.1",
-   "index": 17,
+   "index": 16,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "Right hand comes down",
@@ -1729,7 +1674,7 @@
   },
   {
    "id": "M08.2",
-   "index": 18,
+   "index": 17,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "Left hand goes up, comes down, and right hand brushes right knee simultaneously",
@@ -1799,7 +1744,7 @@
   },
   {
    "id": "M08.3",
-   "index": 19,
+   "index": 18,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "Left Brush Knee and right hand moves by right ear. Left foot steps up",
@@ -1911,7 +1856,7 @@
   },
   {
    "id": "M09.1",
-   "index": 20,
+   "index": 19,
    "movement_no": 9,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Step up with right foot",
@@ -1966,7 +1911,7 @@
   },
   {
    "id": "M09.2",
-   "index": 21,
+   "index": 20,
    "movement_no": 9,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Hands come up while stepping up with left foot",
@@ -2078,7 +2023,7 @@
   },
   {
    "id": "M010.2",
-   "index": 22,
+   "index": 21,
    "movement_no": 10,
    "movement_name": "Left Brush Knee and Push 1",
    "sub_name": "Left hand brushes knee and right hand moves by right ear and extends forward",
@@ -2190,7 +2135,7 @@
   },
   {
    "id": "M011.1",
-   "index": 23,
+   "index": 22,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
    "sub_name": "Left foot pivots counterclockwise",
@@ -2260,7 +2205,7 @@
   },
   {
    "id": "M011.2",
-   "index": 24,
+   "index": 23,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
    "sub_name": "Left hand moves back to left ear while right foot steps up and right hand brushes right knee",
@@ -2330,7 +2275,7 @@
   },
   {
    "id": "M011.3",
-   "index": 25,
+   "index": 24,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
    "sub_name": "Left hand extends outwards while right foot steps up again",
@@ -2442,7 +2387,7 @@
   },
   {
    "id": "M012.1",
-   "index": 26,
+   "index": 25,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
    "sub_name": "Right foot pivots counterclockwise",
@@ -2512,7 +2457,7 @@
   },
   {
    "id": "M012.2",
-   "index": 27,
+   "index": 26,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
    "sub_name": "Right hand moves back to right ear while left foot steps up and left hand brushes left knee",
@@ -2582,7 +2527,7 @@
   },
   {
    "id": "M012.3",
-   "index": 28,
+   "index": 27,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
    "sub_name": "Right hand extends outwards while left foot steps up again",
@@ -2694,7 +2639,7 @@
   },
   {
    "id": "M013.1",
-   "index": 29,
+   "index": 28,
    "movement_no": 13,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Step up with right foot",
@@ -2749,7 +2694,7 @@
   },
   {
    "id": "M013.2",
-   "index": 30,
+   "index": 29,
    "movement_no": 13,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Hands come up while stepping up with left foot",
@@ -2861,7 +2806,7 @@
   },
   {
    "id": "M014.1",
-   "index": 31,
+   "index": 30,
    "movement_no": 14,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "Left Brush Knee and right hand moves by right ear",
@@ -2973,7 +2918,7 @@
   },
   {
    "id": "M015.1",
-   "index": 32,
+   "index": 31,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
    "sub_name": "Left foot pivots counterclockwise, hands shift left",
@@ -3085,7 +3030,7 @@
   },
   {
    "id": "M015.2",
-   "index": 33,
+   "index": 32,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
    "sub_name": "Right foot kicks the ground, left hand brushes left knee",
@@ -3183,7 +3128,7 @@
   },
   {
    "id": "M015.3",
-   "index": 34,
+   "index": 33,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
    "sub_name": "Left hand blocks",
@@ -3295,7 +3240,7 @@
   },
   {
    "id": "M015.4",
-   "index": 35,
+   "index": 34,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
    "sub_name": "Right hand punches, right foot steps up",
@@ -3407,7 +3352,7 @@
   },
   {
    "id": "M016.1",
-   "index": 36,
+   "index": 35,
    "movement_no": 16,
    "movement_name": "Apparent Close Up, Push",
    "sub_name": "Right hand moves back and left hand brushes bottom of wrist",
@@ -3519,7 +3464,7 @@
   },
   {
    "id": "M016.2",
-   "index": 37,
+   "index": 36,
    "movement_no": 16,
    "movement_name": "Apparent Close Up, Push",
    "sub_name": "Both hands push",
@@ -3631,7 +3576,7 @@
   },
   {
    "id": "M017.1",
-   "index": 38,
+   "index": 37,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Both hands turn 90 degrees and both feet turn roughly 90 degrees",
@@ -3715,7 +3660,7 @@
   },
   {
    "id": "M017.2",
-   "index": 39,
+   "index": 38,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Hands cross",
@@ -3827,7 +3772,7 @@
   },
   {
    "id": "M017.3",
-   "index": 40,
+   "index": 39,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Hands go to the side and then go down",

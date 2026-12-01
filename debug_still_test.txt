@@ -1,0 +1,26 @@
+STILL TEST: 104 frames over 6.0 s (17 fps)
+pose NOT found in 19.2% of frames
+joint        mean vis  %vis<0.3  raw std smooth std  avail%
+L_elbow          0.60        8%    19.0d      11.3d     87%
+R_elbow          0.62        4%     9.8d      10.8d     90%
+L_shoulder       0.67       10%    14.1d      13.2d     86%
+R_shoulder       0.62       11%    13.2d      10.7d     86%
+L_hip            0.30       63%    24.8d       6.7d     63%
+R_hip            0.23       83%    28.6d       2.7d     37%
+L_knee           0.09       98%    21.0d       0.7d      2%
+R_knee           0.08       99%    25.9d        n/a      1%
+landmark    mean vis  mean y  %y>0.95   (y: 0=top edge, 1=bottom edge)
+ 0 nose         0.99    0.44       0%
+11 L_shoulder     1.00    0.54       0%
+12 R_shoulder     1.00    0.56       0%
+23 L_hip        0.70    0.90      65%
+24 R_hip        0.71    0.90      67%
+25 L_knee       0.30    1.17      87%
+26 R_knee       0.23    1.18      89%
+27 L_ankle      0.09    1.42     100%
+28 R_ankle      0.08    1.43     100%
+ -> FEET ARE AT/BELOW THE BOTTOM EDGE: step back and/or lower the camera until head AND feet are in frame.
+READING IT:
+ - MediaPipe loses you entirely: more light, step closer/farther, higher camera resolution.
+ - Some joints often fall below the visibility threshold (see framing lines above).
+ - Raw jitter up to 29 deg while standing still: use --model full/heavy and keep smoothing on.
