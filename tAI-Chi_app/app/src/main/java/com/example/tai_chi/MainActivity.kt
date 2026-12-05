@@ -1,6 +1,16 @@
 package com.example.tai_chi
 
 import android.Manifest
+import com.example.poseengine.Severity
+import com.example.poseengine.FeedbackRole
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.activity.compose.BackHandler
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
 import android.os.Build
@@ -27,6 +37,10 @@ import androidx.camera.view.PreviewView
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -49,12 +63,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -132,17 +148,27 @@ private fun TaiChiCameraScreen() {
         mutableStateListOf(
             PoseFeedback(
                 "Ready to practice",
-                "Stand far enough back for your whole body to fit in the frame."
+                "Stand far enough back for your whole body to fit in the frame.",
+                role = FeedbackRole.STATUS
             )
         )
     }
     // The reference picture comes straight from the engine (not from the per-frame feedback), and the
     // last one received is kept, so it stays on screen whether or not a person is detected.
     var pinnedReference by remember { mutableStateOf<ReferenceImage?>(null) }
+    // Width / height of the upright camera image (4:3 on most tablets, but e.g. 3:4 on the emulator), so the
+    // camera pane can take exactly that shape instead of showing black bars.
+    var cameraAspect by remember { mutableFloatStateOf(4f / 3f) }
     val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
     val engine: PoseFeedbackEngine = remember { MediaPipePoseFeedbackEngine(context, tolScale = 1.3) }
 
     val imu = remember { ImuClient(context) }
+
+    // Walkthrough: shown automatically the first time, and again from the Help button.
+    val tutorialAnchors = remember { TutorialAnchors() }
+    val firstRun = remember { !TutorialPrefs.seen(context) }
+    var showTutorial by rememberSaveable { mutableStateOf(firstRun) }
+    var showDetails by rememberSaveable { mutableStateOf(false) }
 
     // Session recording (training data). Files go to the app's folder on the tablet; see RECORDINGS.md.
     val recorder = remember {
@@ -220,142 +246,164 @@ private fun TaiChiCameraScreen() {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        AndroidView(
-            modifier = Modifier.fillMaxSize(),
-            factory = { ctx ->
-                PreviewView(ctx).apply {
-                    scaleType = PreviewView.ScaleType.FILL_CENTER
-                    implementationMode = PreviewView.ImplementationMode.PERFORMANCE
-                    val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
-                    cameraProviderFuture.addListener({
-                        val provider = cameraProviderFuture.get()
-                        val preview = Preview.Builder().build().also {
-                            it.surfaceProvider = surfaceProvider
-                        }
-                        val analysis = ImageAnalysis.Builder()
-                            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                            // RGBA frames convert to a Bitmap cheaply, which is what the pose detector reads.
-                            .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
-                            .build()
-                        analysis.setAnalyzer(cameraExecutor) { image ->
-                            val receivedNs = SystemClock.elapsedRealtimeNanos()
-                            try {
-                                val latest = engine.analyze(image)
-                                val frame = engine.lastFrame()
-                                recorder.frame(receivedNs, frame)
-                                // One buzz on both wristbands when a pose has been held correctly.
-                                if (frame?.posePassed == true) {
-                                    imu.vibrate(ImuClient.HapticPattern.POSE_PASSED)
-                                    recorder.haptic(SystemClock.elapsedRealtimeNanos(), ImuClient.HapticPattern.POSE_PASSED.code)
-                                }
-                                val reference = engine.currentReference()
-                                activity.runOnUiThread {
-                                    if (reference != null) pinnedReference = reference
-                                    feedback.clear()
-                                    feedback.addAll(latest)
-                                }
-                            } catch (e: Exception) {
-                                activity.runOnUiThread {
-                                    if (feedback.none { it.title == "Detector error" }) {
-                                        feedback.add(
-                                            PoseFeedback(
-                                                "Detector error",
-                                                "The pose engine could not process this frame: ${e.message ?: e.javaClass.simpleName}",
-                                                com.example.poseengine.Severity.WARNING
-                                            )
-                                        )
-                                    }
-                                }
-                            } finally {
-                                image.close()
-                            }
-                        }
-                        // Video for recorded sessions. Mirrored like the preview, so it looks like what the
-                        // performer saw. No audio.
-                        val video = VideoCapture.Builder(
-                            Recorder.Builder().setQualitySelector(
-                                QualitySelector.from(Quality.HD, FallbackStrategy.lowerQualityOrHigherThan(Quality.SD))
-                            ).build()
-                        ).setMirrorMode(MirrorMode.MIRROR_MODE_ON_FRONT_ONLY).build()
-                        try {
-                            provider.unbindAll()
-                            try {
-                                provider.bindToLifecycle(activity, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis, video)
-                                videoCapture = video
-                            } catch (_: Exception) {
-                                // Some cameras cannot run preview, analysis and video at once: keep coaching,
-                                // record data without video.
-                                provider.unbindAll()
-                                provider.bindToLifecycle(activity, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
-                                videoCapture = null
-                            }
-                        } catch (_: Exception) {
-                            activity.runOnUiThread {
-                                feedback.clear()
-                                feedback.add(
-                                    PoseFeedback(
-                                        "Camera unavailable",
-                                        "Could not start the front camera on this device."
-                                    )
-                                )
-                            }
-                        }
-                    }, ContextCompat.getMainExecutor(ctx))
-                }
-            }
-        )
+    val status = feedback.firstOrNull { it.role == FeedbackRole.STATUS }
 
-        // A translucent, vertically scrolling rail overlays the camera feed.
-        Column(
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .fillMaxHeight()
-                .fillMaxWidth(0.34f)
-                .background(Color(0xD9101713))
-                .systemBarsPadding()   // Android 15 draws apps edge to edge: keep clear of the system bars
-                .padding(horizontal = 16.dp, vertical = 18.dp)
-        ) {
-            Text(
-                "TAI CHI",
-                color = Color.White,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold
-            )
-            Text(
-                "FORM FEEDBACK",
-                color = Color(0xFFB8D9C3),
-                fontSize = 14.sp,
-                letterSpacing = 1.sp,
-                modifier = Modifier.padding(top = 3.dp, bottom = 14.dp)
-            )
-            Row(Modifier.fillMaxWidth()) {
-                TextButton(onClick = { engine.previous() }, modifier = Modifier.weight(1f)) {
-                    Text("Prev", color = Color(0xFFB8D9C3), fontSize = 16.sp)
-                }
-                TextButton(onClick = { engine.restart() }, modifier = Modifier.weight(1f)) {
-                    Text("Restart", color = Color(0xFFB8D9C3), fontSize = 16.sp)
-                }
-                TextButton(onClick = { engine.next() }, modifier = Modifier.weight(1f)) {
-                    Text("Skip", color = Color(0xFFB8D9C3), fontSize = 16.sp)
+    Box(Modifier.fillMaxSize().background(Color.Black)) {
+        // Laid out to be read from where the student stands, 2-3 m away: one big message line on top, the pose
+        // to copy and the camera view side by side as large as the screen allows, and a slim control bar.
+        // Everything meant to be read up close (instructions, IMU readings, recording) is in the Details panel.
+        Column(Modifier.fillMaxSize().systemBarsPadding()) {
+            MessageBar(feedback, Modifier.fillMaxWidth().height(128.dp).padding(horizontal = 16.dp, vertical = 8.dp))
+            Row(
+                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Each pane's width is in proportion to its picture's shape, so both pictures end up the same
+                // height and fill their panes with no black bars.
+                val referenceAspect = pinnedReference?.bitmap?.let { it.width.toFloat() / it.height } ?: (4f / 3f)
+                ReferencePane(
+                    pinnedReference,
+                    referenceAspect,
+                    Modifier.weight(referenceAspect).fillMaxHeight().tutorialAnchor(tutorialAnchors, TutorialTarget.REFERENCE)
+                )
+                Column(Modifier.weight(cameraAspect).fillMaxHeight()) {
+                    PaneLabel(
+                        "YOU",
+                        statusLine(status),
+                        statusColor(status),
+                        Modifier.tutorialAnchor(tutorialAnchors, TutorialTarget.FEEDBACK)
+                    )
+                    // The camera shows its whole image (FIT, not FILL: filling cropped off the top and bottom,
+                    // so users stood further back than the detector needs to see their feet).
+                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        AndroidView(
+                            modifier = Modifier.aspectRatio(cameraAspect).clip(RoundedCornerShape(10.dp)).background(Color(0xFF101713)),
+                            factory = { ctx ->
+                                PreviewView(ctx).apply {
+                                    scaleType = PreviewView.ScaleType.FIT_CENTER
+                                    implementationMode = PreviewView.ImplementationMode.PERFORMANCE
+                                    val cameraProviderFuture = ProcessCameraProvider.getInstance(ctx)
+                                    cameraProviderFuture.addListener({
+                                        val provider = cameraProviderFuture.get()
+                                        val preview = Preview.Builder().build().also {
+                                            it.surfaceProvider = surfaceProvider
+                                        }
+                                        val analysis = ImageAnalysis.Builder()
+                                            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                                            // RGBA frames convert to a Bitmap cheaply, which is what the pose detector reads.
+                                            .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888)
+                                            .build()
+                                        analysis.setAnalyzer(cameraExecutor) { image ->
+                                            val receivedNs = SystemClock.elapsedRealtimeNanos()
+                                            val upright = image.imageInfo.rotationDegrees % 180 == 0
+                                            val aspect = if (upright) image.width.toFloat() / image.height
+                                                else image.height.toFloat() / image.width
+                                            try {
+                                                val latest = engine.analyze(image)
+                                                val frame = engine.lastFrame()
+                                                recorder.frame(receivedNs, frame)
+                                                // One buzz on both wristbands when a pose has been held correctly.
+                                                if (frame?.posePassed == true) {
+                                                    imu.vibrate(ImuClient.HapticPattern.POSE_PASSED)
+                                                    recorder.haptic(SystemClock.elapsedRealtimeNanos(), ImuClient.HapticPattern.POSE_PASSED.code)
+                                                }
+                                                val reference = engine.currentReference()
+                                                activity.runOnUiThread {
+                                                    if (cameraAspect != aspect) cameraAspect = aspect
+                                                    if (reference != null) pinnedReference = reference
+                                                    feedback.clear()
+                                                    feedback.addAll(latest)
+                                                }
+                                            } catch (e: Exception) {
+                                                activity.runOnUiThread {
+                                                    if (feedback.none { it.title == "Detector error" }) {
+                                                        feedback.add(
+                                                            PoseFeedback(
+                                                                "Detector error",
+                                                                "The pose engine could not process this frame: ${e.message ?: e.javaClass.simpleName}",
+                                                                com.example.poseengine.Severity.WARNING
+                                                            )
+                                                        )
+                                                    }
+                                                }
+                                            } finally {
+                                                image.close()
+                                            }
+                                        }
+                                        // Video for recorded sessions. Mirrored like the preview, so it looks like what the
+                                        // performer saw. No audio.
+                                        val video = VideoCapture.Builder(
+                                            Recorder.Builder().setQualitySelector(
+                                                QualitySelector.from(Quality.HD, FallbackStrategy.lowerQualityOrHigherThan(Quality.SD))
+                                            ).build()
+                                        ).setMirrorMode(MirrorMode.MIRROR_MODE_ON_FRONT_ONLY).build()
+                                        try {
+                                            provider.unbindAll()
+                                            try {
+                                                provider.bindToLifecycle(activity, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis, video)
+                                                videoCapture = video
+                                            } catch (_: Exception) {
+                                                // Some cameras cannot run preview, analysis and video at once: keep coaching,
+                                                // record data without video.
+                                                provider.unbindAll()
+                                                provider.bindToLifecycle(activity, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
+                                                videoCapture = null
+                                            }
+                                        } catch (_: Exception) {
+                                            activity.runOnUiThread {
+                                                feedback.clear()
+                                                feedback.add(
+                                                    PoseFeedback(
+                                                        "Camera unavailable",
+                                                        "Could not start the front camera on this device.",
+                                                        com.example.poseengine.Severity.WARNING
+                                                    )
+                                                )
+                                            }
+                                        }
+                                    }, ContextCompat.getMainExecutor(ctx))
+                                }
+                            }
+                        )
+                    }
                 }
             }
-            RecordControls(
-                recording = session != null,
-                elapsedNs = session?.let { nowNs - it.startedNs } ?: 0L,
-                hasVideo = videoCapture != null,
-                message = recordMessage,
-                onRecord = { showRecordDialog = true },
-                onStop = { stopRecording() },
+            // How to do the pose, across the full width under both pictures.
+            Text(
+                pinnedReference?.instruction.orEmpty(),
+                color = Color(0xFFF2F5F2),
+                fontSize = 22.sp,
+                lineHeight = 28.sp,
+                minLines = 2,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp)
+                    .tutorialAnchor(tutorialAnchors, TutorialTarget.INSTRUCTION)
             )
-            ReferencePicture(pinnedReference)
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(feedback.filter { !it.isAdjustment() }) { item ->
-                    FeedbackCard(item)
-                }
+            BottomBar(
+                onPrev = { engine.previous() },
+                onRestart = { engine.restart() },
+                onSkip = { engine.next() },
+                onHelp = { showTutorial = true },
+                onDetails = { showDetails = true },
+                imuLeft = imu.left.value,
+                imuRight = imu.right.value,
+                recordingNs = session?.let { nowNs - it.startedNs },
+                anchors = tutorialAnchors,
+            )
+        }
+
+        if (showDetails) {
+            DetailsPanel(feedback = feedback, imu = imu, onClose = { showDetails = false }) {
+                RecordControls(
+                    recording = session != null,
+                    elapsedNs = session?.let { nowNs - it.startedNs } ?: 0L,
+                    hasVideo = videoCapture != null,
+                    message = recordMessage,
+                    onRecord = { showRecordDialog = true },
+                    onStop = { stopRecording() },
+                )
             }
         }
 
@@ -366,37 +414,15 @@ private fun TaiChiCameraScreen() {
             )
         }
 
-        // Live accelerometer / gyroscope readings from the two IMU boards, bottom left beside the rail.
-        ImuPanel(
-            imu = imu,
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .fillMaxWidth(0.66f)
-                .navigationBarsPadding()
-                .padding(12.dp)
-        )
-
-        // Corrections the user needs to make right now get their own large banner across the top,
-        // beside the side rail, so they are readable from a distance.
-        val adjustments = feedback.filter { it.isAdjustment() }
-        if (adjustments.isNotEmpty()) {
-            AdjustmentsPanel(
-                adjustments = adjustments,
-                modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .fillMaxWidth(0.66f)
-                    .statusBarsPadding()
-                    .padding(12.dp)
-            )
+        // Drawn last so it covers everything else.
+        if (showTutorial) {
+            TutorialOverlay(tutorialAnchors) {
+                showTutorial = false
+                TutorialPrefs.markSeen(context)
+                // The coach keeps running behind the tour; after the first-run tour, start from pose 1.
+                if (firstRun) engine.restart()
+            }
         }
-    }
-}
-
-@Composable
-private fun ImuPanel(imu: ImuClient, modifier: Modifier = Modifier) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        ImuCard("LEFT IMU", imu.left.value, Modifier.weight(1f))
-        ImuCard("RIGHT IMU", imu.right.value, Modifier.weight(1f))
     }
 }
 
@@ -493,35 +519,6 @@ private fun PoseFeedback.isAdjustment() =
     severity == com.example.poseengine.Severity.TIP || severity == com.example.poseengine.Severity.WARNING
 
 @Composable
-private fun AdjustmentsPanel(adjustments: List<PoseFeedback>, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .background(Color(0xE6101713), RoundedCornerShape(14.dp))
-            .padding(horizontal = 18.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        Text(
-            "ADJUST",
-            color = Color(0xFFFFD27A),
-            fontSize = 16.sp,
-            letterSpacing = 2.sp,
-            fontWeight = FontWeight.Bold
-        )
-        adjustments.take(3).forEach { item ->
-            val color = if (item.severity == com.example.poseengine.Severity.WARNING)
-                Color(0xFFFF9188) else Color.White
-            Text(
-                item.detail,
-                color = color,
-                fontSize = 30.sp,
-                lineHeight = 36.sp,
-                fontWeight = FontWeight.Bold
-            )
-        }
-    }
-}
-
-@Composable
 private fun FeedbackCard(item: PoseFeedback) {
     val accent = when (item.severity) {
         com.example.poseengine.Severity.GOOD -> Color(0xFF78D6A1)
@@ -551,34 +548,223 @@ private fun FeedbackCard(item: PoseFeedback) {
     }
 }
 
-/** The pose to copy, pinned above the scrolling feedback so it is always visible. */
+/** Two-line heading above each of the side-by-side panes, sized to read from a few meters away. */
 @Composable
-private fun ReferencePicture(ref: ReferenceImage?) {
-    Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+private fun PaneLabel(
+    title: String,
+    subtitle: String,
+    subtitleColor: Color = Color.White,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+        Text(title, color = Sage, fontSize = 16.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
-            if (ref != null) "POSE TO COPY  ·  ${ref.label}" else "POSE TO COPY",
-            color = Color(0xFFB8D9C3),
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold
+            subtitle,
+            color = subtitleColor,
+            fontSize = 30.sp,
+            lineHeight = 35.sp,
+            fontWeight = FontWeight.SemiBold,
+            minLines = 2,   // both panes keep the same heading height, so the pictures line up
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
         )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(220.dp)
-                .padding(top = 6.dp)
-                .background(Color.Black, RoundedCornerShape(8.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            if (ref != null) {
-                Image(
-                    bitmap = ref.bitmap.asImageBitmap(),
-                    contentDescription = "Pose to copy",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
-                )
-            } else {
-                Text("Loading…", color = Color(0xFFB8D9C3), fontSize = 14.sp)
+    }
+}
+
+/** The pose to copy, as large as the camera view beside it. [aspect] is the picture's width / height. */
+@Composable
+private fun ReferencePane(ref: ReferenceImage?, aspect: Float, modifier: Modifier = Modifier) {
+    Column(modifier) {
+        // e.g. "POSE 2/41 · BEGINNING" over "Hands up": the pose's name says what to do with your body.
+        val heading = listOfNotNull(ref?.step?.ifEmpty { null }, ref?.movement?.ifEmpty { null })
+            .joinToString("  ·  ").uppercase().ifEmpty { "POSE TO COPY" }
+        PaneLabel(heading, ref?.title ?: "")
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier.aspectRatio(aspect).clip(RoundedCornerShape(10.dp)).background(PanelBg),
+                contentAlignment = Alignment.Center
+            ) {
+                val bitmap = ref?.bitmap
+                if (bitmap != null) {
+                    Image(
+                        bitmap = bitmap.asImageBitmap(),
+                        contentDescription = "Pose to copy",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Text(if (ref == null) "Loading…" else "No picture for this pose:\nfollow the instruction below",
+                        color = Sage, fontSize = 20.sp, textAlign = TextAlign.Center)
+                }
             }
         }
     }
 }
+
+/** The live status shown above the camera view: the match score, or that the student isn't fully in view. */
+private fun statusLine(status: PoseFeedback?): String = when {
+    status == null -> ""
+    status.severity == Severity.WARNING -> "Not fully in view"   // the details are in the message bar
+    else -> status.detail
+}
+
+private fun statusColor(status: PoseFeedback?): Color = when (status?.severity) {
+    Severity.GOOD -> Green
+    Severity.WARNING -> Red
+    else -> Color.White
+}
+
+/**
+ * One big message across the top, readable from across the room: a "Matched!" announcement, else up to two
+ * corrections, else the hold progress while a pose is matched.
+ */
+@Composable
+private fun MessageBar(feedback: List<PoseFeedback>, modifier: Modifier = Modifier) {
+    val banner = feedback.firstOrNull { it.role == FeedbackRole.BANNER }
+    val adjustments = feedback.filter { it.isAdjustment() }.take(2)
+    val holding = feedback.firstOrNull { it.role == FeedbackRole.STATUS && it.severity == Severity.GOOD }
+    Box(
+        modifier.background(PanelBg, RoundedCornerShape(14.dp)).padding(horizontal = 20.dp, vertical = 6.dp),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        when {
+            banner != null -> BigLine(banner.detail, Green, maxLines = 2)
+            adjustments.isNotEmpty() -> Column {
+                adjustments.forEach {
+                    BigLine(it.detail, if (it.severity == Severity.WARNING) Red else Color.White,
+                        maxLines = if (adjustments.size == 1) 2 else 1)
+                }
+            }
+            holding != null -> BigLine(holding.detail, Green, maxLines = 2)
+        }
+    }
+}
+
+@Composable
+private fun BigLine(text: String, color: Color, maxLines: Int) {
+    Text(
+        text,
+        color = color,
+        fontSize = 42.sp,
+        lineHeight = 48.sp,
+        fontWeight = FontWeight.Bold,
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis
+    )
+}
+
+/** Slim bar along the bottom: sequence controls, recording and sensor status, Help and Details. */
+@Composable
+private fun BottomBar(
+    onPrev: () -> Unit,
+    onRestart: () -> Unit,
+    onSkip: () -> Unit,
+    onHelp: () -> Unit,
+    onDetails: () -> Unit,
+    imuLeft: ImuClient.State,
+    imuRight: ImuClient.State,
+    recordingNs: Long?,
+    anchors: TutorialAnchors,
+) {
+    Row(
+        Modifier.fillMaxWidth().height(64.dp).padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(Modifier.tutorialAnchor(anchors, TutorialTarget.CONTROLS)) {
+            BarButton("Prev", onPrev)
+            BarButton("Restart", onRestart)
+            BarButton("Skip", onSkip)
+        }
+        Spacer(Modifier.weight(1f))
+        if (recordingNs != null) {
+            Text(
+                "● REC ${formatDuration(recordingNs)}",
+                color = Red,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(end = 20.dp)
+            )
+        }
+        ImuDot("IMU L", imuLeft)
+        ImuDot("IMU R", imuRight)
+        BarButton("? Help", onHelp, Modifier.tutorialAnchor(anchors, TutorialTarget.HELP))
+        BarButton("Details", onDetails)
+    }
+}
+
+@Composable
+private fun BarButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    TextButton(onClick = onClick, modifier = modifier) {
+        Text(label, color = Sage, fontSize = 19.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+/** Green when the board is streaming, yellow while searching or connecting. */
+@Composable
+private fun ImuDot(label: String, state: ImuClient.State) {
+    Row(Modifier.padding(end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(12.dp).background(if (state.reading != null) Green else Yellow, CircleShape))
+        Text(label, color = Sage, fontSize = 16.sp, modifier = Modifier.padding(start = 6.dp))
+    }
+}
+
+/**
+ * Panel that slides over the right of the screen with everything meant to be read up close: the pose's
+ * instructions, key points and common mistakes, session recording, and the live IMU readings.
+ */
+@Composable
+private fun DetailsPanel(
+    feedback: List<PoseFeedback>,
+    imu: ImuClient,
+    onClose: () -> Unit,
+    recordControls: @Composable () -> Unit,
+) {
+    BackHandler(onBack = onClose)
+    Box(Modifier.fillMaxSize()) {
+        // Tapping the dimmed area closes the panel.
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Color(0x99000000))
+                .pointerInput(Unit) { detectTapGestures { onClose() } }
+        )
+        Column(
+            Modifier
+                .align(Alignment.CenterEnd)
+                .fillMaxHeight()
+                .fillMaxWidth(0.42f)
+                .background(Color(0xFF101713))
+                .systemBarsPadding()
+                .padding(20.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("DETAILS", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold,
+                    modifier = Modifier.weight(1f))
+                TextButton(onClick = onClose) { Text("Close", color = Sage, fontSize = 18.sp) }
+            }
+            feedback
+                .filter { it.role == FeedbackRole.GUIDANCE || (it.role == FeedbackRole.OTHER && !it.isAdjustment()) }
+                .forEach { FeedbackCard(it) }
+            SectionTitle("SESSION RECORDING")
+            recordControls()
+            SectionTitle("SENSORS")
+            ImuCard("LEFT IMU", imu.left.value, Modifier.fillMaxWidth())
+            ImuCard("RIGHT IMU", imu.right.value, Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+    Text(text, color = Sage, fontSize = 14.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold,
+        modifier = Modifier.padding(top = 8.dp))
+}
+
+private val Sage = Color(0xFFB8D9C3)
+private val Green = Color(0xFF78D6A1)
+private val Yellow = Color(0xFFFFD27A)
+private val Red = Color(0xFFFF9188)
+private val PanelBg = Color(0xE6101713)

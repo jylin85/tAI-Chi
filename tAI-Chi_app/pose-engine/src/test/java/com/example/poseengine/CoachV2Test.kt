@@ -136,19 +136,31 @@ class CoachV2Test {
         assertEquals(0, s.index)
     }
 
-    @Test fun noPersonCantSeeAndControls() {
+    // Like tracking.py / coach_v2.py: a joint never seen counts as hidden "forever", so it stops blocking at once.
+    @Test fun jointsNeverSeenDoNotBlockTheMatch() {
         val a = kf("A")
         val c = TaiChiCoachV2(listOf(a, kf("B")))
-        assertEquals(V2Status.NO_PERSON, c.update(null, 0).status)
         val hidden = a.target.copyOf().also { it[0] = nan; it[3] = nan }
-        val s = c.update(hidden, 10)
+        val s = c.update(hidden, 0)
+        assertEquals(V2Status.HOLDING, s.status)
+    }
+
+    @Test fun noPersonCantSeeAndControls() {
+        val a = kf("A", holdS = 5.0)   // long hold, so the pose isn't completed while joints go missing
+        val c = TaiChiCoachV2(listOf(a, kf("B")))
+        assertEquals(V2Status.NO_PERSON, c.update(null, 0).status)
+        assertEquals(V2Status.HOLDING, c.update(a.target, 10).status)
+        // Two critical joints seen, then hidden: bridged for holdLostS (0.7 s), then reported until lostGraceS (1.5 s).
+        val hidden = a.target.copyOf().also { it[0] = nan; it[3] = nan }
+        assertEquals(V2Status.HOLDING, c.update(hidden, 300).status)                 // still bridged
+        val s = c.update(hidden, 1010)
         assertEquals(V2Status.CANT_SEE, s.status)
         assertEquals(listOf("left elbow", "right shoulder"), s.unseen)
         c.next(); assertEquals(1, c.index)
         assertEquals(TaiChiCoachV2.PoseResult.SKIPPED, c.result(0))
         c.previous(); assertEquals(0, c.index)
         c.previous(); assertEquals(0, c.index)
-        c.next(); c.next(); assertEquals(V2Status.COMPLETE, c.update(a.target, 20).status)
+        c.next(); c.next(); assertEquals(V2Status.COMPLETE, c.update(a.target, 2000).status)
         c.next(); assertEquals(2, c.index)                            // stays complete
         c.restart(); assertEquals(0, c.index)
         assertEquals(TaiChiCoachV2.PoseResult.NOT_REACHED, c.result(0))

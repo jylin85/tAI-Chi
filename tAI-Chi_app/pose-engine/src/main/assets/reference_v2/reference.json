@@ -32,22 +32,22 @@
    "key_points": "Weight even on both feet. Eyes and head level with the horizon. Breathe gently.",
    "mistakes": "Locking the knees; hunched shoulders.",
    "target": [
-    141.2,
-    139.1,
-    20.1,
-    29.1,
-    169.7,
-    165.2,
-    162.8,
-    167.8
+    145.9,
+    138.5,
+    22.9,
+    27.5,
+    166.6,
+    158.4,
+    163.1,
+    168.0
    ],
    "tol": [
     12.0,
     12.0,
     12.0,
     12.0,
-    12.0,
-    12.0,
+    15.5,
+    19.9,
     12.0,
     12.0
    ],
@@ -62,7 +62,7 @@
     1.0
    ],
    "n_videos_per_joint": [
-    3,
+    4,
     3,
     3,
     4,
@@ -79,56 +79,56 @@
      "video": "V1",
      "time": 1.0,
      "angles": [
-      139.9,
-      135.8,
-      23.4,
-      27.2,
+      140.7,
+      135.6,
+      22.9,
+      26.8,
       174.8,
-      167.8,
-      160.7,
-      164.5
+      168.4,
+      161.0,
+      164.6
      ]
     },
     {
      "video": "V2",
      "time": 7.0,
      "angles": [
-      147.6,
-      139.1,
-      20.1,
-      31.1,
-      172.2,
-      168.3,
-      159.2,
-      166.5
+      147.1,
+      138.5,
+      19.8,
+      28.2,
+      173.9,
+      168.4,
+      160.4,
+      166.8
      ]
     },
     {
      "video": "V3",
      "time": 12.0,
      "angles": [
+      147.7,
       null,
-      null,
-      16.7,
-      15.2,
-      167.2,
-      162.6,
-      171.4,
-      174.2
+      24.8,
+      17.1,
+      159.3,
+      148.5,
+      170.9,
+      171.5
      ]
     },
     {
      "video": "V4",
      "time": 11.0,
      "angles": [
-      141.2,
-      163.6,
-      48.1,
-      36.9,
-      155.5,
-      147.7,
-      164.8,
-      169.1
+      144.7,
+      161.7,
+      47.4,
+      39.4,
+      157.3,
+      148.1,
+      165.2,
+      169.3
      ]
     }
    ]
@@ -144,23 +144,23 @@
    "key_points": "Maintain your posture. Weight distribution stays the same",
    "mistakes": "Locking the knees; hunched shoulders.",
    "target": [
-    144.1,
-    132.6,
-    72.9,
-    64.7,
-    166.9,
-    163.6,
-    160.9,
-    162.5
+    128.2,
+    127.3,
+    73.6,
+    75.3,
+    167.8,
+    165.3,
+    162.9,
+    163.9
    ],
    "tol": [
+    38.4,
     18.0,
-    18.0,
     12.0,
+    16.9,
+    13.1,
     12.0,
-    16.0,
-    12.0,
-    12.0,
+    13.7,
     12.0
    ],
    "weight": [
@@ -174,7 +174,7 @@
     0.5
    ],
    "n_videos_per_joint": [
-    1,
+    2,
     2,
     3,
     3,
@@ -191,14 +191,14 @@
      "video": "V1",
      "time": 6.0,
      "angles": [
-      144.1,
-      128.1,
-      72.9,
-      59.5,
-      172.6,
-      171.7,
-      159.2,
-      164.0
+      147.4,
+      121.2,
+      73.6,
+      54.6,
+      172.9,
+      172.0,
+      158.1,
+      163.3
      ]
     },
     {
@@ -206,13 +206,13 @@
      "time": 15.0,
      "angles": [
       null,
-      137.2,
+      133.4,
       null,
-      83.2,
-      177.2,
-      165.8,
-      156.1,
-      154.3
+      83.7,
+      175.7,
+      169.6,
+      154.0,
+      154.2
      ]
     },
     {
@@ -221,26 +221,26 @@
      "angles": [
       null,
       null,
-      78.8,
-      null,
-      161.2,
-      161.4,
+      78.4,
+      75.3,
       162.6,
-      161.0
+      161.0,
+      167.7,
+      164.5
      ]
     },
     {
      "video": "V4",
      "time": 24.0,
      "angles": [
+      108.9,
       null,
+      71.5,
       null,
-      68.7,
-      64.7,
-      152.8,
-      153.0,
-      173.3,
-      174.3
+      151.9,
+      153.4,
+      172.8,
+      173.7
      ]
     }
    ]
@@ -256,22 +256,22 @@
    "key_points": "Maintain your posture. Weight distribution stays the same",
    "mistakes": "Locking the knees; hunched shoulders.",
    "target": [
-    139.2,
-    134.9,
-    24.0,
-    29.6,
-    164.6,
-    160.2,
-    163.8,
-    166.2
+    138.1,
+    135.3,
+    25.3,
+    29.1,
+    163.7,
+    159.6,
+    163.1,
+    165.5
    ],
    "tol": [
     12.0,
-    19.4,
     12.0,
     12.0,
-    17.4,
-    14.4,
+    12.0,
+    17.8,
+    14.3,
     12.0,
     12.0
    ],
@@ -303,28 +303,28 @@
      "video": "V1",
      "time": 13.0,
      "angles": [
-      139.2,
-      134.9,
-      22.1,
-      25.3,
-      173.8,
-      170.1,
-      158.5,
-      164.3
+      138.1,
+      135.3,
+      23.3,
+      25.2,
+      173.5,
+      170.4,
+      158.8,
+      163.6
      ]
     },
     {
      "video": "V2",
      "time": 21.0,
      "angles": [
-      140.9,
-      125.2,
-      22.0,
-      33.9,
-      172.8,
-      166.8,
-      158.7,
-      162.7
+      140.6,
+      125.1,
+      20.5,
+      33.1,
+      171.7,
+      166.6,
+      157.4,
+      161.8
      ]
     },
     {
@@ -333,26 +333,26 @@
      "angles": [
       null,
       null,
-      25.9,
-      18.4,
-      156.3,
-      153.6,
-      169.0,
-      172.8
+      27.3,
+      17.8,
+      155.7,
+      152.7,
+      167.3,
+      172.2
      ]
     },
     {
      "video": "V4",
      "time": 30.0,
      "angles": [
-      129.6,
-      144.6,
-      46.4,
-      36.8,
-      151.5,
-      152.4,
-      168.9,
-      168.1
+      127.8,
+      140.9,
+      45.9,
+      35.6,
+      151.8,
+      152.3,
+      169.7,
+      167.4
      ]
     }
    ]
@@ -365,15 +365,15 @@
    "sub_name": "Hands hold a big ball",
    "hold_s": 0.25,
    "instruction": "Move your hands to the right as you pivot right on your left foot. Imagine you start to hold a ball, your left hand supporting the bottom and your right hand supporting the top.",
-   "key_points": "Maintain your posture. Weight should be mostly on the left. Arms should be curved.",
+   "key_points": "Maintain your posture. Weight should be mostly on the left. Arms should be curved. Left hand should be by hip and right hand roughly at chest level.",
    "mistakes": "Hands too close together. Right should be around pelvis level and left at heart level.",
    "target": [
     null,
-    97.8,
-    31.4,
-    54.6,
-    145.0,
-    151.9,
+    98.6,
+    32.2,
+    55.6,
+    143.9,
+    150.7,
     null,
     null
    ],
@@ -381,9 +381,9 @@
     null,
     18.0,
     18.0,
-    28.1,
-    29.4,
-    21.6,
+    29.8,
+    26.4,
+    23.4,
     null,
     null
    ],
@@ -416,13 +416,13 @@
      "time": 51.0,
      "angles": [
       null,
-      97.8,
+      98.6,
       null,
       40.6,
-      159.7,
-      162.6,
-      146.2,
-      152.6
+      157.1,
+      162.4,
+      150.3,
+      152.1
      ]
     },
     {
@@ -431,12 +431,12 @@
      "angles": [
       null,
       null,
-      31.4,
-      68.7,
-      130.3,
-      141.1,
-      97.1,
-      101.5
+      32.2,
+      70.5,
+      130.7,
+      138.9,
+      97.6,
+      103.2
      ]
     }
    ]
@@ -446,30 +446,30 @@
    "index": 4,
    "movement_no": 3,
    "movement_name": "Ward Off Left",
-   "sub_name": "Ward off left",
+   "sub_name": "",
    "hold_s": 0.25,
-   "instruction": "Shift your weight to the right. Your right hand, palm down, comes down to your hips and your left hand, palm up, rises up to heart level. Step up with your left foot and shift your weight to your left.",
-   "key_points": "Weight should be mostly on your left. Arms should be curved. Right hand at hips and left hand at heart level.",
+   "instruction": "Shift your weight to the right and move up your left foot to your right. Your right hand, palm down, comes down to your hips and your left hand, palm up, rises up to heart level. Step up and slightly to the left with your left foot and shift your weight to your left.",
+   "key_points": "Weight should be mostly on your right. Arms should be curved. Right hand at hips and left hand at heart level.",
    "mistakes": "Hands in the wrong place (too high, too low, too far back), feet not wide enough apart",
    "target": [
-    125.2,
-    144.6,
-    72.9,
-    49.1,
-    161.5,
-    167.3,
-    169.3,
-    153.7
+    123.9,
+    160.0,
+    67.3,
+    49.3,
+    162.2,
+    166.2,
+    171.9,
+    145.6
    ],
    "tol": [
     18.0,
+    20.9,
+    12.9,
     18.0,
     12.0,
-    18.0,
-    12.0,
     12.0,
     18.0,
-    28.2
+    12.0
    ],
    "weight": [
     1.0,
@@ -486,9 +486,9 @@
     2,
     3,
     2,
-    4,
     3,
-    2,
+    3,
+    1,
     3
    ],
    "cues": [],
@@ -499,28 +499,28 @@
      "video": "V1",
      "time": 24.0,
      "angles": [
-      125.7,
+      123.5,
       null,
-      73.2,
+      67.3,
       null,
-      165.3,
-      167.3,
-      170.9,
-      167.8
+      162.2,
+      166.2,
+      171.9,
+      168.5
      ]
     },
     {
      "video": "V2",
      "time": 32.0,
      "angles": [
-      124.7,
+      124.4,
       null,
-      72.9,
+      73.8,
       null,
       165.1,
-      114.3,
-      117.0,
-      84.7
+      116.7,
+      121.7,
+      87.2
      ]
     },
     {
@@ -528,13 +528,13 @@
      "time": 60.0,
      "angles": [
       null,
-      135.8,
+      134.2,
       null,
-      55.5,
-      157.8,
-      172.2,
-      167.8,
-      153.7
+      56.6,
+      null,
+      169.9,
+      null,
+      145.6
      ]
     },
     {
@@ -542,101 +542,46 @@
      "time": 49.0,
      "angles": [
       null,
-      153.4,
-      58.5,
-      42.6,
-      146.3,
-      144.2,
-      124.6,
-      139.3
+      155.1,
+      59.7,
+      41.9,
+      142.0,
+      145.3,
+      129.7,
+      144.5
      ]
     }
    ]
   },
   {
-   "id": "M04.0",
-   "index": 5,
-   "movement_no": 4,
-   "movement_name": "Grasp the Bird's tail",
-   "sub_name": "Transition to ward off right",
-   "hold_s": 0.25,
-   "instruction": "Both hands turn over as you turn clockwise, pivoting on your left foot. Right foot steps in as your pivot right.",
-   "key_points": "Maintain your posture and your left side holds most of the weight here",
-   "mistakes": "",
-   "target": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "tol": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "cues": [],
-   "thumbnail": null,
-   "thumbnail_flip": false,
-   "sources": []
-  },
-  {
    "id": "M04.1",
-   "index": 6,
+   "index": 5,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Ward off right",
    "hold_s": 0.6,
-   "instruction": "Step forward with your right foot and your shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up.",
+   "instruction": "Step forward with your right foot and shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up. Left palm next to right elbow.",
    "key_points": "Make sure you are facing northeast relative to where you started (starting direction is north).",
    "mistakes": "",
    "target": [
-    137.3,
-    128.7,
-    67.1,
-    55.6,
-    152.7,
-    156.3,
-    148.0,
-    145.2
+    136.9,
+    128.4,
+    67.4,
+    58.1,
+    151.7,
+    156.1,
+    147.4,
+    146.2
    ],
    "tol": [
     18.0,
     12.0,
-    19.6,
+    21.9,
     18.0,
     12.0,
     12.0,
-    19.2,
-    14.5
+    21.2,
+    12.9
    ],
    "weight": [
     1.0,
@@ -668,26 +613,26 @@
      "angles": [
       null,
       null,
-      57.3,
+      56.4,
       null,
-      147.4,
-      156.3,
-      138.4,
-      146.0
+      148.6,
+      156.1,
+      139.1,
+      146.7
      ]
     },
     {
      "video": "V2",
      "time": 45.0,
      "angles": [
-      137.3,
-      128.7,
-      76.9,
-      85.8,
-      157.9,
-      151.6,
-      135.6,
-      131.5
+      136.9,
+      128.4,
+      78.3,
+      85.4,
+      154.6,
+      152.3,
+      134.5,
+      133.8
      ]
     },
     {
@@ -695,13 +640,13 @@
      "time": 78.0,
      "angles": [
       null,
-      122.2,
+      123.7,
       null,
-      59.1,
-      159.8,
-      168.3,
-      157.6,
-      163.3
+      61.0,
+      161.9,
+      167.9,
+      155.7,
+      163.6
      ]
     },
     {
@@ -709,45 +654,45 @@
      "time": 60.0,
      "angles": [
       null,
-      130.6,
+      132.3,
       null,
-      52.1,
-      146.6,
-      125.7,
-      157.7,
-      144.5
+      55.2,
+      148.7,
+      127.2,
+      162.9,
+      145.7
      ]
     }
    ]
   },
   {
    "id": "M04.2",
-   "index": 7,
+   "index": 6,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Roll back",
    "hold_s": 0.25,
-   "instruction": "Hands come back to your waist as your right hand turns over.",
+   "instruction": "Hands come back to your lower left waist as they hands turn over. Start shifting your weight back.",
    "key_points": "Your weight shifts left as your hands move back.",
    "mistakes": "",
    "target": [
-    119.8,
-    132.8,
-    49.4,
-    56.3,
-    162.4,
-    149.4,
-    158.9,
-    167.6
+    120.2,
+    129.1,
+    45.5,
+    56.9,
+    160.0,
+    149.0,
+    155.4,
+    168.9
    ],
    "tol": [
     18.0,
     18.0,
-    18.0,
     12.0,
-    13.6,
     12.0,
-    23.6,
+    13.3,
+    12.0,
+    17.6,
     12.0
    ],
    "weight": [
@@ -763,7 +708,7 @@
    "n_videos_per_joint": [
     2,
     2,
-    2,
+    3,
     4,
     4,
     4,
@@ -778,28 +723,28 @@
      "video": "V1",
      "time": 41.0,
      "angles": [
-      121.1,
-      134.3,
-      48.3,
-      61.7,
-      157.0,
-      148.4,
-      147.7,
-      166.1
+      121.7,
+      129.7,
+      45.5,
+      60.6,
+      154.9,
+      148.5,
+      146.9,
+      167.0
      ]
     },
     {
      "video": "V2",
      "time": 50.0,
      "angles": [
-      118.5,
-      131.2,
-      50.4,
-      60.3,
-      167.8,
-      153.0,
-      146.1,
-      159.7
+      118.7,
+      128.4,
+      49.5,
+      58.4,
+      168.3,
+      152.3,
+      146.2,
+      159.2
      ]
     },
     {
@@ -809,11 +754,11 @@
       null,
       null,
       null,
-      49.9,
-      170.6,
-      150.4,
-      170.1,
-      174.3
+      47.8,
+      165.0,
+      149.6,
+      176.9,
+      173.2
      ]
     },
     {
@@ -822,19 +767,19 @@
      "angles": [
       null,
       null,
-      null,
-      52.2,
-      148.8,
-      132.6,
-      171.3,
-      169.1
+      27.1,
+      55.4,
+      148.3,
+      133.5,
+      163.8,
+      170.8
      ]
     }
    ]
   },
   {
    "id": "M04.3",
-   "index": 8,
+   "index": 7,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Press",
@@ -844,23 +789,23 @@
    "mistakes": "Hands aren't together",
    "target": [
     null,
-    100.3,
-    null,
-    63.1,
-    164.5,
-    162.8,
-    144.4,
-    161.5
+    105.9,
+    67.6,
+    66.3,
+    165.1,
+    163.5,
+    144.8,
+    162.3
    ],
    "tol": [
     null,
     18.0,
-    null,
+    18.0,
+    15.2,
     12.0,
-    12.0,
-    12.0,
-    16.6,
-    15.9
+    13.0,
+    16.8,
+    15.4
    ],
    "weight": [
     1.0,
@@ -875,7 +820,7 @@
    "n_videos_per_joint": [
     0,
     2,
-    0,
+    1,
     3,
     4,
     3,
@@ -890,28 +835,28 @@
      "video": "V1",
      "time": 44.0,
      "angles": [
-      97.4,
+      98.4,
       null,
-      42.4,
+      41.6,
       null,
-      168.3,
-      148.8,
-      150.4,
-      165.3
+      169.3,
+      150.2,
+      150.6,
+      166.5
      ]
     },
     {
      "video": "V2",
      "time": 55.0,
      "angles": [
-      151.9,
-      141.7,
-      85.6,
-      76.3,
-      153.2,
-      162.8,
-      138.4,
-      143.4
+      151.8,
+      142.5,
+      85.7,
+      77.2,
+      153.4,
+      163.5,
+      139.1,
+      142.4
      ]
     },
     {
@@ -919,13 +864,13 @@
      "time": 89.0,
      "angles": [
       null,
-      100.4,
+      100.7,
       null,
-      63.1,
-      170.2,
-      168.2,
-      133.7,
-      157.8
+      66.3,
+      170.5,
+      170.0,
+      133.8,
+      158.0
      ]
     },
     {
@@ -933,20 +878,20 @@
      "time": 73.0,
      "angles": [
       null,
-      100.2,
-      null,
-      60.5,
-      160.8,
-      130.0,
-      165.4,
-      173.6
+      111.0,
+      67.6,
+      58.7,
+      160.9,
+      129.2,
+      164.8,
+      173.3
      ]
     }
    ]
   },
   {
    "id": "M04.4",
-   "index": 9,
+   "index": 8,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Push",
@@ -958,21 +903,21 @@
     null,
     113.6,
     null,
-    43.5,
+    44.9,
     157.0,
-    153.3,
-    142.2,
-    157.6
+    153.7,
+    144.9,
+    158.9
    ],
    "tol": [
     null,
-    18.7,
+    18.3,
     null,
-    17.8,
-    14.6,
-    24.9,
-    22.4,
-    23.9
+    20.4,
+    13.1,
+    24.2,
+    18.8,
+    25.3
    ],
    "weight": [
     1.0,
@@ -1002,28 +947,28 @@
      "video": "V1",
      "time": 50.0,
      "angles": [
-      156.1,
-      162.2,
-      101.4,
-      28.2,
-      145.6,
-      161.1,
-      156.5,
-      173.1
+      155.1,
+      159.2,
+      104.3,
+      29.2,
+      145.9,
+      161.8,
+      156.3,
+      171.5
      ]
     },
     {
      "video": "V2",
      "time": 61.0,
      "angles": [
-      98.0,
+      98.9,
       113.6,
-      56.9,
-      46.1,
-      170.2,
+      60.3,
+      49.6,
+      170.6,
       145.5,
-      134.1,
-      143.7
+      137.5,
+      143.0
      ]
     },
     {
@@ -1031,13 +976,13 @@
      "time": 95.0,
      "angles": [
       null,
-      123.0,
+      123.5,
       null,
-      61.2,
-      160.2,
-      170.4,
-      124.1,
-      147.6
+      60.7,
+      159.0,
+      169.7,
+      123.8,
+      146.3
      ]
     },
     {
@@ -1045,36 +990,36 @@
      "time": 89.0,
      "angles": [
       null,
-      103.0,
+      104.4,
       null,
-      40.9,
-      153.9,
-      133.3,
-      150.2,
-      167.6
+      40.3,
+      155.0,
+      133.0,
+      152.3,
+      171.5
      ]
     }
    ]
   },
   {
    "id": "M05.1",
-   "index": 10,
+   "index": 9,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "Hands sweep across",
    "hold_s": 0.25,
-   "instruction": "Separate your hands, making sure your palms are turned downwards and keeping them at shoulder level. Keep your hands extended. Pivot counterclockwise until you are facing west",
+   "instruction": "Separate your hands, making sure your palms are turned downwards, keeping them at shoulder level. Keep your hands extended. Pivot counterclockwise until you are facing west.",
    "key_points": "Keep your arms extended and your palms down.",
    "mistakes": "",
    "target": [
     121.4,
     null,
-    115.7,
+    116.8,
     null,
-    130.6,
+    128.0,
     158.7,
-    172.1,
-    156.0
+    171.0,
+    163.3
    ],
    "tol": [
     18.0,
@@ -1116,19 +1061,19 @@
      "angles": [
       121.4,
       null,
-      115.7,
+      116.8,
       null,
-      130.6,
+      128.0,
       158.7,
-      172.1,
-      156.0
+      171.0,
+      163.3
      ]
     }
    ]
   },
   {
    "id": "M05.2",
-   "index": 11,
+   "index": 10,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "Right hand forms a downward beak shape",
@@ -1137,24 +1082,24 @@
    "key_points": "Your right hand, just behind your shoulder, should look like a peacock's beak.",
    "mistakes": "",
    "target": [
-    118.8,
-    149.7,
-    57.9,
-    80.4,
-    116.1,
-    162.0,
-    103.9,
-    111.8
+    118.2,
+    149.0,
+    60.7,
+    76.4,
+    115.7,
+    160.2,
+    100.6,
+    111.3
    ],
    "tol": [
     18.0,
     18.0,
     18.0,
-    28.7,
+    33.9,
     18.0,
-    20.4,
-    19.9,
-    20.8
+    19.0,
+    20.6,
+    20.7
    ],
    "weight": [
     1.0,
@@ -1184,14 +1129,14 @@
      "video": "V2",
      "time": 81.0,
      "angles": [
-      118.8,
-      149.7,
-      64.2,
-      94.8,
-      115.9,
-      172.2,
-      113.9,
-      122.2
+      118.2,
+      149.0,
+      64.8,
+      93.3,
+      115.2,
+      169.7,
+      110.9,
+      121.6
      ]
     },
     {
@@ -1200,44 +1145,44 @@
      "angles": [
       null,
       null,
-      51.6,
-      66.1,
-      116.3,
-      151.7,
-      93.9,
-      101.4
+      56.7,
+      59.4,
+      116.2,
+      150.7,
+      90.3,
+      100.9
      ]
     }
    ]
   },
   {
    "id": "M05.3",
-   "index": 12,
+   "index": 11,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "Left hand extends outwards",
    "hold_s": 0.6,
-   "instruction": "Left hand, bladed, extends west",
+   "instruction": "Left hand, bladed, extends west. Turn your left palm so that it is angled towards your right corner.",
    "key_points": "Lead with your hand's pisaform.",
    "mistakes": "Make sure your right arm is slightly behind the shoulder",
    "target": [
-    151.1,
-    146.9,
-    84.2,
-    90.1,
-    144.2,
-    157.0,
-    145.6,
-    157.4
+    148.5,
+    146.7,
+    84.6,
+    92.4,
+    145.2,
+    154.3,
+    147.4,
+    156.1
    ],
    "tol": [
     12.0,
     18.0,
     12.0,
     18.0,
-    22.0,
+    16.2,
     12.0,
-    22.6,
+    12.8,
     12.0
    ],
    "weight": [
@@ -1268,63 +1213,63 @@
      "video": "V1",
      "time": 74.0,
      "angles": [
-      152.6,
-      150.8,
-      94.0,
-      93.6,
-      159.4,
-      160.0,
-      159.6,
-      159.0
+      149.3,
+      149.2,
+      93.8,
+      98.0,
+      157.4,
+      155.4,
+      153.8,
+      157.2
      ]
     },
     {
      "video": "V2",
      "time": 86.0,
      "angles": [
-      151.7,
-      143.1,
-      83.2,
-      86.5,
-      137.4,
-      153.9,
-      145.6,
-      163.5
+      147.6,
+      144.1,
+      82.6,
+      86.9,
+      141.2,
+      153.3,
+      147.4,
+      163.4
      ]
     },
     {
      "video": "V3",
      "time": 126.0,
      "angles": [
-      146.1,
+      144.7,
       null,
-      81.6,
+      83.2,
       null,
-      151.0,
-      171.8,
-      89.5,
-      151.4
+      149.2,
+      166.9,
+      84.4,
+      150.5
      ]
     },
     {
      "video": "V4",
      "time": 119.0,
      "angles": [
-      150.6,
+      149.6,
       null,
-      85.1,
+      86.1,
       null,
-      126.7,
-      150.2,
-      134.3,
-      155.9
+      127.6,
+      149.1,
+      134.1,
+      155.1
      ]
     }
    ]
   },
   {
    "id": "M06.1",
-   "index": 13,
+   "index": 12,
    "movement_no": 6,
    "movement_name": "Step Forward and Raise Hands",
    "sub_name": "Hands come down",
@@ -1334,17 +1279,17 @@
    "mistakes": "",
    "target": [
     null,
-    null,
-    36.3,
-    14.9,
-    162.3,
-    157.4,
-    155.4,
-    164.4
+    109.9,
+    36.5,
+    19.1,
+    162.0,
+    163.5,
+    139.9,
+    168.9
    ],
    "tol": [
     null,
-    null,
+    18.0,
     18.0,
     18.0,
     18.0,
@@ -1364,7 +1309,7 @@
    ],
    "n_videos_per_joint": [
     0,
-    0,
+    1,
     1,
     1,
     1,
@@ -1381,45 +1326,45 @@
      "time": 138.0,
      "angles": [
       null,
-      null,
-      36.3,
-      14.9,
-      162.3,
-      157.4,
-      155.4,
-      164.4
+      109.9,
+      36.5,
+      19.1,
+      162.0,
+      163.5,
+      139.9,
+      168.9
      ]
     }
    ]
   },
   {
    "id": "M06.2",
-   "index": 14,
+   "index": 13,
    "movement_no": 6,
    "movement_name": "Step Forward and Raise Hands",
    "sub_name": "Hands come back up, right foot now in front",
    "hold_s": 0.6,
-   "instruction": "Align your right hand so that it is angled away from you at chest level. Move your left towards your heart. Your right foot steps forward.",
+   "instruction": "Align your right hand so that it is angled away from you at shoulder level. Your palm should be facing your left corner. Move your left towards your heart. Your right foot steps forward.",
    "key_points": "Your heels should be between each other, on the same line. Your right heel should be directly in front of your left.",
    "mistakes": "Fingers straight",
    "target": [
-    110.4,
-    111.6,
-    45.3,
-    42.6,
-    169.3,
-    170.3,
-    136.1,
-    151.8
+    110.5,
+    110.5,
+    44.7,
+    42.3,
+    171.0,
+    170.6,
+    134.8,
+    152.6
    ],
    "tol": [
     18.0,
     18.0,
     12.0,
     18.0,
-    15.2,
+    12.0,
     18.0,
-    28.7,
+    32.0,
     18.0
    ],
    "weight": [
@@ -1450,28 +1395,28 @@
      "video": "V1",
      "time": 84.0,
      "angles": [
-      108.5,
-      111.6,
-      45.3,
-      41.9,
-      176.8,
-      175.6,
-      150.4,
-      155.3
+      108.6,
+      110.1,
+      44.7,
+      39.5,
+      176.7,
+      175.5,
+      150.8,
+      155.5
      ]
     },
     {
      "video": "V2",
      "time": 97.0,
      "angles": [
-      112.2,
-      111.5,
-      41.7,
-      43.4,
-      169.3,
-      165.1,
-      136.1,
-      148.2
+      112.4,
+      110.9,
+      41.1,
+      45.1,
+      171.0,
+      165.6,
+      134.8,
+      149.8
      ]
     },
     {
@@ -1480,11 +1425,11 @@
      "angles": [
       null,
       null,
-      45.4,
+      45.7,
       null,
       151.8,
       null,
-      115.5,
+      116.8,
       null
      ]
     }
@@ -1492,7 +1437,7 @@
   },
   {
    "id": "M07.1",
-   "index": 15,
+   "index": 14,
    "movement_no": 7,
    "movement_name": "White Crane Spreads Wings",
    "sub_name": "Shoulder strike",
@@ -1547,33 +1492,33 @@
   },
   {
    "id": "M07.2",
-   "index": 16,
+   "index": 15,
    "movement_no": 7,
    "movement_name": "White Crane Spreads Wings",
    "sub_name": "Right hand above head, left hand by hip",
    "hold_s": 0.6,
-   "instruction": "Raise your right hand above your head, and lower your left hand so that it is by your left hip",
+   "instruction": "Raise your right hand above your head, like you're asking a question in class, and lower your left hand so that it is by your left hip",
    "key_points": "Most of your weight should be on the right foot. Your left foot should barely be touching the ground; only the ball of your foot should be in contact. You should be in an empty stance",
    "mistakes": "If you feel off balance, shift a bit of weight on to your front foot.",
    "target": [
-    151.5,
-    148.7,
-    41.5,
-    119.6,
-    146.8,
-    158.6,
-    142.8,
-    134.9
+    151.8,
+    147.0,
+    42.2,
+    119.4,
+    148.1,
+    156.7,
+    144.7,
+    136.2
    ],
    "tol": [
     18.0,
     12.0,
-    27.0,
-    20.7,
+    26.3,
+    19.6,
     18.0,
     12.0,
-    24.5,
-    12.0
+    22.3,
+    18.0
    ],
    "weight": [
     1.0,
@@ -1591,9 +1536,9 @@
     2,
     4,
     2,
-    4,
+    3,
     2,
-    3
+    2
    ],
    "cues": [],
    "thumbnail": "thumbs/M07.2.jpg",
@@ -1604,13 +1549,13 @@
      "time": 94.0,
      "angles": [
       null,
-      148.4,
+      146.6,
       null,
-      124.9,
+      125.6,
       null,
-      159.0,
+      157.0,
       null,
-      170.9
+      170.1
      ]
     },
     {
@@ -1618,48 +1563,48 @@
      "time": 106.0,
      "angles": [
       null,
-      127.1,
+      133.3,
       null,
-      97.2,
+      96.4,
       null,
-      152.5,
+      150.4,
       null,
-      134.5
+      130.8
      ]
     },
     {
      "video": "V3",
      "time": 160.0,
      "angles": [
-      157.8,
-      154.1,
-      55.0,
-      114.4,
+      156.8,
+      154.9,
+      55.4,
+      113.1,
       147.0,
-      162.6,
-      155.1,
-      147.8
+      null,
+      155.9,
+      null
      ]
     },
     {
      "video": "V4",
      "time": 138.0,
      "angles": [
-      145.1,
-      149.0,
-      28.0,
-      135.1,
-      146.6,
-      158.1,
-      130.6,
-      134.9
+      146.8,
+      147.4,
+      29.1,
+      132.7,
+      149.3,
+      156.7,
+      133.5,
+      141.7
      ]
     }
    ]
   },
   {
    "id": "M08.1",
-   "index": 17,
+   "index": 16,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "Right hand comes down",
@@ -1668,14 +1613,14 @@
    "key_points": "Keep most of your weight on the right foot.",
    "mistakes": "",
    "target": [
-    114.3,
-    149.4,
-    55.5,
-    43.1,
-    133.9,
-    172.3,
-    125.3,
-    142.2
+    112.0,
+    152.4,
+    54.0,
+    43.4,
+    134.3,
+    170.2,
+    124.2,
+    136.2
    ],
    "tol": [
     18.0,
@@ -1715,37 +1660,37 @@
      "video": "V1",
      "time": 98.0,
      "angles": [
-      114.3,
-      149.4,
-      55.5,
-      43.1,
-      133.9,
-      172.3,
-      125.3,
-      142.2
+      112.0,
+      152.4,
+      54.0,
+      43.4,
+      134.3,
+      170.2,
+      124.2,
+      136.2
      ]
     }
    ]
   },
   {
    "id": "M08.2",
-   "index": 18,
+   "index": 17,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Left hand goes up, comes down, and right hand brushes right knee simultaneously",
+   "sub_name": "Right brush knee",
    "hold_s": 0.25,
    "instruction": "Left hand goes up, comes down, and right hand brushes right knee simultaneously while the left hand comes down",
    "key_points": "Keep most of your weight on the right foot.",
    "mistakes": "",
    "target": [
-    108.2,
-    101.4,
-    47.6,
-    58.9,
+    106.6,
+    102.8,
+    43.7,
+    59.5,
     173.3,
-    153.7,
-    161.5,
-    160.2
+    154.2,
+    162.6,
+    163.2
    ],
    "tol": [
     18.0,
@@ -1785,46 +1730,46 @@
      "video": "V1",
      "time": 100.0,
      "angles": [
-      108.2,
-      101.4,
-      47.6,
-      58.9,
+      106.6,
+      102.8,
+      43.7,
+      59.5,
       173.3,
-      153.7,
-      161.5,
-      160.2
+      154.2,
+      162.6,
+      163.2
      ]
     }
    ]
   },
   {
    "id": "M08.3",
-   "index": 19,
+   "index": 18,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Left Brush Knee and right hand moves by right ear. Left foot steps up",
+   "sub_name": "Left brush knee",
    "hold_s": 0.6,
    "instruction": "Left hand brushes knee and right hand moves by right ear. Shift more of your weight on your left foot.Your left palm should be just in front of your left hip.",
    "key_points": "You should now be in a bow stance.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
-    149.4,
-    129.6,
-    29.2,
+    149.3,
+    131.2,
+    30.1,
     85.1,
-    145.3,
-    154.1,
-    159.2,
-    162.6
+    145.7,
+    155.5,
+    156.5,
+    163.0
    ],
    "tol": [
     18.0,
     12.0,
     18.0,
     12.0,
-    23.1,
-    15.9,
-    22.7,
+    24.6,
+    25.4,
+    25.7,
     12.0
    ],
    "weight": [
@@ -1856,13 +1801,13 @@
      "time": 103.0,
      "angles": [
       null,
-      131.2,
+      133.8,
       null,
-      83.6,
-      156.5,
-      146.2,
-      174.3,
-      162.6
+      82.0,
+      158.2,
+      142.8,
+      174.5,
+      163.0
      ]
     },
     {
@@ -1870,26 +1815,26 @@
      "time": 119.0,
      "angles": [
       null,
-      125.0,
+      123.9,
       null,
-      88.5,
-      132.4,
-      169.7,
-      166.9,
-      164.8
+      88.1,
+      128.2,
+      171.7,
+      164.1,
+      165.2
      ]
     },
     {
      "video": "V3",
      "time": 182.0,
      "angles": [
-      150.5,
-      142.5,
-      33.9,
-      86.7,
-      157.2,
+      150.3,
+      143.7,
+      35.2,
+      88.1,
+      157.8,
       null,
-      151.5,
+      148.8,
       null
      ]
     },
@@ -1897,21 +1842,21 @@
      "video": "V4",
      "time": 155.0,
      "angles": [
-      148.2,
-      128.1,
-      24.5,
-      80.8,
-      134.1,
-      154.1,
-      135.4,
-      155.7
+      148.3,
+      128.6,
+      24.9,
+      79.4,
+      133.6,
+      155.5,
+      132.5,
+      154.7
      ]
     }
    ]
   },
   {
    "id": "M09.1",
-   "index": 20,
+   "index": 19,
    "movement_no": 9,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Step up with right foot",
@@ -1966,7 +1911,7 @@
   },
   {
    "id": "M09.2",
-   "index": 21,
+   "index": 20,
    "movement_no": 9,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Hands come up while stepping up with left foot",
@@ -1975,24 +1920,24 @@
    "key_points": "Fingers should be pointing diagnoally upwards. Left foot in front of right. Your right heel should be touching the ground while your right heel is off the ground.",
    "mistakes": "Too much weight on front foot",
    "target": [
-    147.0,
-    123.4,
-    85.4,
-    52.2,
-    160.3,
-    161.0,
-    167.8,
-    156.8
+    145.5,
+    123.6,
+    84.6,
+    50.9,
+    148.4,
+    160.9,
+    155.5,
+    157.5
    ],
    "tol": [
     12.0,
+    15.6,
     12.0,
     12.0,
+    20.7,
     12.0,
-    22.4,
     12.0,
-    15.3,
-    20.9
+    21.4
    ],
    "weight": [
     1.0,
@@ -2009,9 +1954,9 @@
     3,
     3,
     3,
+    2,
     3,
     3,
-    4,
     3
    ],
    "cues": [],
@@ -2022,14 +1967,14 @@
      "video": "V1",
      "time": 110.0,
      "angles": [
-      147.0,
-      117.5,
-      90.0,
-      47.0,
-      171.5,
-      161.0,
-      172.9,
-      173.4
+      146.2,
+      115.8,
+      88.9,
+      46.5,
+      null,
+      160.9,
+      null,
+      173.3
      ]
     },
     {
@@ -2037,26 +1982,26 @@
      "time": 127.0,
      "angles": [
       null,
-      133.6,
+      131.4,
       null,
-      65.8,
-      138.6,
-      163.4,
-      177.9,
-      156.8
+      65.9,
+      138.1,
+      162.9,
+      177.3,
+      157.5
      ]
     },
     {
      "video": "V3",
      "time": 199.0,
      "angles": [
-      147.2,
+      145.5,
       null,
-      85.4,
+      84.6,
       null,
-      160.3,
+      158.7,
       null,
-      150.3,
+      153.7,
       null
      ]
     },
@@ -2064,46 +2009,46 @@
      "video": "V4",
      "time": 165.0,
      "angles": [
-      134.8,
-      123.4,
-      76.3,
-      52.2,
-      118.1,
-      153.6,
-      162.6,
-      146.4
+      135.0,
+      123.6,
+      79.1,
+      50.9,
+      113.8,
+      149.5,
+      155.5,
+      146.8
      ]
     }
    ]
   },
   {
    "id": "M010.2",
-   "index": 22,
+   "index": 21,
    "movement_no": 10,
    "movement_name": "Left Brush Knee and Push 1",
-   "sub_name": "Left hand brushes knee and right hand moves by right ear and extends forward",
+   "sub_name": "Go back to left brush knee",
    "hold_s": 0.25,
    "instruction": "Left hand brushes knee and right hand moves by right ear and extends forward. Shift your weight to your left foot.",
    "key_points": "Keep the key points from the previous left brush knee in mind.",
    "mistakes": "",
    "target": [
-    153.0,
-    126.7,
-    29.0,
-    79.2,
-    155.6,
-    164.1,
-    158.6,
+    143.0,
+    128.7,
+    30.9,
+    81.0,
+    156.2,
+    162.3,
+    157.5,
     171.3
    ],
    "tol": [
-    18.0,
+    21.3,
     12.0,
     18.0,
     12.0,
+    18.8,
     12.0,
-    12.0,
-    32.1,
+    33.5,
     18.0
    ],
    "weight": [
@@ -2117,7 +2062,7 @@
     1.0
    ],
    "n_videos_per_joint": [
-    1,
+    2,
     4,
     2,
     4,
@@ -2135,13 +2080,13 @@
      "time": 119.0,
      "angles": [
       null,
-      127.0,
+      126.5,
       null,
-      76.1,
-      160.5,
-      162.3,
-      174.8,
-      173.6
+      79.5,
+      159.9,
+      164.0,
+      174.4,
+      173.8
      ]
     },
     {
@@ -2149,26 +2094,26 @@
      "time": 137.0,
      "angles": [
       null,
-      124.7,
+      123.9,
       null,
-      78.0,
-      130.8,
-      168.5,
-      174.4,
-      169.0
+      79.0,
+      131.1,
+      168.3,
+      174.0,
+      168.9
      ]
     },
     {
      "video": "V3",
      "time": 214.0,
      "angles": [
-      null,
-      126.3,
-      33.4,
-      80.3,
-      153.6,
-      165.9,
-      142.7,
+      132.3,
+      131.0,
+      35.8,
+      82.4,
+      152.6,
+      160.6,
+      140.9,
       null
      ]
     },
@@ -2176,21 +2121,21 @@
      "video": "V4",
      "time": 175.0,
      "angles": [
-      153.0,
-      136.0,
-      24.5,
-      84.5,
-      157.6,
-      154.8,
-      133.6,
-      131.1
+      153.7,
+      136.2,
+      25.9,
+      85.4,
+      171.4,
+      133.2,
+      128.6,
+      123.9
      ]
     }
    ]
   },
   {
    "id": "M011.1",
-   "index": 23,
+   "index": 22,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
    "sub_name": "Left foot pivots counterclockwise",
@@ -2200,13 +2145,13 @@
    "mistakes": "",
    "target": [
     null,
-    108.9,
+    106.8,
     null,
-    77.5,
-    156.0,
-    171.6,
+    78.3,
+    152.7,
+    169.8,
     171.5,
-    173.0
+    173.2
    ],
    "tol": [
     null,
@@ -2247,36 +2192,36 @@
      "time": 123.0,
      "angles": [
       null,
-      108.9,
+      106.8,
       null,
-      77.5,
-      156.0,
-      171.6,
+      78.3,
+      152.7,
+      169.8,
       171.5,
-      173.0
+      173.2
      ]
     }
    ]
   },
   {
    "id": "M011.2",
-   "index": 24,
+   "index": 23,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
-   "sub_name": "Left hand moves back to left ear while right foot steps up and right hand brushes right knee",
+   "sub_name": "Brush right knee while moving forward",
    "hold_s": 0.25,
    "instruction": "Left hand moves back to left ear while right foot steps up and right hand brushes right knee",
    "key_points": "Keep most of your weight on the left foot.",
    "mistakes": "Stepping too far. If you feel like you need to really reach forward or lower yourself to step, you're overdoing it.",
    "target": [
     null,
-    131.4,
-    84.0,
-    64.0,
-    157.2,
-    131.4,
-    172.7,
-    159.4
+    133.4,
+    87.0,
+    63.5,
+    157.7,
+    130.4,
+    172.3,
+    161.3
    ],
    "tol": [
     null,
@@ -2317,35 +2262,35 @@
      "time": 128.0,
      "angles": [
       null,
-      131.4,
-      84.0,
-      64.0,
-      157.2,
-      131.4,
-      172.7,
-      159.4
+      133.4,
+      87.0,
+      63.5,
+      157.7,
+      130.4,
+      172.3,
+      161.3
      ]
     }
    ]
   },
   {
    "id": "M011.3",
-   "index": 25,
+   "index": 24,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
-   "sub_name": "Left hand extends outwards while right foot steps up again",
+   "sub_name": "Finish moving forward",
    "hold_s": 0.6,
    "instruction": "Left hand extends outwards while right foot steps up again",
    "key_points": "You should now be in a bow stance.",
    "mistakes": "Right palm too far back; left hand too high or low",
    "target": [
-    142.6,
-    140.9,
-    88.3,
-    26.4,
-    155.1,
-    145.5,
-    121.2,
+    140.8,
+    141.6,
+    89.6,
+    26.7,
+    156.9,
+    145.1,
+    127.6,
     150.7
    ],
    "tol": [
@@ -2387,13 +2332,13 @@
      "time": 131.0,
      "angles": [
       null,
-      149.3,
+      150.0,
       null,
-      21.9,
-      159.4,
-      144.5,
-      174.6,
-      154.7
+      22.1,
+      158.4,
+      144.0,
+      173.7,
+      154.2
      ]
     },
     {
@@ -2401,48 +2346,48 @@
      "time": 150.0,
      "angles": [
       null,
-      132.6,
+      133.1,
       null,
-      30.8,
-      150.4,
-      136.7,
-      121.6,
-      147.4
+      31.3,
+      147.3,
+      138.0,
+      129.8,
+      147.2
      ]
     },
     {
      "video": "V3",
      "time": 231.0,
      "angles": [
-      149.6,
+      148.8,
       null,
-      90.5,
+      91.4,
       null,
-      153.2,
+      155.4,
       159.8,
-      120.8,
-      154.0
+      125.3,
+      154.6
      ]
     },
     {
      "video": "V4",
      "time": 187.0,
      "angles": [
-      135.5,
+      132.8,
       null,
-      86.0,
+      87.8,
       null,
-      157.0,
-      146.5,
-      154.3,
-      146.5
+      159.5,
+      146.2,
+      154.1,
+      142.6
      ]
     }
    ]
   },
   {
    "id": "M012.1",
-   "index": 26,
+   "index": 25,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
    "sub_name": "Right foot pivots counterclockwise",
@@ -2452,13 +2397,13 @@
    "mistakes": "",
    "target": [
     null,
-    105.6,
+    107.7,
     null,
-    50.7,
-    161.7,
-    149.4,
-    178.2,
-    174.3
+    55.1,
+    163.9,
+    151.9,
+    177.3,
+    175.9
    ],
    "tol": [
     null,
@@ -2499,36 +2444,36 @@
      "time": 134.0,
      "angles": [
       null,
-      105.6,
+      107.7,
       null,
-      50.7,
-      161.7,
-      149.4,
-      178.2,
-      174.3
+      55.1,
+      163.9,
+      151.9,
+      177.3,
+      175.9
      ]
     }
    ]
   },
   {
    "id": "M012.2",
-   "index": 27,
+   "index": 26,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
-   "sub_name": "Right hand moves back to right ear while left foot steps up and left hand brushes left knee",
+   "sub_name": "Brush left knee while moving forward",
    "hold_s": 0.25,
    "instruction": "Right hand moves back to right ear while left foot steps up and left hand brushes left knee",
    "key_points": "Keep most of your weight on the right foot.",
    "mistakes": "Stepping too far. If you feel like you need to really reach forward or lower yourself to step, you're overdoing it.",
    "target": [
-    112.2,
-    98.6,
-    41.7,
-    49.1,
-    168.6,
-    153.5,
-    148.6,
-    149.6
+    111.0,
+    98.0,
+    43.5,
+    50.9,
+    169.9,
+    152.5,
+    149.6,
+    150.6
    ],
    "tol": [
     18.0,
@@ -2568,46 +2513,46 @@
      "video": "V1",
      "time": 139.0,
      "angles": [
-      112.2,
-      98.6,
-      41.7,
-      49.1,
-      168.6,
-      153.5,
-      148.6,
-      149.6
+      111.0,
+      98.0,
+      43.5,
+      50.9,
+      169.9,
+      152.5,
+      149.6,
+      150.6
      ]
     }
    ]
   },
   {
    "id": "M012.3",
-   "index": 28,
+   "index": 27,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
-   "sub_name": "Right hand extends outwards while left foot steps up again",
+   "sub_name": "Finish moving forward",
    "hold_s": 0.6,
    "instruction": "Right hand extends outwards while left foot steps up again",
    "key_points": "You should now be in a bow stance.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
-    144.6,
-    129.4,
+    144.2,
+    131.5,
     null,
-    85.5,
-    148.6,
-    167.3,
-    157.3,
-    166.2
+    86.3,
+    149.8,
+    162.6,
+    157.6,
+    165.3
    ],
    "tol": [
-    31.2,
-    24.5,
+    31.8,
+    24.6,
     null,
     12.0,
     12.0,
-    20.1,
-    35.1,
+    22.0,
+    36.7,
     12.0
    ],
    "weight": [
@@ -2639,13 +2584,13 @@
      "time": 142.0,
      "angles": [
       null,
-      109.2,
+      108.8,
       null,
-      61.6,
-      157.0,
-      167.3,
-      177.4,
-      176.6
+      60.4,
+      157.6,
+      162.6,
+      178.1,
+      176.2
      ]
     },
     {
@@ -2653,26 +2598,26 @@
      "time": 165.0,
      "angles": [
       null,
-      129.4,
+      131.5,
       null,
-      85.5,
-      142.1,
-      177.4,
-      172.3,
-      166.2
+      86.3,
+      148.9,
+      176.5,
+      173.9,
+      165.3
      ]
     },
     {
      "video": "V3",
      "time": 250.0,
      "angles": [
-      129.0,
+      128.3,
       null,
-      83.7,
+      83.1,
       null,
-      151.7,
+      150.7,
       null,
-      132.8,
+      128.1,
       null
      ]
     },
@@ -2681,20 +2626,20 @@
      "time": 200.0,
      "angles": [
       160.2,
-      141.7,
-      30.6,
-      85.9,
-      145.5,
-      154.0,
-      142.3,
-      163.2
+      143.8,
+      30.9,
+      86.8,
+      137.6,
+      151.6,
+      141.4,
+      163.9
      ]
     }
    ]
   },
   {
    "id": "M013.1",
-   "index": 29,
+   "index": 28,
    "movement_no": 13,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Step up with right foot",
@@ -2749,7 +2694,7 @@
   },
   {
    "id": "M013.2",
-   "index": 30,
+   "index": 29,
    "movement_no": 13,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "Hands come up while stepping up with left foot",
@@ -2758,17 +2703,17 @@
    "key_points": "Fingers should be pointing forwards. Left foot in front of right. Your right heel should be touching the ground while your right heel is off the ground.",
    "mistakes": "Too much weight on front foot",
    "target": [
-    126.7,
-    123.7,
-    79.8,
-    54.7,
-    143.8,
-    144.1,
-    150.1,
-    138.9
+    121.4,
+    123.9,
+    77.8,
+    55.0,
+    145.1,
+    145.8,
+    148.8,
+    147.5
    ],
    "tol": [
-    13.4,
+    12.0,
     18.0,
     12.0,
     18.0,
@@ -2788,9 +2733,9 @@
     1.0
    ],
    "n_videos_per_joint": [
-    4,
+    3,
     2,
-    4,
+    3,
     2,
     3,
     3,
@@ -2805,41 +2750,41 @@
      "video": "V1",
      "time": 150.0,
      "angles": [
-      133.2,
-      116.5,
-      83.6,
-      54.1,
       null,
-      154.3,
+      118.2,
       null,
-      174.2
+      55.6,
+      null,
+      155.4,
+      null,
+      174.7
      ]
     },
     {
      "video": "V2",
      "time": 173.0,
      "angles": [
-      120.2,
-      130.8,
-      67.2,
-      55.2,
+      121.3,
+      129.5,
+      69.8,
+      54.3,
+      145.1,
       143.8,
-      143.8,
-      167.5,
-      138.3
+      167.6,
+      139.8
      ]
     },
     {
      "video": "V3",
      "time": 268.0,
      "angles": [
-      137.4,
+      140.0,
       null,
-      81.6,
+      80.8,
       null,
-      149.4,
+      148.8,
       null,
-      150.1,
+      148.7,
       null
      ]
     },
@@ -2847,46 +2792,46 @@
      "video": "V4",
      "time": 209.0,
      "angles": [
-      119.8,
+      121.4,
       null,
-      78.0,
+      77.8,
       null,
-      136.5,
-      144.1,
-      146.3,
-      139.5
+      133.4,
+      145.8,
+      148.8,
+      155.2
      ]
     }
    ]
   },
   {
    "id": "M014.1",
-   "index": 31,
+   "index": 30,
    "movement_no": 14,
    "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Left Brush Knee and right hand moves by right ear",
+   "sub_name": "Go back to left brush knee",
    "hold_s": 0.6,
    "instruction": "Left hand brushes knee and right hand moves by right ear and extends forward. Shift your weight to your left foot.",
    "key_points": "Keep the key points from the previous left brush knee in mind.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
-    139.9,
-    136.7,
+    139.4,
+    135.4,
     null,
-    90.3,
-    149.7,
-    162.3,
-    167.0,
-    161.2
+    91.3,
+    150.0,
+    170.0,
+    166.8,
+    164.6
    ],
    "tol": [
-    36.1,
-    13.0,
+    33.4,
+    12.0,
     null,
     12.0,
-    18.0,
-    21.6,
-    18.0,
+    12.0,
+    12.0,
+    15.6,
     12.0
    ],
    "weight": [
@@ -2904,10 +2849,10 @@
     3,
     0,
     3,
-    2,
-    4,
-    2,
-    4
+    3,
+    3,
+    3,
+    3
    ],
    "cues": [],
    "thumbnail": "thumbs/M014.1.jpg",
@@ -2918,13 +2863,13 @@
      "time": 159.0,
      "angles": [
       null,
-      130.2,
+      131.3,
       null,
-      88.2,
-      null,
-      173.0,
-      null,
-      171.5
+      86.3,
+      164.3,
+      170.0,
+      166.8,
+      172.9
      ]
     },
     {
@@ -2932,73 +2877,73 @@
      "time": 183.0,
      "angles": [
       null,
-      136.7,
+      135.4,
       null,
-      90.3,
-      148.8,
-      173.2,
-      175.7,
-      161.9
+      91.3,
+      147.2,
+      174.7,
+      174.6,
+      162.5
      ]
     },
     {
      "video": "V3",
      "time": 280.0,
      "angles": [
-      121.8,
+      122.6,
       null,
-      75.4,
+      79.7,
       null,
-      150.6,
-      138.9,
-      158.2,
-      160.6
+      150.0,
+      null,
+      157.2,
+      null
      ]
     },
     {
      "video": "V4",
      "time": 220.0,
      "angles": [
-      158.0,
-      152.3,
-      32.6,
-      98.7,
-      119.7,
-      151.6,
-      131.1,
-      157.4
+      156.1,
+      151.0,
+      32.8,
+      96.9,
+      120.5,
+      152.0,
+      128.3,
+      164.6
      ]
     }
    ]
   },
   {
    "id": "M015.1",
-   "index": 32,
+   "index": 31,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Left foot pivots counterclockwise, hands shift left",
+   "sub_name": "Prepare to move forward",
    "hold_s": 0.25,
    "instruction": "Left foot pivots counterclockwise, hands shift left",
    "key_points": "Your weight gradually shifts forward to the left foot after it has pivoted.",
    "mistakes": "",
    "target": [
-    143.0,
-    144.9,
-    27.7,
-    84.7,
-    149.0,
-    164.9,
-    159.7,
-    161.0
+    145.6,
+    144.5,
+    29.1,
+    83.6,
+    149.1,
+    165.3,
+    161.6,
+    160.7
    ],
    "tol": [
-    22.4,
-    13.0,
-    26.9,
-    17.5,
+    20.3,
+    13.2,
+    21.7,
     12.0,
+    12.1,
     12.0,
-    25.3,
+    26.0,
     12.0
    ],
    "weight": [
@@ -3030,13 +2975,13 @@
      "time": 162.0,
      "angles": [
       null,
-      109.6,
+      108.0,
       null,
-      75.9,
-      148.5,
-      163.5,
-      179.5,
-      164.4
+      77.8,
+      149.1,
+      163.0,
+      175.3,
+      165.3
      ]
     },
     {
@@ -3044,64 +2989,64 @@
      "time": 186.0,
      "angles": [
       null,
-      144.9,
+      144.5,
       null,
-      84.7,
-      149.0,
-      166.4,
-      169.7,
-      147.7
+      83.6,
+      143.1,
+      167.5,
+      173.8,
+      147.6
      ]
     },
     {
      "video": "V3",
      "time": 286.0,
      "angles": [
-      154.2,
-      137.1,
-      14.3,
-      42.1,
-      162.4,
-      156.1,
-      144.5,
-      161.0
+      155.7,
+      137.6,
+      18.3,
+      42.2,
+      164.3,
+      153.2,
+      149.3,
+      160.7
      ]
     },
     {
      "video": "V4",
      "time": 223.0,
      "angles": [
-      131.8,
-      151.4,
-      41.2,
-      93.6,
-      111.8,
-      168.7,
-      149.6,
-      119.1
+      135.4,
+      151.2,
+      40.0,
+      91.4,
+      113.1,
+      169.1,
+      146.3,
+      123.5
      ]
     }
    ]
   },
   {
    "id": "M015.2",
-   "index": 33,
+   "index": 32,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Right foot kicks the ground, left hand brushes left knee",
+   "sub_name": "Kick and brush",
    "hold_s": 0.25,
    "instruction": "Right foot kicks the ground, as your right hand moves down and inward",
    "key_points": "Most of your weight should be on the the left.",
    "mistakes": "",
    "target": [
-    126.3,
-    100.9,
-    70.9,
-    49.2,
-    159.7,
-    123.0,
-    123.9,
-    154.5
+    127.3,
+    102.3,
+    68.5,
+    52.8,
+    160.9,
+    120.8,
+    124.4,
+    152.8
    ],
    "tol": [
     18.0,
@@ -3110,8 +3055,8 @@
     18.0,
     12.0,
     18.0,
-    22.5,
-    18.0
+    26.3,
+    21.1
    ],
    "weight": [
     1.0,
@@ -3144,72 +3089,72 @@
       null,
       null,
       null,
-      48.7,
-      165.0,
-      164.6,
-      173.8,
-      163.2
+      49.5,
+      165.8,
+      164.7,
+      174.9,
+      163.4
      ]
     },
     {
      "video": "V2",
      "time": 190.0,
      "angles": [
-      123.6,
+      123.0,
       null,
-      64.1,
+      60.4,
       null,
-      159.7,
-      119.7,
-      112.7,
-      110.0
+      160.9,
+      120.9,
+      111.2,
+      106.8
      ]
     },
     {
      "video": "V3",
      "time": 290.0,
      "angles": [
-      129.0,
-      100.9,
-      77.7,
-      49.8,
-      158.7,
-      126.3,
-      135.2,
-      145.8
+      131.5,
+      102.3,
+      76.6,
+      56.0,
+      159.4,
+      120.7,
+      137.5,
+      142.3
      ]
     }
    ]
   },
   {
    "id": "M015.3",
-   "index": 34,
+   "index": 33,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Left hand blocks",
+   "sub_name": "Block",
    "hold_s": 0.25,
    "instruction": "Left hand blocks at heart level, right foot steps up, and right hand forms a fist while moving towards your right side",
    "key_points": "You are blocking an attack with your left hand by brushing it away.",
    "mistakes": "",
    "target": [
-    121.2,
-    124.4,
-    68.1,
-    43.1,
-    168.3,
-    161.0,
-    141.9,
-    159.7
+    119.1,
+    126.4,
+    67.2,
+    43.3,
+    170.2,
+    161.1,
+    141.2,
+    161.9
    ],
    "tol": [
     12.0,
     18.0,
     18.0,
-    24.1,
+    24.7,
     18.0,
-    14.5,
+    12.5,
     18.0,
-    14.8
+    12.0
    ],
    "weight": [
     1.0,
@@ -3239,14 +3184,14 @@
      "video": "V1",
      "time": 172.0,
      "angles": [
-      118.6,
-      132.8,
-      65.7,
+      116.7,
+      134.8,
+      65.1,
       31.0,
-      165.6,
-      161.0,
-      168.4,
-      159.7
+      166.7,
+      161.1,
+      167.4,
+      161.9
      ]
     },
     {
@@ -3254,71 +3199,71 @@
      "time": 196.0,
      "angles": [
       null,
-      115.9,
+      118.0,
       null,
-      55.2,
+      55.6,
       null,
-      152.9,
+      154.9,
       null,
-      137.9
+      146.6
      ]
     },
     {
      "video": "V3",
      "time": 292.0,
      "angles": [
-      133.6,
+      132.6,
       null,
-      70.4,
+      69.4,
       null,
-      170.9,
-      168.3,
-      141.9,
-      167.1
+      173.7,
+      168.7,
+      141.2,
+      167.3
      ]
     },
     {
      "video": "V4",
      "time": 226.0,
      "angles": [
-      121.2,
+      119.1,
       null,
-      40.6,
+      40.7,
       null,
-      124.0,
-      115.8,
-      99.5,
-      91.1
+      121.7,
+      112.2,
+      100.7,
+      88.4
      ]
     }
    ]
   },
   {
    "id": "M015.4",
-   "index": 35,
+   "index": 34,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Right hand punches, right foot steps up",
+   "sub_name": "Punch and step up",
    "hold_s": 0.6,
    "instruction": "Right hand punches, left foot steps up",
    "key_points": "The punch is a counter to that attack.",
    "mistakes": "All movements not combined together. This is a complex set of actions",
    "target": [
-    131.1,
+    132.2,
     131.9,
-    57.2,
-    76.9,
-    137.8,
-    172.2,
-    122.1,
-    166.5
+    57.0,
+    76.8,
+    140.1,
+    171.8,
+    125.4,
+    167.8
    ],
    "tol": [
     18.0,
     18.0,
     18.0,
     18.0,
-    25.7,
+    28.1,
     18.0,
     18.0,
     18.0
@@ -3352,13 +3297,13 @@
      "time": 175.0,
      "angles": [
       null,
-      132.9,
+      133.3,
       null,
-      82.6,
+      83.0,
       null,
-      171.6,
+      170.8,
       null,
-      168.0
+      170.9
      ]
     },
     {
@@ -3366,26 +3311,26 @@
      "time": 200.0,
      "angles": [
       null,
-      130.9,
+      130.5,
       null,
-      71.2,
+      70.5,
       null,
       172.8,
       null,
-      165.0
+      164.7
      ]
     },
     {
      "video": "V3",
      "time": 298.0,
      "angles": [
-      131.1,
+      132.2,
       null,
-      61.4,
+      61.8,
       null,
-      150.6,
+      154.1,
       null,
-      125.2,
+      132.1,
       null
      ]
     },
@@ -3395,44 +3340,44 @@
      "angles": [
       null,
       null,
-      53.0,
+      52.3,
       null,
-      124.9,
-      143.5,
-      119.1,
-      139.5
+      126.0,
+      142.3,
+      118.8,
+      138.9
      ]
     }
    ]
   },
   {
    "id": "M016.1",
-   "index": 36,
+   "index": 35,
    "movement_no": 16,
    "movement_name": "Apparent Close Up, Push",
-   "sub_name": "Right hand moves back and left hand brushes bottom of wrist",
+   "sub_name": "Retract",
    "hold_s": 0.25,
    "instruction": "Right hand moves back and left hand brushes bottom of wrist",
    "key_points": "Almost like you're wiping something off of the bottom of your right wrist",
    "mistakes": "",
    "target": [
     null,
-    96.3,
+    96.7,
     54.0,
-    37.5,
-    141.9,
-    157.5,
-    153.8,
-    131.2
+    38.1,
+    137.2,
+    157.9,
+    157.4,
+    135.8
    ],
    "tol": [
     null,
-    21.4,
+    20.4,
     18.0,
     18.0,
-    19.5,
+    18.0,
     12.0,
-    12.0,
+    18.0,
     18.0
    ],
    "weight": [
@@ -3450,9 +3395,9 @@
     2,
     2,
     2,
+    2,
     3,
-    3,
-    3,
+    2,
     2
    ],
    "cues": [],
@@ -3464,13 +3409,13 @@
      "time": 180.0,
      "angles": [
       null,
-      85.6,
+      86.5,
       null,
-      31.4,
+      34.0,
       null,
-      157.5,
+      157.9,
       null,
-      167.7
+      167.6
      ]
     },
     {
@@ -3480,24 +3425,24 @@
       null,
       106.9,
       null,
-      43.6,
-      151.6,
-      159.3,
-      164.9,
-      136.8
+      42.3,
+      null,
+      158.8,
+      null,
+      132.2
      ]
     },
     {
      "video": "V3",
      "time": 305.0,
      "angles": [
-      137.0,
+      135.4,
       null,
-      55.7,
+      54.0,
       null,
-      141.9,
+      142.1,
       null,
-      152.7,
+      153.1,
       null
      ]
     },
@@ -3505,45 +3450,45 @@
      "video": "V4",
      "time": 245.0,
      "angles": [
-      94.5,
+      96.5,
       null,
-      52.4,
+      54.0,
       null,
-      131.9,
-      143.6,
-      153.8,
-      125.6
+      132.3,
+      146.4,
+      161.7,
+      139.3
      ]
     }
    ]
   },
   {
    "id": "M016.2",
-   "index": 37,
+   "index": 36,
    "movement_no": 16,
    "movement_name": "Apparent Close Up, Push",
-   "sub_name": "Both hands push",
+   "sub_name": "Push",
    "hold_s": 0.6,
    "instruction": "Both hands push forwards.",
    "key_points": "Express your energy with your palms",
    "mistakes": "Not pushing in front of you.",
    "target": [
-    133.7,
+    132.9,
     125.2,
-    76.2,
-    79.4,
-    158.8,
-    162.8,
-    168.0,
-    166.9
+    77.5,
+    78.8,
+    157.9,
+    158.9,
+    167.1,
+    164.6
    ],
    "tol": [
     18.0,
     18.0,
-    35.5,
+    36.6,
     18.0,
     18.0,
-    15.6,
+    17.1,
     18.0,
     12.0
    ],
@@ -3576,13 +3521,13 @@
      "time": 185.0,
      "angles": [
       null,
-      126.2,
+      125.9,
       null,
-      80.3,
-      159.3,
-      165.8,
-      175.5,
-      176.3
+      80.1,
+      157.1,
+      167.2,
+      173.8,
+      174.4
      ]
     },
     {
@@ -3590,72 +3535,72 @@
      "time": 212.0,
      "angles": [
       null,
-      124.2,
+      124.4,
       null,
-      78.5,
+      77.5,
       null,
-      175.5,
+      176.9,
       null,
-      169.2
+      169.0
      ]
     },
     {
      "video": "V3",
      "time": 313.0,
      "angles": [
-      140.8,
+      139.5,
       null,
-      94.0,
+      95.8,
       null,
-      158.3,
-      159.9,
-      160.5,
-      164.7
+      158.7,
+      150.2,
+      160.3,
+      160.2
      ]
     },
     {
      "video": "V4",
      "time": 250.0,
      "angles": [
-      126.7,
+      126.3,
       null,
-      58.5,
+      59.2,
       null,
-      113.0,
-      148.8,
-      123.9,
-      163.6
+      112.2,
+      150.5,
+      123.1,
+      159.6
      ]
     }
    ]
   },
   {
    "id": "M017.1",
-   "index": 38,
+   "index": 37,
    "movement_no": 17,
    "movement_name": "Cross Hands",
-   "sub_name": "Both hands turn 90 degrees and both feet turn roughly 90 degrees",
+   "sub_name": "Turn 90 degrees",
    "hold_s": 0.25,
    "instruction": "Both hands turn 90 degrees and both feet turn roughly 90 degrees, your right foot going first",
    "key_points": "",
    "mistakes": "Not facing forwards, the direction you started with.",
    "target": [
-    136.1,
-    119.9,
-    75.7,
-    76.9,
-    158.0,
+    134.5,
+    119.8,
+    75.1,
+    78.0,
+    157.9,
     162.8,
-    158.6,
-    157.2
+    158.1,
+    157.3
    ],
    "tol": [
     18.0,
     18.0,
     18.0,
-    19.2,
     19.0,
-    22.3,
+    18.0,
+    20.9,
     18.0,
     18.0
    ],
@@ -3687,35 +3632,35 @@
      "video": "V1",
      "time": 190.0,
      "angles": [
-      132.0,
-      116.2,
-      69.1,
-      67.2,
-      167.5,
-      173.9,
-      154.4,
-      154.8
+      131.1,
+      117.0,
+      68.6,
+      68.5,
+      166.2,
+      173.3,
+      154.7,
+      154.9
      ]
     },
     {
      "video": "V3",
      "time": 319.0,
      "angles": [
-      140.2,
-      123.6,
-      82.3,
-      86.5,
-      148.5,
-      151.6,
-      162.7,
-      159.6
+      137.9,
+      122.6,
+      81.6,
+      87.5,
+      149.5,
+      152.4,
+      161.6,
+      159.7
      ]
     }
    ]
   },
   {
    "id": "M017.2",
-   "index": 39,
+   "index": 38,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Hands cross",
@@ -3724,24 +3669,24 @@
    "key_points": "Your left forearm is in front of your right.",
    "mistakes": "Left forearm behind the right forearm",
    "target": [
-    116.8,
-    112.0,
-    53.9,
-    49.1,
-    164.4,
-    164.2,
-    145.1,
-    154.1
+    119.6,
+    111.8,
+    53.0,
+    50.7,
+    164.6,
+    164.6,
+    145.6,
+    154.9
    ],
    "tol": [
     18.0,
     18.0,
-    24.8,
+    20.7,
+    12.2,
     12.0,
+    22.0,
     12.0,
-    21.3,
-    12.0,
-    24.6
+    22.9
    ],
    "weight": [
     1.0,
@@ -3771,28 +3716,28 @@
      "video": "V1",
      "time": 196.0,
      "angles": [
-      118.3,
+      123.3,
       107.1,
-      53.9,
-      49.1,
-      167.7,
-      173.7,
-      145.1,
-      158.7
+      53.0,
+      50.7,
+      168.1,
+      174.5,
+      145.6,
+      158.9
      ]
     },
     {
      "video": "V2",
      "time": 224.0,
      "angles": [
-      115.3,
-      116.8,
-      41.5,
-      43.3,
-      167.4,
-      175.9,
-      149.9,
-      149.4
+      116.0,
+      116.4,
+      42.6,
+      42.6,
+      169.6,
+      176.9,
+      151.6,
+      150.9
      ]
     },
     {
@@ -3801,12 +3746,12 @@
      "angles": [
       null,
       null,
-      67.0,
+      66.9,
       null,
-      161.4,
-      154.6,
-      175.2,
-      174.0
+      161.1,
+      154.8,
+      174.1,
+      173.8
      ]
     },
     {
@@ -3816,18 +3761,18 @@
       null,
       null,
       null,
-      57.0,
-      146.2,
-      140.8,
-      135.2,
-      129.9
+      56.7,
+      146.8,
+      142.6,
+      137.6,
+      130.4
      ]
     }
    ]
   },
   {
    "id": "M017.3",
-   "index": 40,
+   "index": 39,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Hands go to the side and then go down",
@@ -3836,14 +3781,14 @@
    "key_points": "You should end up in the beginning position.",
    "mistakes": "",
    "target": [
-    164.4,
-    139.6,
-    16.3,
-    16.9,
-    174.7,
-    172.7,
-    159.9,
-    168.4
+    156.4,
+    142.0,
+    19.0,
+    17.4,
+    169.0,
+    163.6,
+    165.3,
+    171.8
    ],
    "tol": [
     18.0,
@@ -3883,14 +3828,14 @@
      "video": "V3",
      "time": 349.0,
      "angles": [
-      164.4,
-      139.6,
-      16.3,
-      16.9,
-      174.7,
-      172.7,
-      159.9,
-      168.4
+      156.4,
+      142.0,
+      19.0,
+      17.4,
+      169.0,
+      163.6,
+      165.3,
+      171.8
      ]
     }
    ]

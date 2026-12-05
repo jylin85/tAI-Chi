@@ -230,12 +230,9 @@ internal data class V2State(
     val holdFraction: Float,         // 0..1 while HOLDING
     val banner: String?,             // "Matched! Next: ..." / "Sequence complete - well done!"
     val averageMatched: Double,      // average best score over matched poses (for the COMPLETE screen)
-<<<<<<< HEAD
-    val justPassed: Boolean = false, // true only on the update in which a pose was held long enough (not for Skip)
-=======
     /** NEW: joints hidden for longer than lostGraceS that are no longer being checked for this pose (max 3). */
     val hidden: List<String> = emptyList(),
->>>>>>> bbf923d6f07f3f3e6058bdaedde45978445f170f
+    val justPassed: Boolean = false, // true only on the update in which a pose was held long enough (not for Skip)
 )
 
 /** Mirrors the main loop of coach_v2.py: per-keyframe hold time, skip/previous/restart, best score per pose. */

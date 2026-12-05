@@ -62,17 +62,48 @@ class PoseFrame(
     val posePassed: Boolean = false,
 )
 
-data class ReferenceImage(val label: String, val bitmap: Bitmap)
+/**
+ * The pose the user is asked to copy.
+ *
+ * @param label position and full name in one line, e.g. "Pose 2/41 · Beginning Hands up"
+ * @param bitmap the picture to copy, or null if this pose has none
+ * @param title what to do, in a few words, e.g. "Hands up"
+ * @param movement the movement the pose belongs to, e.g. "Beginning"
+ * @param instruction how to do it, in a sentence or two
+ * @param step position in the routine, e.g. "Pose 2/41"
+ */
+data class ReferenceImage(
+    val label: String,
+    val bitmap: Bitmap?,
+    val title: String = "",
+    val movement: String = "",
+    val instruction: String = "",
+    val step: String = "",
+)
 
 data class PoseFeedback(
     val title: String,
     val detail: String,
     val severity: Severity = Severity.INFO,
     /** Optional picture shown on the card (e.g. the pose to copy). Engines keep the instance stable between frames. */
-    val thumbnail: Bitmap? = null
+    val thumbnail: Bitmap? = null,
+    /** What this item is, so the UI can place it (e.g. the live score above the camera, guidance in a side panel). */
+    val role: FeedbackRole = FeedbackRole.OTHER,
 )
 
 enum class Severity { INFO, GOOD, TIP, WARNING }
+
+enum class FeedbackRole {
+    /** Where the user is right now: match score, holding, "can't see you", sequence complete. At most one per frame. */
+    STATUS,
+    /** A correction to make, e.g. "Bend your left knee more". */
+    CUE,
+    /** A short-lived announcement, e.g. "Matched! Next: ...". */
+    BANNER,
+    /** Reference text for the current pose: instruction, key points, common mistakes. */
+    GUIDANCE,
+    OTHER,
+}
 
 /**
  * Deliberately does not invent form corrections. Replace this implementation with
