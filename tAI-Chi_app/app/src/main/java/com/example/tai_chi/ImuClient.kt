@@ -55,6 +55,19 @@ class ImuClient(context: Context) {
     )
 
     /**
+     * What the band's own neural network says the wrist is doing (XIAOinterfaceAppTablet/smoothness.h).
+     * [label]: 0 still, 1 smooth, 2 jerky, or [Motion.NONE] if the band's firmware holds no trained model.
+     * [confidence]: how sure the network is, 0-100.
+     */
+    data class Motion(val label: Int, val confidence: Int) {
+        val text: String get() = when (label) {
+            0 -> "still"; 1 -> "smooth"; 2 -> "jerky"
+            else -> "not trained yet"
+        }
+        companion object { const val NONE = 255 }
+    }
+
+    /**
      * Called for every reading, on a Bluetooth thread, as soon as it arrives (used to record sessions).
      * Must return quickly: hand the work to another thread.
      */
@@ -64,6 +77,8 @@ class ImuClient(context: Context) {
      * [clock]: one line about time sync for the debug readout, or null before any data.
      * [battery]: the band's battery, or null if not known yet. [batterySupported] is false for bands
      * running firmware that does not report the battery.
+     * [motion]: the band's latest on-device movement decision, or null before the first one (and always
+     * null for bands running firmware without the classifier).
      */
     data class State(
         val status: String,
@@ -71,6 +86,7 @@ class ImuClient(context: Context) {
         val clock: String? = null,
         val battery: Battery? = null,
         val batterySupported: Boolean = true,
+        val motion: Motion? = null,
     )
 
     val left = mutableStateOf(State("Searching for tAIChi-L…"))
@@ -87,7 +103,8 @@ class ImuClient(context: Context) {
         val clock = ClockSync()
         var lastSeq = -1
         var lost = 0L
-        fun reset() { clock.reset(); lastSeq = -1; lost = 0 }
+        var motion: Motion? = null
+        fun reset() { clock.reset(); lastSeq = -1; lost = 0; motion = null }
     }
     private val links = mapOf(Side.LEFT to Link(), Side.RIGHT to Link())
 
@@ -238,6 +255,18 @@ class ImuClient(context: Context) {
                 gatt.disconnect()
                 return
             }
+            subscribe(gatt, ch)
+        }
+
+        // Android allows one Bluetooth request at a time, so the band's movement decisions are subscribed
+        // to only once the subscription to the IMU data has been confirmed.
+        override fun onDescriptorWrite(gatt: BluetoothGatt, descriptor: BluetoothGattDescriptor, status: Int) {
+            if (descriptor.characteristic.uuid != DATA_UUID) return
+            gatt.getService(SERVICE_UUID)?.getCharacteristic(MOTION_UUID)?.let { subscribe(gatt, it) }
+        }
+
+        private fun subscribe(gatt: BluetoothGatt, ch: BluetoothGattCharacteristic) {
+            val cccd = ch.getDescriptor(CCCD_UUID) ?: return
             gatt.setCharacteristicNotification(ch, true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 gatt.writeDescriptor(cccd, BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE)
@@ -249,11 +278,22 @@ class ImuClient(context: Context) {
             }
         }
 
+        private fun received(characteristic: BluetoothGattCharacteristic, value: ByteArray, arrivalNs: Long) {
+            if (characteristic.uuid == MOTION_UUID) {
+                // Byte 0: class, byte 1: confidence %. Shown with the next IMU reading (50 ms later at most).
+                if (value.size >= 2) {
+                    links.getValue(side).motion = Motion(value[0].toInt() and 0xFF, value[1].toInt() and 0xFF)
+                }
+            } else {
+                publish(side, value, arrivalNs)
+            }
+        }
+
         // Android 13+ delivers the value directly...
         // The arrival time is read first thing, before anything else can delay it.
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic, value: ByteArray) {
             val arrivalNs = SystemClock.elapsedRealtimeNanos()
-            publish(side, value, arrivalNs)
+            received(characteristic, value, arrivalNs)
         }
 
         // ...older versions put it on the characteristic.
@@ -261,7 +301,7 @@ class ImuClient(context: Context) {
         @Suppress("DEPRECATION")
         override fun onCharacteristicChanged(gatt: BluetoothGatt, characteristic: BluetoothGattCharacteristic) {
             val arrivalNs = SystemClock.elapsedRealtimeNanos()
-            characteristic.value?.let { publish(side, it, arrivalNs) }
+            characteristic.value?.let { received(characteristic, it, arrivalNs) }
         }
     }
 
@@ -303,7 +343,8 @@ class ImuClient(context: Context) {
             timeNs, seq, arrivalNs, ticks, offsetNs
         )
         onReading?.invoke(side, r)
-        main.post { stateOf(side).value = State("Connected", r, clockText, battery, batterySupported) }
+        val motion = link.motion
+        main.post { stateOf(side).value = State("Connected", r, clockText, battery, batterySupported, motion) }
     }
 
     private fun clockLine(link: Link): String {
@@ -316,6 +357,7 @@ class ImuClient(context: Context) {
     private companion object {
         val SERVICE_UUID: UUID = UUID.fromString("7a1c0001-5a1e-4c3b-9d00-7a1c1e5d0001")
         val DATA_UUID: UUID = UUID.fromString("7a1c0002-5a1e-4c3b-9d00-7a1c1e5d0001")
+        val MOTION_UUID: UUID = UUID.fromString("7a1c0004-5a1e-4c3b-9d00-7a1c1e5d0001")
         val HAPTIC_UUID: UUID = UUID.fromString("7a1c0003-5a1e-4c3b-9d00-7a1c1e5d0001")
         val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
     }

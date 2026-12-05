@@ -245,7 +245,10 @@ private fun TaiChiCameraScreen() {
                                 val frame = engine.lastFrame()
                                 recorder.frame(receivedNs, frame)
                                 // One buzz on both wristbands when a pose has been held correctly.
-                                if (frame?.posePassed == true) imu.vibrate(ImuClient.HapticPattern.POSE_PASSED)
+                                if (frame?.posePassed == true) {
+                                    imu.vibrate(ImuClient.HapticPattern.POSE_PASSED)
+                                    recorder.haptic(SystemClock.elapsedRealtimeNanos(), ImuClient.HapticPattern.POSE_PASSED.code)
+                                }
                                 val reference = engine.currentReference()
                                 activity.runOnUiThread {
                                     if (reference != null) pinnedReference = reference
@@ -426,6 +429,26 @@ private fun ImuCard(title: String, state: ImuClient.State, modifier: Modifier = 
                 },
                 color = if (low) batteryColor(b.percent) else Color(0xFFB8D9C3),
                 fontSize = 12.sp
+            )
+        }
+        // The band's own neural network, running on the band: what it thinks this wrist is doing.
+        state.motion?.takeIf { r != null }?.let { m ->
+            val trained = m.label != ImuClient.Motion.NONE
+            Text(
+                "MOVEMENT (on-band model)",
+                color = Color(0xFFB8D9C3),
+                fontSize = 12.sp,
+                modifier = Modifier.padding(top = 6.dp)
+            )
+            Text(
+                if (trained) "${m.text}  ${m.confidence}%" else m.text,
+                color = when (m.label) {
+                    1 -> Color(0xFF78D6A1)      // smooth
+                    2 -> Color(0xFFFF9188)      // jerky
+                    else -> Color.White
+                },
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
             )
         }
         if (r != null) {

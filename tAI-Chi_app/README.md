@@ -342,6 +342,14 @@ Each card shows one of these:
 
 At the moment the app only **displays** the IMU readings. They are not used for the coaching feedback yet.
 
+**Movement (on-band model).** Each band runs its own small neural network, on the band, that decides twice a second whether that wrist is **still**, moving **smooth**ly or **jerky**, from its last 2 seconds of readings. The card shows the answer and how sure the model is, for example **smooth 92%**. Nothing is shown for a band running an older sketch. **not trained yet** means the sketch on the band has no model in it; make one like this:
+
+1. Record at least three sessions with the bands on ([6.8](#68-recording-training-sessions)), each 2 minutes or more, and type one word in the **Notes** box of each: `still` (standing or holding a pose), `smooth` (Tai Chi done well) or `jerky` (the same moves done stop-start, stiff or rushed). More people and more sessions make a better model.
+2. On the computer, in the `tAI-Chi_app` folder, run `./tablet.sh pull`, then in the `tAI-Chi-repo` folder run `python train_smoothness.py`. It prints how accurate the model is on data it was not trained on, and writes the model into `XIAOinterfaceAppTablet/smoothness_model.h`.
+3. Upload the sketch to **both** bands again ([section 5](#5-set-up-the-imu-sensors-once-per-board)).
+
+How the model works, and a full step-by-step guide, are in [ON_DEVICE_ML.md](../ON_DEVICE_ML.md).
+
 **Vibration.** Each band has a small vibration motor, wired to pin **D0** through a transistor (the wiring is listed at the top of [`haptic_transistor/haptic_transistor.ino`](../haptic_transistor/haptic_transistor.ino)). A band gives one short tap when it is switched on, and one buzz each time you pass a pose. If a band shows **Connected** but never buzzes, it is running the older sketch (upload the current one, [section 5](#5-set-up-the-imu-sensors-once-per-board)) or the motor wiring is loose. The length of the buzz is `P_PASSED` in `XIAOinterfaceAppTablet.ino`.
 
 **Battery.** Once a band is connected, its card shows a battery gauge next to the name, for example **▭ 78%**, with the voltage underneath ("Battery 4.00 V"):

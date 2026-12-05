@@ -34,6 +34,7 @@ You can also copy `Download/tAI-Chi` over USB file transfer: plug the tablet in,
 | `video.mp4` | What the front camera saw, mirrored like the screen, about 720p, no sound. Missing if the tablet cannot record video while the pose detector runs (`session.json` then has `video_error`). About 40 MB per minute. |
 | `camera.csv` | One row per analysed camera frame: the joint angles and all 33 body landmarks. About 9 rows per second on the team tablet. |
 | `imu.csv` | One row per IMU reading from either band. 20 per second per band. |
+| `haptics.csv` | One row per vibration sent to the bands: `time_ns` (shared clock) and `pattern` (7 = pose passed). The motor shakes the band for about half a second, so leave those moments out when training on `imu.csv`. `train_smoothness.py` does this by itself. Missing in sessions recorded before the bands had motors. |
 | `session.json` | Who, when, which device, the counts of rows, and video timing |
 
 ### Time

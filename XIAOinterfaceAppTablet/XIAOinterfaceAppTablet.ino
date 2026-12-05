@@ -36,11 +36,21 @@
 // numbers are ignored. Patterns play without delay(), so IMU sampling carries on while the motor runs.
 // The motor shakes the band, so expect it in the accelerometer readings while it plays.
 //
+// On-device machine learning: the band itself classifies how the wrist is moving (still / smooth /
+// jerky). Twice a second it turns its last 2 seconds of samples into 8 features and runs a small neural
+// network on them (smoothness.h; the weights in smoothness_model.h come from train_smoothness.py).
+// The answer goes to the tablet on the motion characteristic (notification, 4 bytes):
+//   byte 0     class: 0 still, 1 smooth, 2 jerky, 255 = none (no trained model in this firmware)
+//   byte 1     how sure the network is, 0-100 %
+//   bytes 2-3  uint16 decision number, +1 per decision
+// No decision is made from samples taken while the motor was running: it shakes the band.
+//
 // Not tested on hardware: if imu.begin() fails, check the LSM6DS3 library's I2C address (0x6A).
 
 #include <bluefruit.h>
 #include <LSM6DS3.h>
 #include <Wire.h>
+#include "smoothness.h"
 
 // Which band this is. Arduino IDE: change 'R' to 'L' below for the left band (and back afterwards).
 // Command line: leave this alone and add  --build-property compiler.cpp.extra_flags=-DLEFT_BAND
@@ -58,11 +68,14 @@
 #define DATA_UUID    "7a1c0002-5a1e-4c3b-9d00-7a1c1e5d0001"
 #define HAPTIC_UUID  "7a1c0003-5a1e-4c3b-9d00-7a1c1e5d0001"   // tablet writes 1 byte: pattern number
 
+#define MOTION_UUID  "7a1c0004-5a1e-4c3b-9d00-7a1c1e5d0001"   // band notifies its own movement class
+
 #define MOTOR_PIN D0            // 2N2222 base (through 1 kOhm): HIGH = motor ON
 
 BLEService imuService = BLEService(BLEUuid(SERVICE_UUID));
 BLECharacteristic dataChar = BLECharacteristic(BLEUuid(DATA_UUID));
 BLECharacteristic hapticChar = BLECharacteristic(BLEUuid(HAPTIC_UUID));
+BLECharacteristic motionChar = BLECharacteristic(BLEUuid(MOTION_UUID));
 LSM6DS3 imu(I2C_MODE, 0x6A);
 
 struct __attribute__((packed)) Packet {
@@ -116,7 +129,10 @@ uint32_t stepStart = 0;
 // Set by the Bluetooth callback (another task), picked up by loop(), so the player has one owner.
 volatile uint8_t hapticRequest = HAPTIC_NONE;
 
+uint32_t motorOffMs = 0;              // when the motor last switched off
+
 static void hapticStop() {
+  if (curSteps) motorOffMs = millis();
   curSteps = nullptr;
   digitalWrite(MOTOR_PIN, LOW);
 }
@@ -151,6 +167,40 @@ static void hapticUpdate() {
 static void onHapticWrite(uint16_t conn_hdl, BLECharacteristic* chr, uint8_t* data, uint16_t len) {
   (void)conn_hdl; (void)chr;
   if (len >= 1) hapticRequest = data[0];
+}
+
+// ---------- On-device movement classifier (smoothness.h) ----------
+#define MOTOR_SETTLE_MS 150           // the motor takes a moment to spin down after it is switched off
+
+int16_t  smRing[SM_WINDOW][6];        // the last SM_WINDOW samples; smNext is the oldest
+uint8_t  smNext = 0;
+uint8_t  smClean = 0;                 // samples in a row with the motor off, up to SM_WINDOW
+uint8_t  smSinceDecision = 0;
+uint16_t smDecisions = 0;
+
+static void smReset() { smClean = 0; smSinceDecision = 0; }
+
+// Call once per IMU sample with the six values sent to the tablet.
+static void smSample(const int16_t v[6]) {
+  memcpy(smRing[smNext], v, sizeof(smRing[0]));
+  smNext = (smNext + 1) % SM_WINDOW;
+
+  bool shaking = curSteps != nullptr || (millis() - motorOffMs) < MOTOR_SETTLE_MS;
+  if (shaking) { smClean = 0; return; }
+  if (smClean < SM_WINDOW) smClean++;
+  if (++smSinceDecision < SM_HOP) return;
+  smSinceDecision = 0;
+  if (smClean < SM_WINDOW) return;    // the window still holds samples from a vibration (or is not full)
+
+  int16_t window[SM_WINDOW][6];       // oldest first
+  for (uint8_t i = 0; i < SM_WINDOW; i++) memcpy(window[i], smRing[(smNext + i) % SM_WINDOW], sizeof(window[0]));
+  float feat[SM_FEATURES], confidence;
+  smFeatures(window, feat);
+  uint8_t cls = smClassify(feat, &confidence);
+
+  smDecisions++;
+  uint8_t out[4] = {cls, (uint8_t)(confidence * 100.0f + 0.5f), (uint8_t)(smDecisions & 0xFF), (uint8_t)(smDecisions >> 8)};
+  motionChar.notify(out, sizeof(out));
 }
 
 static int16_t pack(float v, float scale) {
@@ -196,6 +246,13 @@ void setup() {
   hapticChar.setWriteCallback(onHapticWrite);
   hapticChar.begin();
 
+  motionChar.setProperties(CHR_PROPS_READ | CHR_PROPS_NOTIFY);
+  motionChar.setPermission(SECMODE_OPEN, SECMODE_NO_ACCESS);
+  motionChar.setFixedLen(4);
+  motionChar.begin();
+  const uint8_t none[4] = {SM_NONE, 0, 0, 0};
+  motionChar.write(none, sizeof(none));
+
   // The 128-bit service UUID goes in the advertisement; the name goes in the scan response.
   Bluefruit.Advertising.addFlags(BLE_GAP_ADV_FLAGS_LE_ONLY_GENERAL_DISC_MODE);
   Bluefruit.Advertising.addService(imuService);
@@ -229,7 +286,10 @@ void loop() {
     updateBattery();
   }
 
-  if (!Bluefruit.connected()) return;
+  if (!Bluefruit.connected()) {
+    smReset();                     // sampling pauses while disconnected: start a fresh window afterwards
+    return;
+  }
 
   Packet p;
   p.ticks = xTaskGetTickCount();   // stamp the moment of sampling, not of sending
@@ -243,4 +303,7 @@ void loop() {
   uint16_t mv = (batteryMv > 32767) ? 32767 : (uint16_t)batteryMv;
   p.battery = mv | (charging ? 0x8000 : 0);
   dataChar.notify(&p, sizeof(p));   // returns false until the tablet has enabled notifications
+  int16_t v[6];
+  memcpy(v, p.v, sizeof(v));
+  smSample(v);
 }

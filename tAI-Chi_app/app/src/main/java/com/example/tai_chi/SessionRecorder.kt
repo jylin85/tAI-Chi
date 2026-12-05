@@ -59,6 +59,7 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
     @Volatile private var session: Session? = null
     private var camera: BufferedWriter? = null      // io thread only
     private var imuOut: BufferedWriter? = null      // io thread only
+    private var hapticOut: BufferedWriter? = null   // io thread only
     private var meta = JSONObject()                 // io thread only
     private var cameraTimeSource: String? = null    // io thread only
 
@@ -87,6 +88,7 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
                 write("time_ns,side,ax_g,ay_g,az_g,gx_dps,gy_dps,gz_dps,seq,board_ticks,arrival_ns,clock_offset_ns")
                 newLine()
             }
+            hapticOut = File(dir, "haptics.csv").bufferedWriter().apply { write("time_ns,pattern"); newLine() }
             meta = JSONObject().apply {
                 put("format_version", 1)
                 put("session_id", id)
@@ -150,6 +152,18 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
         }
     }
 
+    /**
+     * The bands were told to vibrate at [timeNs] (pattern number as sent to the bands). The motor shakes
+     * the IMU for about half a second, so anything trained on imu.csv needs to know when that happened.
+     */
+    fun haptic(timeNs: Long, pattern: Int) {
+        if (session == null) return
+        post {
+            val w = hapticOut ?: return@post
+            w.write("$timeNs,$pattern"); w.newLine()
+        }
+    }
+
     /** Call right after [start] if a video recording is being started for this session. */
     fun expectVideo(sessionId: String) = post { pending[sessionId]?.videoPending = true }
 
@@ -188,6 +202,7 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
         post {
             camera?.close(); camera = null
             imuOut?.close(); imuOut = null
+            hapticOut?.close(); hapticOut = null
             meta.put("status", "complete")
             meta.put("ended_ns", nowNs)
             meta.put("duration_s", (nowNs - s.startedNs) / 1e9)
