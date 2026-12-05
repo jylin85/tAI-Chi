@@ -1,1 +1,7 @@
 keyframe_id,joint,median_deg,values_by_video,flagged_videos,what_to_do (use overrides sheet)
+M02.1,L_elbow,128.2,V1=147.4; V4=108.9,"V1,V4","check review/ images; ignore_video, set_target, or confirm it's a real style difference"
+M010.2,L_hip,156.2,V1=159.9; V2=131.1; V3=152.6; V4=171.4,V2,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
+M010.2,R_hip,162.3,V1=164.0; V2=168.3; V3=160.6; V4=133.2,V4,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
+M010.2,L_knee,157.5,V1=174.4; V2=174.0; V3=140.9; V4=128.6,V4,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
+M012.3,R_shoulder,86.3,V1=60.4; V2=86.3; V4=86.8,V1,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
+M012.3,L_knee,157.6,V1=178.1; V2=173.9; V3=128.1; V4=141.4,V3,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
