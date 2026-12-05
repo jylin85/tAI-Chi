@@ -29,6 +29,13 @@
 // (the divider then draws about 3 uA). The charge chip pulls P0.17 (~CHG) LOW while charging.
 // The tablet turns the voltage into a percentage (BatteryLevel.kt).
 //
+// Haptics: a coin vibration motor, switched by a 2N2222 transistor on D0 (D0 HIGH = motor ON), wired
+// exactly as in haptic_transistor/haptic_transistor.ino. The tablet starts a vibration by writing one
+// byte to the haptic characteristic: 1-7 = pattern number (see PATTERNS below; 1-6 are the same as the
+// Serial commands of the test sketch, 7 is the single buzz for "pose passed"), 0 = stop. Unknown
+// numbers are ignored. Patterns play without delay(), so IMU sampling carries on while the motor runs.
+// The motor shakes the band, so expect it in the accelerometer readings while it plays.
+//
 // Not tested on hardware: if imu.begin() fails, check the LSM6DS3 library's I2C address (0x6A).
 
 #include <bluefruit.h>
@@ -49,9 +56,13 @@
 
 #define SERVICE_UUID "7a1c0001-5a1e-4c3b-9d00-7a1c1e5d0001"
 #define DATA_UUID    "7a1c0002-5a1e-4c3b-9d00-7a1c1e5d0001"
+#define HAPTIC_UUID  "7a1c0003-5a1e-4c3b-9d00-7a1c1e5d0001"   // tablet writes 1 byte: pattern number
+
+#define MOTOR_PIN D0            // 2N2222 base (through 1 kOhm): HIGH = motor ON
 
 BLEService imuService = BLEService(BLEUuid(SERVICE_UUID));
 BLECharacteristic dataChar = BLECharacteristic(BLEUuid(DATA_UUID));
+BLECharacteristic hapticChar = BLECharacteristic(BLEUuid(HAPTIC_UUID));
 LSM6DS3 imu(I2C_MODE, 0x6A);
 
 struct __attribute__((packed)) Packet {
@@ -84,6 +95,64 @@ static void updateBattery() {
   charging = digitalRead(PIN_CHG) == LOW;
 }
 
+// ---------- Haptic motor (same player as haptic_transistor.ino) ----------
+// Each pattern is a list of durations in ms: ON, OFF, ON, OFF, ... ending with 0.
+const uint16_t P_TAP[]     = {80, 0};
+const uint16_t P_DOUBLE[]  = {80, 120, 80, 0};
+const uint16_t P_CORRECT[] = {450, 0};
+const uint16_t P_SLOWER[]  = {200, 500, 200, 0};
+const uint16_t P_FASTER[]  = {60, 90, 60, 90, 60, 90, 60, 0};
+const uint16_t P_GOOD[]    = {40, 60, 40, 60, 40, 0};
+const uint16_t P_PASSED[]  = {200, 0};    // one buzz: the pose was held correctly (change 200 to make it longer/shorter)
+
+// The tablet sends the position in this list, counting from 1 (HapticPattern in ImuClient.kt).
+const uint16_t* const PATTERNS[] = {P_TAP, P_DOUBLE, P_CORRECT, P_SLOWER, P_FASTER, P_GOOD, P_PASSED};
+const uint8_t NUM_PATTERNS = sizeof(PATTERNS) / sizeof(PATTERNS[0]);
+#define HAPTIC_NONE 0xFF
+
+const uint16_t* curSteps = nullptr;   // pattern currently playing (nullptr = idle); loop() only
+uint8_t  stepIdx   = 0;
+uint32_t stepStart = 0;
+// Set by the Bluetooth callback (another task), picked up by loop(), so the player has one owner.
+volatile uint8_t hapticRequest = HAPTIC_NONE;
+
+static void hapticStop() {
+  curSteps = nullptr;
+  digitalWrite(MOTOR_PIN, LOW);
+}
+
+static void hapticPlay(uint8_t i) {   // i = 0 .. NUM_PATTERNS-1; restarts if something is playing
+  if (i >= NUM_PATTERNS) return;
+  curSteps  = PATTERNS[i];
+  stepIdx   = 0;
+  stepStart = millis();
+  digitalWrite(MOTOR_PIN, HIGH);      // every pattern starts with an ON step
+}
+
+// Call on every pass through loop(). Never blocks.
+static void hapticUpdate() {
+  uint8_t req = hapticRequest;
+  if (req != HAPTIC_NONE) {
+    hapticRequest = HAPTIC_NONE;
+    if (req == 0) hapticStop(); else hapticPlay(req - 1);
+  }
+  if (!curSteps) return;
+  if (millis() - stepStart < curSteps[stepIdx]) return;
+
+  stepIdx++;
+  stepStart = millis();
+  if (curSteps[stepIdx] == 0) {       // end of pattern
+    hapticStop();
+    return;
+  }
+  digitalWrite(MOTOR_PIN, (stepIdx % 2 == 0) ? HIGH : LOW);   // even steps = ON, odd steps = OFF
+}
+
+static void onHapticWrite(uint16_t conn_hdl, BLECharacteristic* chr, uint8_t* data, uint16_t len) {
+  (void)conn_hdl; (void)chr;
+  if (len >= 1) hapticRequest = data[0];
+}
+
 static int16_t pack(float v, float scale) {
   float s = v * scale;
   if (s > 32767) s = 32767;
@@ -92,6 +161,9 @@ static int16_t pack(float v, float scale) {
 }
 
 void setup() {
+  pinMode(MOTOR_PIN, OUTPUT);
+  digitalWrite(MOTOR_PIN, LOW);        // motor OFF immediately at boot
+
   Serial.begin(115200);
 
   pinMode(VBAT_ENABLE, OUTPUT);
@@ -118,6 +190,12 @@ void setup() {
   dataChar.setFixedLen(sizeof(Packet));
   dataChar.begin();
 
+  hapticChar.setProperties(CHR_PROPS_WRITE | CHR_PROPS_WRITE_WO_RESP);
+  hapticChar.setPermission(SECMODE_NO_ACCESS, SECMODE_OPEN);
+  hapticChar.setFixedLen(1);
+  hapticChar.setWriteCallback(onHapticWrite);
+  hapticChar.begin();
+
   // The 128-bit service UUID goes in the advertisement; the name goes in the scan response.
   Bluefruit.Advertising.addFlags(BLE_GAP_ADV_FLAGS_LE_ONLY_GENERAL_DISC_MODE);
   Bluefruit.Advertising.addService(imuService);
@@ -130,9 +208,12 @@ void setup() {
   Serial.print("Advertising as ");
   Serial.println(name);
   nextSampleMs = millis();
+  hapticPlay(0);                // one short tap = "I'm on"
 }
 
 void loop() {
+  hapticUpdate();   // every pass (about once a millisecond), whether or not a sample is due
+
   // Fixed schedule: each sample is due exactly SAMPLE_INTERVAL_MS after the previous one was due,
   // so the time spent reading and sending does not add up. delay() after each sample would.
   uint32_t now = millis();

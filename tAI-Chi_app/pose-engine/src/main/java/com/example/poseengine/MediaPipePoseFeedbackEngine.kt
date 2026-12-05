@@ -119,7 +119,7 @@ class MediaPipePoseFeedbackEngine(
         }
         val poseIndex = activeCoach.index   // the pose being compared in this frame, before update() may advance it
         val state = activeCoach.update(angles, tsMs)
-        lastFrame = PoseFrame(frameNs, poseIndex, activeCoach.total, angles, xyz, xy, vis)
+        lastFrame = PoseFrame(frameNs, poseIndex, activeCoach.total, angles, xyz, xy, vis, state.justPassed)
         return toFeedback(state, activeCoach)
     }
 

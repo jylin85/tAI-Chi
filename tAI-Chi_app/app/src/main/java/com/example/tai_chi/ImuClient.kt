@@ -29,6 +29,7 @@ import java.util.UUID
 /**
  * Connects to the two XIAO nRF52840 IMU boards (advertising as "tAIChi-L" and "tAIChi-R", see
  * XIAOinterfaceAppTablet/XIAOinterfaceAppTablet.ino) over Bluetooth LE and exposes their latest readings as Compose state.
+ * It also drives the vibration motor on each band ([vibrate]).
  * The boards do not need to be paired in Android's Bluetooth settings; the app scans for them.
  *
  * Each reading's [Reading.timeNs] is when the board took the sample, converted to tablet time
@@ -94,6 +95,43 @@ class ImuClient(context: Context) {
         if (running) return
         running = true
         tick()
+    }
+
+    /**
+     * Vibration patterns the bands can play. [code] is the byte written to the band's haptic
+     * characteristic: the pattern's position in PATTERNS in XIAOinterfaceAppTablet.ino, counting from 1.
+     */
+    enum class HapticPattern(val code: Int) {
+        TAP(1), DOUBLE_TAP(2), FORM_CORRECTION(3), SLOW_DOWN(4), SPEED_UP(5), GOOD_JOB(6), POSE_PASSED(7)
+    }
+
+    /**
+     * Plays [pattern] on the motor of each connected band in [sides]. Safe to call from any thread.
+     * Does nothing for a band that is not connected or runs firmware without the motor code.
+     */
+    fun vibrate(pattern: HapticPattern, sides: Collection<Side> = Side.values().asList()) {
+        main.post {
+            if (!running || !hasPermission()) return@post
+            val value = byteArrayOf(pattern.code.toByte())
+            for (side in sides) {
+                val gatt = gatts[side] ?: continue
+                // Null until the band's services are discovered, and on older firmware.
+                val ch = gatt.getService(SERVICE_UUID)?.getCharacteristic(HAPTIC_UUID) ?: continue
+                try {
+                    // No response wanted: a late buzz is worse than a missed one, so it is never queued.
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        gatt.writeCharacteristic(ch, value, BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE)
+                    } else {
+                        @Suppress("DEPRECATION")
+                        ch.writeType = BluetoothGattCharacteristic.WRITE_TYPE_NO_RESPONSE
+                        @Suppress("DEPRECATION")
+                        ch.value = value
+                        @Suppress("DEPRECATION")
+                        gatt.writeCharacteristic(ch)
+                    }
+                } catch (_: Exception) {}
+            }
+        }
     }
 
     fun stop() {
@@ -278,6 +316,7 @@ class ImuClient(context: Context) {
     private companion object {
         val SERVICE_UUID: UUID = UUID.fromString("7a1c0001-5a1e-4c3b-9d00-7a1c1e5d0001")
         val DATA_UUID: UUID = UUID.fromString("7a1c0002-5a1e-4c3b-9d00-7a1c1e5d0001")
+        val HAPTIC_UUID: UUID = UUID.fromString("7a1c0003-5a1e-4c3b-9d00-7a1c1e5d0001")
         val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
     }
 }

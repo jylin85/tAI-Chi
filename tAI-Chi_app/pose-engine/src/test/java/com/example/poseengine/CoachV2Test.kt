@@ -107,14 +107,20 @@ class CoachV2Test {
         val b = kf("B", holdS = 0.6)
         val c = TaiChiCoachV2(listOf(a, b))
         assertEquals(V2Status.HOLDING, c.update(a.target, 0).status)
-        assertEquals(0.4f, c.update(a.target, 100).holdFraction, 1e-3f)
+        val holding = c.update(a.target, 100)
+        assertEquals(0.4f, holding.holdFraction, 1e-3f)
+        assertEquals(false, holding.justPassed)
         val s = c.update(a.target, 260)
         assertEquals(1, s.index)
+        assertEquals(true, s.justPassed)                              // exactly once per passed pose
+        assertEquals(false, c.update(a.target, 270).justPassed)
         assertEquals("Matched!  Next: Beginning Hands up", s.banner)
         assertEquals(V2Status.HOLDING, c.update(b.target, 300).status)
         assertEquals(1, c.update(b.target, 800).index)                // 0.5 s < 0.6 s
         val done = c.update(b.target, 910)
         assertEquals(V2Status.COMPLETE, done.status)
+        assertEquals(true, done.justPassed)                           // the last pose counts too
+        assertEquals(false, c.update(b.target, 920).justPassed)
         assertEquals("Sequence complete - well done!", done.banner)
         assertEquals(100.0, done.averageMatched, 1e-9)
         assertNull(c.update(b.target, 5000).banner)                   // banner gone after 4 s

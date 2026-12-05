@@ -48,6 +48,8 @@ const val POSE_LANDMARK_COUNT = 33
  * @param world landmark positions in metres, x,y,z per landmark, centred on the hips
  * @param image landmark positions in the upright, unmirrored frame, x,y per landmark, 0..1
  * @param visibility per-landmark visibility, 0..1
+ * @param posePassed true only for the frame in which the user finished holding a pose correctly and the
+ *   coach moved on (never for the Skip button). The app uses it to buzz the wristbands.
  */
 class PoseFrame(
     val imageTimestampNs: Long,
@@ -57,6 +59,7 @@ class PoseFrame(
     val world: FloatArray?,
     val image: FloatArray?,
     val visibility: FloatArray?,
+    val posePassed: Boolean = false,
 )
 
 data class ReferenceImage(val label: String, val bitmap: Bitmap)

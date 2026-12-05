@@ -242,7 +242,10 @@ private fun TaiChiCameraScreen() {
                             val receivedNs = SystemClock.elapsedRealtimeNanos()
                             try {
                                 val latest = engine.analyze(image)
-                                recorder.frame(receivedNs, engine.lastFrame())
+                                val frame = engine.lastFrame()
+                                recorder.frame(receivedNs, frame)
+                                // One buzz on both wristbands when a pose has been held correctly.
+                                if (frame?.posePassed == true) imu.vibrate(ImuClient.HapticPattern.POSE_PASSED)
                                 val reference = engine.currentReference()
                                 activity.runOnUiThread {
                                     if (reference != null) pinnedReference = reference

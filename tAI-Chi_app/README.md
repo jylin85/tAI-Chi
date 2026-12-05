@@ -311,7 +311,7 @@ The routine has **29 poses** taken from an instructor video. For each one:
 1. Look at **POSE TO COPY** in the side panel. The picture is shown as a mirror image, so make the camera view of yourself look like the picture.
 2. Move into the pose. The **Adjust** banner tells you which joints to fix, for example "Bend your left knee" or "Straighten your right elbow". The status card shows how far off you are on average, for example **"Error 24° (need < 20°)"**.
 3. When you are close enough, the card turns green and shows **"Good - hold it... (50%)"**. Hold still. It takes just over half a second.
-4. **"Pose matched!"** appears and the next pose is shown automatically.
+4. **"Pose matched!"** appears and the next pose is shown automatically. If you are wearing the wristbands, both give **one short buzz** at this moment (not when you tap **Skip**). No buzz? See [6.6](#66-connecting-the-imu-sensors).
 5. After the last pose, **"Sequence complete!"** appears. Tap **Restart** to go again.
 
 ### 6.5 Buttons
@@ -341,6 +341,8 @@ Each card shows one of these:
 | **Not an IMU board** | A different Bluetooth device answered. Re-upload the sketch to the board. |
 
 At the moment the app only **displays** the IMU readings. They are not used for the coaching feedback yet.
+
+**Vibration.** Each band has a small vibration motor, wired to pin **D0** through a transistor (the wiring is listed at the top of [`haptic_transistor/haptic_transistor.ino`](../haptic_transistor/haptic_transistor.ino)). A band gives one short tap when it is switched on, and one buzz each time you pass a pose. If a band shows **Connected** but never buzzes, it is running the older sketch (upload the current one, [section 5](#5-set-up-the-imu-sensors-once-per-board)) or the motor wiring is loose. The length of the buzz is `P_PASSED` in `XIAOinterfaceAppTablet.ino`.
 
 **Battery.** Once a band is connected, its card shows a battery gauge next to the name, for example **▭ 78%**, with the voltage underneath ("Battery 4.00 V"):
 
