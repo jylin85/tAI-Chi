@@ -53,8 +53,12 @@ class MediaPipePoseFeedbackEngine(
         val total = c.total
         if (total == 0) return null
         val i = minOf(c.index, total - 1)   // after the last pose, keep showing the last one
-        val bmp = ref.thumbnail(i) ?: return null
-        return ReferenceImage("Pose ${i + 1}/$total · ${c.keyframe(i).poseName}", bmp)
+        val kf = c.keyframe(i)
+        val step = "Pose ${i + 1}/$total"
+        // Returned even when the pose has no picture, so the screen still shows this pose's name and instruction.
+        return ReferenceImage("$step · ${kf.poseName}", ref.thumbnail(i),
+            title = kf.subName.ifEmpty { kf.movementName }, movement = kf.movementName,
+            instruction = kf.instruction, step = step)
     }
 
     private fun ensureInitialised(): Boolean {
@@ -132,12 +136,12 @@ class MediaPipePoseFeedbackEngine(
 
     private fun toFeedback(s: V2State, coach: TaiChiCoachV2): List<PoseFeedback> {
         val out = ArrayList<PoseFeedback>(6)
-        if (s.banner != null) out += PoseFeedback("Matched!", s.banner, Severity.GOOD)
+        if (s.banner != null) out += PoseFeedback("Matched!", s.banner, Severity.GOOD, role = FeedbackRole.BANNER)
 
         if (s.status == V2Status.COMPLETE) {
             out += PoseFeedback("Sequence complete!",
-                "Average match on matched poses: ${s.averageMatched.roundToInt()}%. Press Restart to practise again.",
-                Severity.GOOD)
+                "Average match on matched poses: ${s.averageMatched.roundToInt()}%. Press Restart to practice again.",
+                Severity.GOOD, role = FeedbackRole.STATUS)
             return out
         }
 
@@ -147,24 +151,25 @@ class MediaPipePoseFeedbackEngine(
         val score = if (s.score.isNaN()) "" else "Match ${s.score.roundToInt()}%"
         when (s.status) {
             V2Status.NO_PERSON ->
-                out += PoseFeedback(title, "Step into view so your whole body is visible.", Severity.WARNING, thumb)
+                out += PoseFeedback(title, "Step into view so your whole body is visible.", Severity.WARNING, thumb, FeedbackRole.STATUS)
             V2Status.CANT_SEE ->
                 out += PoseFeedback(title, "I can't see your ${s.unseen.joinToString(", ")}. Step back or adjust the camera.",
-                    Severity.WARNING, thumb)
+                    Severity.WARNING, thumb, FeedbackRole.STATUS)
             V2Status.HOLDING ->
-                out += PoseFeedback(title, "$score - hold it... (${(s.holdFraction * 100).roundToInt()}%)", Severity.GOOD, thumb)
+                out += PoseFeedback(title, "$score - hold it... (${(s.holdFraction * 100).roundToInt()}%)", Severity.GOOD, thumb, FeedbackRole.STATUS)
             V2Status.ADJUST -> {
                 out += PoseFeedback(title, "$score (need 70%)".takeIf { score.isNotEmpty() } ?: "Match the pose shown.",
-                    Severity.INFO, thumb)
-                for (cue in s.cues) out += PoseFeedback(if (cue.expert) "Coach tip" else "Adjust", cue.text, Severity.TIP)
+                    Severity.INFO, thumb, FeedbackRole.STATUS)
+                for (cue in s.cues) out += PoseFeedback(if (cue.expert) "Coach tip" else "Adjust", cue.text, Severity.TIP, role = FeedbackRole.CUE)
             }
             V2Status.COMPLETE -> Unit
         }
 
-        // Expert guidance for the current pose (INFO, so it stays in the side list, not the big banner).
-        out += PoseFeedback(kf.poseName.ifEmpty { kf.id }, kf.instruction.ifEmpty { "Copy the pose shown." }, Severity.INFO)
-        if (kf.keyPoints.isNotEmpty()) out += PoseFeedback("Key points", kf.keyPoints, Severity.INFO)
-        if (kf.mistakes.isNotEmpty()) out += PoseFeedback("Common mistakes", kf.mistakes, Severity.INFO)
+        // Expert guidance for the current pose (shown in the Details panel).
+        out += PoseFeedback(kf.poseName.ifEmpty { kf.id }, kf.instruction.ifEmpty { "Copy the pose shown." }, Severity.INFO,
+            role = FeedbackRole.GUIDANCE)
+        if (kf.keyPoints.isNotEmpty()) out += PoseFeedback("Key points", kf.keyPoints, Severity.INFO, role = FeedbackRole.GUIDANCE)
+        if (kf.mistakes.isNotEmpty()) out += PoseFeedback("Common mistakes", kf.mistakes, Severity.INFO, role = FeedbackRole.GUIDANCE)
         return out
     }
 
