@@ -26,7 +26,7 @@ import cv2
 import numpy as np
 
 import refdata
-from joints import JOINT_NAMES
+from joints import JOINT_NAMES, LIVE_MIN_VIS
 
 CACHE = "eval_cache"
 
@@ -334,7 +334,8 @@ def main():
     r.add_argument("--smooth", type=float, default=0.0, help="EMA weight of the previous value, 0-0.9")
     r.add_argument("--window", type=float, default=1.5, help="seconds either side of an annotation that count as a hit")
     r.add_argument("--show-misses", action="store_true")
-    r.add_argument("--min-vis", type=float, default=None, help="visibility gate on the student side (app: 0.5)")
+    r.add_argument("--min-vis", type=float, default=LIVE_MIN_VIS,
+                   help="visibility cut-off on the student side (default: the live coach's, joints.LIVE_MIN_VIS)")
     r.add_argument("--rule", default="worst", choices=["worst", "mean"], help="match rule (worst = current coach)")
     r.add_argument("--cap", type=float, default=2.0, help="--rule mean: no joint may exceed cap x its tolerance")
     n = sub.add_parser("noise")

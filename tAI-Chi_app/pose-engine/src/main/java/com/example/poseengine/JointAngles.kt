@@ -23,6 +23,13 @@ private val JOINT_POINTS = arrayOf(
 
 internal const val LANDMARK_COUNT = 33
 
+/**
+ * Visibility cut-off for the student's joints (joints.LIVE_MIN_VIS in Python). MediaPipe still estimates partly
+ * hidden landmarks well enough to score; 0.5 left a critical joint "unseen" in most frames, which blocks matching.
+ * The reference is measured with 0.5 (build_reference.py), the default of [computeJointAngles].
+ */
+internal const val LIVE_MIN_VISIBILITY = 0.1f
+
 /** Angle at vertex b formed by a-b-c, in degrees (3D). [p] holds x,y,z per landmark. */
 internal fun angleDeg(p: FloatArray, a: Int, b: Int, c: Int): Double {
     val bax = (p[a * 3] - p[b * 3]).toDouble()

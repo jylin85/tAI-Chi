@@ -278,7 +278,8 @@ To use the more accurate model in the app, add `pose_landmarker_full.task` to th
 | --- | --- | --- | --- |
 | Match threshold (mean error, degrees) | `coach.py --threshold` | `MediaPipePoseFeedbackEngine(threshold = …)` | 20 |
 | Hold time (seconds) | `coach.py --hold` | `MediaPipePoseFeedbackEngine(holdSeconds = …)` | 0.6 |
-| Minimum landmark visibility | `min_vis` in `joint_angles` | `minVis` in `computeJointAngles` | 0.5 |
+| Minimum landmark visibility (reference) | `REFERENCE_MIN_VIS` in `joints.py` | `computeJointAngles` default | 0.5 |
+| Minimum landmark visibility (student, coach v2) | `coach_v2.py --min-vis` / `LIVE_MIN_VIS` in `joints.py` | `MediaPipePoseFeedbackEngine(minVisibility = …)` / `LIVE_MIN_VISIBILITY` | 0.1 |
 | Number and spacing of keyframes | `extract_reference.py --percentile`, `--min-gap`, `--dedupe` | set when the reference is extracted | 35, 2.0, 12.0 |
 
 ## Testing
@@ -300,7 +301,7 @@ The Kotlin port has its own tests: `tablet.cmd test` / `./tablet.sh test`.
 ```
 python eval_pose.py extract                  # once: runs lite + full over every video, cached in eval_cache/ (~10 min)
 python eval_pose.py report                   # current coach settings
-python eval_pose.py report --tol-scale 1.3 --min-vis 0.1 --show-misses
+python eval_pose.py report --tol-scale 1.3 --min-vis 0.5 --show-misses   # the old visibility cut-off
 python eval_pose.py noise --a V1 --b reference/source.mp4    # same clip at 144p vs 480p
 ```
 

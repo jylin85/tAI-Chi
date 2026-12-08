@@ -18,7 +18,7 @@ from datetime import datetime
 import cv2
 import numpy as np
 
-from joints import JOINT_NAMES
+from joints import JOINT_NAMES, LIVE_MIN_VIS
 from matching import label, load_reference, score_pose, select_cues
 from pose_common import create_landmarker, detect, draw_skeleton, joint_angles
 from ui import GREEN, ORANGE, RED, WHITE, Renderer
@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--ref", default="reference_v2/reference.json")
     ap.add_argument("--tol-scale", type=float, default=1.0, help=">1 is more forgiving, <1 stricter")
     ap.add_argument("--hold-scale", type=float, default=1.0)
+    ap.add_argument("--min-vis", type=float, default=LIVE_MIN_VIS,
+                    help="landmark visibility below which a joint counts as unseen (0-1)")
     ap.add_argument("--camera", type=int, default=0)
     ap.add_argument("--font", default=None, help="path to a .ttf/.ttc font (for non-Latin text)")
     args = ap.parse_args()
@@ -104,7 +106,7 @@ def main():
             S["hold"] = None
         else:
             landmarks, world = res
-            live = joint_angles(landmarks, world)
+            live = joint_angles(landmarks, world, min_vis=args.min_vis)
             sc = score_pose(live, kf, tol_scale=args.tol_scale)
             S["best"][idx] = max(S["best"][idx], sc["score"])
             draw_skeleton(view, landmarks, flip_x=True, color=(0, 220, 0) if sc["matched"] else (0, 165, 255))

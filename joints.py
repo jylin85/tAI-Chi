@@ -16,6 +16,15 @@ CONNECTIONS = [
     (23, 24), (23, 25), (25, 27), (24, 26), (26, 28),
 ]
 
+# Visibility cut-offs (MediaPipe's 0-1 "is this landmark visible" score). A joint whose three landmarks are not all
+# at or above the cut-off is treated as unseen (NaN).
+#  - REFERENCE: build_reference.py measures the instructors only from clearly visible joints.
+#  - LIVE: the student. MediaPipe still estimates partly hidden landmarks (wrists behind the body, a side-on arm)
+#    well enough to score, and a 0.5 cut-off left a critical joint "unseen" in most frames, which blocks matching.
+#    eval_pose.py (leave-one-video-out): 0.5 -> 0.1 raised hits from 23% to 58% at tolerance x1.3.
+REFERENCE_MIN_VIS = 0.5
+LIVE_MIN_VIS = 0.1
+
 # Problem keys used by the expert's cue table. For elbow/knee/hip a LARGER angle means
 # straighter; for the shoulder (hip-shoulder-elbow) a larger angle means the arm is higher.
 PROBLEMS = ["too_straight", "too_bent", "arm_too_high", "arm_too_low", "any"]

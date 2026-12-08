@@ -20,6 +20,7 @@ import kotlin.math.roundToInt
  *
  * @param tolScale multiplies every joint tolerance, as coach_v2.py --tol-scale (>1 is more forgiving)
  * @param holdScale multiplies every keyframe's hold time, as coach_v2.py --hold-scale
+ * @param minVisibility landmark visibility (0-1) below which a joint counts as unseen, as coach_v2.py --min-vis
  */
 class MediaPipePoseFeedbackEngine(
     context: Context,
@@ -27,6 +28,7 @@ class MediaPipePoseFeedbackEngine(
     private val referenceDir: String = "reference_v2",
     private val tolScale: Double = 1.0,
     private val holdScale: Double = 1.0,
+    private val minVisibility: Float = LIVE_MIN_VISIBILITY,
 ) : PoseFeedbackEngine {
 
     private val appContext = context.applicationContext
@@ -114,7 +116,7 @@ class MediaPipePoseFeedbackEngine(
                     xy[i * 2] = image[i].x(); xy[i * 2 + 1] = image[i].y()
                     vis[i] = image[i].visibility().orElse(0f)
                 }
-                angles = computeJointAngles(xyz, vis)
+                angles = computeJointAngles(xyz, vis, minVisibility)
             }
         }
         val poseIndex = activeCoach.index   // the pose being compared in this frame, before update() may advance it

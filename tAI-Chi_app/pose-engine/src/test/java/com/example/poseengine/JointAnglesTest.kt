@@ -31,4 +31,14 @@ class JointAnglesTest {
         assertTrue(angles[0].isNaN())           // L_elbow uses landmark 15
         assertTrue(!angles[2].isNaN())          // L_shoulder (13, 11, 23) does not
     }
+
+    @Test fun liveCutOffKeepsPartlyHiddenJoints() {
+        val w = landmarks(11 to Triple(0f, 0f, 0f), 13 to Triple(1f, 0f, 0f), 15 to Triple(1f, 1f, 0f))
+        val vis = FloatArray(LANDMARK_COUNT) { 1f }
+        vis[15] = 0.2f                                              // e.g. a wrist behind the body
+        assertTrue(computeJointAngles(w, vis)[0].isNaN())           // reference cut-off (0.5): unseen
+        assertEquals(90.0, computeJointAngles(w, vis, LIVE_MIN_VISIBILITY)[0], 1e-3)   // live cut-off: scored
+        vis[15] = 0.05f
+        assertTrue(computeJointAngles(w, vis, LIVE_MIN_VISIBILITY)[0].isNaN())
+    }
 }
