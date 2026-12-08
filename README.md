@@ -281,6 +281,33 @@ To use the more accurate model in the app, add `pose_landmarker_full.task` to th
 | Minimum landmark visibility | `min_vis` in `joint_angles` | `minVis` in `computeJointAngles` | 0.5 |
 | Number and spacing of keyframes | `extract_reference.py --percentile`, `--min-gap`, `--dedupe` | set when the reference is extracted | 35, 2.0, 12.0 |
 
+## Testing
+
+**Unit tests (Python).** Pure tests of the scoring, cue selection and multi-video merge; no camera or MediaPipe model needed.
+
+```
+python -m unittest discover tests
+```
+
+The Kotlin port has its own tests: `tablet.cmd test` / `./tablet.sh test`.
+
+**Detection accuracy on real footage (`eval_pose.py`).** Plays each reference video through the detector and scorer as if its instructor were the student, with a reference merged from the *other* videos (leave-one-video-out). It reports, per video:
+
+- **hit**: the share of annotated keyframes the scorer matches within ±1.5 s of their annotated time.
+- **false-match**: the share of frames far from a keyframe's annotated time where that keyframe still matches. Repeated or very similar poses also count here, so treat it as an upper bound.
+- **coach matched**: how far the full coach (hold timers, sequential order, skipping a pose after 20 s) gets through the routine.
+
+```
+python eval_pose.py extract                  # once: runs lite + full over every video, cached in eval_cache/ (~10 min)
+python eval_pose.py report                   # current coach settings
+python eval_pose.py report --tol-scale 1.3 --min-vis 0.1 --show-misses
+python eval_pose.py noise --a V1 --b reference/source.mp4    # same clip at 144p vs 480p
+```
+
+Higher-resolution copies of the reference videos live in `reference_hd/<video_id>.mp4` (not committed: too large for git). `build_reference.py --video-dir reference_hd` and `eval_pose.py extract --video-dir reference_hd --tag _hd` read them in place of the workbook's files where they exist; `eval_pose.py report --tag _hd` then uses those tracks.
+
+`report` options: `--model` / `--ref-model` (student-side and reference models), `--tol-scale`, `--min-vis` (student-side visibility gate), `--smooth` (EMA on angles), and `--rule` (`worst` = current coach, `mean` = mean error with a per-joint cap). Run `report` before and after any change to matching, tolerances or the reference, and compare the numbers.
+
 ## Current limitations
 
 - Only still keyframes are compared. The movement between poses is not checked, although the full angle sequence is already saved for that.

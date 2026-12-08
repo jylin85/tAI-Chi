@@ -99,6 +99,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("workbook")
     ap.add_argument("--out", default="reference_v2")
+    ap.add_argument("--video-dir", default=None,
+                    help="folder with higher-resolution copies named <video_id>.mp4; used instead of the workbook's "
+                         "file when present")
     ap.add_argument("--model", default="full", choices=["lite", "full", "heavy"])
     ap.add_argument("--window", type=float, default=0.3, help="seconds either side of each timestamp to sample")
     ap.add_argument("--samples", type=int, default=5, help="frames sampled per timestamp")
@@ -142,7 +145,9 @@ def main():
         annots = [a for a in data["annotations"] if a["video_id"] == v["video_id"] and a["type"] == "keyframe"]
         n_trans = sum(1 for a in data["annotations"] if a["video_id"] == v["video_id"] and a["type"] != "keyframe")
         log(f"{v['video_id']}: {len(annots)} keyframe screenshots, {n_trans} transition/unsure (not scored)")
-        for r in measure(resolve(v["file"]), v, annots, landmarker, args.out, args.window, args.samples, log):
+        path = refdata.video_file(v, args.video_dir)
+        log(f"  reading {path}")
+        for r in measure(resolve(path), v, annots, landmarker, args.out, args.window, args.samples, log):
             samples[r["keyframe_id"]].append(r)
 
     # ---- merge
