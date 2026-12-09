@@ -10,20 +10,19 @@ warning: M015.2 is not in the keyframes sheet, so its rows are ignored (3 annota
 warning: M015.3 is not in the keyframes sheet, so its rows are ignored (4 annotations, 6 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
 warning: M016.1 is not in the keyframes sheet, so its rows are ignored (4 annotations, 3 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
 warning: M017.1 is not in the keyframes sheet, so its rows are ignored (2 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
-warning: M017.2 is not in the keyframes sheet, so its rows are ignored (4 annotations, 1 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
 warning: M05.2 is not in the keyframes sheet, so its rows are ignored (2 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
 warning: M06.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
 warning: M05.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
-V1: 20 keyframe screenshots, 6 transition/unsure (not scored)
+V1: 21 keyframe screenshots, 6 transition/unsure (not scored)
   reading reference_hd\V1.mp4
   ! V1 M02.1 @ 6.0s: pose changes by 43 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-V2: 20 keyframe screenshots, 2 transition/unsure (not scored)
+V2: 21 keyframe screenshots, 2 transition/unsure (not scored)
   reading reference_hd\V2.mp4
   ! V2 M05.3 @ 86.0s: pose changes by 47 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
   ! V2 M07.2 @ 106.0s: pose changes by 46 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-V3: 21 keyframe screenshots, 3 transition/unsure (not scored)
+V3: 22 keyframe screenshots, 3 transition/unsure (not scored)
   reading reference_hd\V3.mp4
-V4: 21 keyframe screenshots, 5 transition/unsure (not scored)
+V4: 22 keyframe screenshots, 5 transition/unsure (not scored)
   reading reference_hd\V4.mp4
   ! V4 M03.1 @ 49.0s: pose changes by 31 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
 
@@ -38,8 +37,9 @@ Consecutive keyframes that are very similar (the coach may match both at once):
   M04.3 -> M04.4: mean difference is only 0.63x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M07.2 -> M08.3: mean difference is only 0.65x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M08.3 -> M09.2: mean difference is only 0.94x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M09.2 -> M010.2: mean difference is only 0.95x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
+  M09.2 -> M010.2: mean difference is only 0.69x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M012.3 -> M013.2: mean difference is only 0.93x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M015.4 -> M016.2: mean difference is only 0.58x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
+  M016.2 -> M017.2: mean difference is only 0.72x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
 
-9 joint conflict(s) written to conflicts.csv
+10 joint conflict(s) written to conflicts.csv

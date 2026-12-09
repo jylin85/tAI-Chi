@@ -248,6 +248,9 @@ internal class TaiChiCoachV2(
     private val holdLostS: Double = 0.7,     // coach_v2.py --hold-lost
     private val lostGraceS: Double = 1.5,    // coach_v2.py --lost-grace
     private val dropoutS: Double = 0.25,     // coach_v2.py --dropout
+    // After a pose is passed, the next one cannot start its hold for this long. Stops the coach rushing through
+    // consecutive poses that look alike while the student is still in the previous one (eval_pose.py --dwell).
+    private val nextPoseDelayS: Double = 1.5,
 ) {
     enum class PoseResult { NOT_REACHED, MATCHED, SKIPPED }
 
@@ -266,6 +269,7 @@ internal class TaiChiCoachV2(
     private var idx = 0
     private var holdStart = -1L
     private var lastMatchMs = 0L
+    private var readyAtMs = Long.MIN_VALUE   // the current pose can start its hold from this time (nextPoseDelayS)
     private var banner: String? = null
     private var bannerUntil = Long.MIN_VALUE
     private val best = DoubleArray(keyframes.size)
@@ -282,19 +286,21 @@ internal class TaiChiCoachV2(
     @Synchronized fun result(i: Int): PoseResult = results[i]
 
     @Synchronized fun restart() {
-        idx = 0; holdStart = -1; banner = null
+        idx = 0; holdStart = -1; banner = null; readyAtMs = Long.MIN_VALUE
         best.fill(0.0); results.fill(PoseResult.NOT_REACHED)
         tracker.reset()
     }
 
     @Synchronized fun next() { if (idx < keyframes.size) advance(idx + 1, PoseResult.SKIPPED, Long.MIN_VALUE) }
-    @Synchronized fun previous() { if (idx > 0) { idx -= 1; holdStart = -1 } }
+    @Synchronized fun previous() { if (idx > 0) { idx -= 1; holdStart = -1; readyAtMs = Long.MIN_VALUE } }
 
     private fun advance(to: Int, how: PoseResult, nowMs: Long) {
         results[idx] = how
         idx = to
         holdStart = -1
-        if (nowMs == Long.MIN_VALUE) return       // manual skip (Skip button): no banner
+        readyAtMs = Long.MIN_VALUE
+        if (nowMs == Long.MIN_VALUE) return       // manual skip (Skip button): no banner, no delay
+        if (how == PoseResult.MATCHED) readyAtMs = nowMs + (nextPoseDelayS * 1000).toLong()
         if (how == PoseResult.MATCHED && to < keyframes.size) {
             banner = "Matched!  Next: ${keyframes[to].poseName}".trim()
             bannerUntil = nowMs + matchBannerMs
@@ -334,7 +340,7 @@ internal class TaiChiCoachV2(
         if (res.score > best[idx]) best[idx] = res.score
 
         // ---- hold timer: tolerate brief glitches (dropoutS), not real misses
-        if (res.matched) {
+        if (res.matched && nowMs >= readyAtMs) {
             lastMatchMs = nowMs
             if (holdStart < 0) holdStart = nowMs
         } else if (holdStart >= 0 && (nowMs - lastMatchMs) > dropoutS * 1000) {

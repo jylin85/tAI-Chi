@@ -105,7 +105,7 @@ class CoachV2Test {
     @Test fun coachHoldsForThePosesOwnHoldTimeThenAdvancesWithBanner() {
         val a = kf("A", holdS = 0.25)
         val b = kf("B", holdS = 0.6)
-        val c = TaiChiCoachV2(listOf(a, b))
+        val c = TaiChiCoachV2(listOf(a, b), nextPoseDelayS = 0.0)
         assertEquals(V2Status.HOLDING, c.update(a.target, 0).status)
         val holding = c.update(a.target, 100)
         assertEquals(0.4f, holding.holdFraction, 1e-3f)
@@ -124,6 +124,20 @@ class CoachV2Test {
         assertEquals("Sequence complete - well done!", done.banner)
         assertEquals(100.0, done.averageMatched, 1e-9)
         assertNull(c.update(b.target, 5000).banner)                   // banner gone after 4 s
+    }
+
+    @Test fun nextPoseWaitsBeforeItsHoldCanStart() {
+        val a = kf("A", holdS = 0.25)
+        val b = kf("B", holdS = 0.25)        // same angles as A: without the delay it would pass at once
+        val c = TaiChiCoachV2(listOf(a, b, kf("C")), nextPoseDelayS = 1.5)
+        c.update(a.target, 0)
+        assertEquals(1, c.update(a.target, 300).index)
+        assertEquals(V2Status.ADJUST, c.update(b.target, 400).status)  // still in the 1.5 s pause
+        assertEquals(1, c.update(b.target, 1700).index)
+        assertEquals(V2Status.HOLDING, c.update(b.target, 1800).status)
+        assertEquals(2, c.update(b.target, 2100).index)
+        c.previous()                                                 // manual controls never wait
+        assertEquals(V2Status.HOLDING, c.update(b.target, 2150).status)
     }
 
     @Test fun losingThePoseResetsTheHold() {

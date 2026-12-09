@@ -152,9 +152,10 @@ def build_kfs(data, tracks, exclude, cfg, window=0.3):
 
 
 # ------------------------------------------------------------------------------------------- evaluation
-def run_coach(t, M, kfs, hold_scale=1.0, give_up_s=20.0):
+def run_coach(t, M, kfs, hold_scale=1.0, give_up_s=20.0, dwell_s=0.0):
     """Sequential coach over a match matrix M[frame, kf]. Keyframes with no target are skipped. A pose not
-    matched within give_up_s is skipped (like a student pressing Skip), so one miss doesn't end the run."""
+    matched within give_up_s is skipped (like a student pressing Skip), so one miss doesn't end the run.
+    After a pose is passed, the next one cannot start its hold for dwell_s seconds."""
     idx, hold_start, entered = 0, None, t[0]
     log = []  # (kf index, 'matched'/'skipped', time)
     n = len(kfs)
@@ -163,7 +164,7 @@ def run_coach(t, M, kfs, hold_scale=1.0, give_up_s=20.0):
     for f in range(len(t)):
         if idx >= n:
             break
-        if M[f, idx]:
+        if M[f, idx] and t[f] - entered >= dwell_s:
             hold_start = t[f] if hold_start is None else hold_start
             if t[f] - hold_start >= kfs[idx]["hold_s"] * hold_scale:
                 log.append((idx, "matched", t[f])); idx += 1; hold_start, entered = None, t[f]
@@ -174,6 +175,23 @@ def run_coach(t, M, kfs, hold_scale=1.0, give_up_s=20.0):
         while idx < n and np.isnan(kfs[idx]["target"]).all():
             log.append((idx, "no_target", t[f])); idx += 1
     return log
+
+
+def closer_to_next(A, prev, nxt, k=1.0):
+    """Per frame: True if the student is nearer the next keyframe than the one just passed, judged only on
+    joints where the two targets differ by more than the next keyframe's tolerance (the majority of those that
+    are seen must be closer to the next target). All True when no joint tells the two poses apart."""
+    t0, t1, tol = prev["target"], nxt["target"], nxt["tol"]
+    with np.errstate(invalid="ignore"):
+        dist = (nxt["weight"] > 0) & (np.abs(t1 - t0) > k * tol)
+    if not dist.any():
+        return np.ones(len(A), bool)
+    a = A[:, dist]
+    with np.errstate(invalid="ignore"):
+        closer = np.abs(a - t1[dist]) < np.abs(a - t0[dist])
+    seen = ~np.isnan(a)
+    n_seen = seen.sum(1)
+    return (n_seen > 0) & (2 * (closer & seen).sum(1) > n_seen)
 
 
 def score_frames(A, kf, lenient=1.5, tol_scale=1.0, rule="worst", cap=2.0):
@@ -216,6 +234,12 @@ def evaluate(data, tracks, live, args, cfg, verbose=True):
             if np.isnan(k["target"]).all():
                 continue
             S[:, i], M[:, i] = score_frames(A, k, tol_scale=args.tol_scale, rule=args.rule, cap=args.cap)
+        if args.gate:  # the coach only: annotation hits and false matches stay ungated
+            Mc = M.copy()
+            for i in range(1, len(kfs)):
+                Mc[:, i] &= closer_to_next(A, kfs[i - 1], kfs[i], args.gate_k)
+        else:
+            Mc = M
         ann = sorted((refdata.parse_time(a["time"]), a["keyframe_id"]) for a in data["annotations"]
                      if a["video_id"] == H and a["type"] == "keyframe" and (a.get("quality") or "").lower() != "poor")
         hits = n_ann = fm_frames = far_frames = 0
@@ -237,7 +261,7 @@ def evaluate(data, tracks, live, args, cfg, verbose=True):
             far &= np.all([np.abs(t - tb) > 4.0 for tb in others], 0)
             fm_frames += M[far, i].sum()
             far_frames += far.sum()
-        log = run_coach(t, M, kfs, args.hold_scale)
+        log = run_coach(t, Mc, kfs, args.hold_scale, dwell_s=args.dwell)
         matched = [(i, tm) for i, how, tm in log if how == "matched"]
         ann_t = {kid: ta for ta, kid in ann}
         early = [kfs[i]["id"] for i, tm in matched if kfs[i]["id"] in ann_t and tm < ann_t[kfs[i]["id"]] - 4]
@@ -252,6 +276,8 @@ def evaluate(data, tracks, live, args, cfg, verbose=True):
                   f"coach matched {len(matched)}/{n_judged} poses ({len(early)} >4s early)")
             if args.show_misses and misses:
                 print("     misses:", ", ".join(misses))
+            if args.show_misses and early:
+                print("     passed >4s early:", ", ".join(early))
     if verbose:
         print(f"MEAN: hit {totals['hit']:.0%}  false-match {totals['fm']:.1%}  "
               f"(model={args.model} tol_scale={args.tol_scale} smooth={args.smooth})")
@@ -334,6 +360,10 @@ def main():
     r.add_argument("--smooth", type=float, default=0.0, help="EMA weight of the previous value, 0-0.9")
     r.add_argument("--window", type=float, default=1.5, help="seconds either side of an annotation that count as a hit")
     r.add_argument("--show-misses", action="store_true")
+    r.add_argument("--dwell", type=float, default=0.0, help="seconds after a pass before the next pose can start its hold")
+    r.add_argument("--gate-k", type=float, default=1.0, help="--gate: joints differing by more than k x tolerance decide")
+    r.add_argument("--gate", action="store_true",
+                   help="coach only counts the next pose once the student is closer to it than to the one just passed")
     r.add_argument("--min-vis", type=float, default=LIVE_MIN_VIS,
                    help="visibility cut-off on the student side (default: the live coach's, joints.LIVE_MIN_VIS)")
     r.add_argument("--rule", default="worst", choices=["worst", "mean"], help="match rule (worst = current coach)")

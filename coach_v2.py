@@ -96,6 +96,9 @@ def main():
                     help="show a 'move back / lower the camera' hint when ankle visibility stays below this")
     ap.add_argument("--dropout", type=float, default=0.25,
                     help="seconds of bad frames tolerated before the hold timer resets")
+    ap.add_argument("--next-delay", type=float, default=1.5,
+                    help="seconds after a pose is passed before the next one can start its hold (stops rushing "
+                         "through poses that look alike)")
     args = ap.parse_args()
 
     ref = load_reference(args.ref)
@@ -121,7 +124,7 @@ def main():
     tracker = make_tracker()
 
     def reset():
-        return {"idx": 0, "hold": None, "last_match": 0.0, "banner": None, "banner_until": 0.0,
+        return {"idx": 0, "hold": None, "last_match": 0.0, "banner": None, "banner_until": 0.0, "ready_at": 0.0,
                 "entered": time.time(), "status": ["not_reached"] * n, "best": [0.0] * n, "secs": [0.0] * n,
                 "problems": [Counter() for _ in range(n)]}
 
@@ -137,6 +140,7 @@ def main():
         S["status"][i] = how
         S["secs"][i] += time.time() - S["entered"]
         S["idx"], S["hold"], S["entered"] = to, None, time.time()
+        S["ready_at"] = time.time() + args.next_delay if how == "matched" else 0.0
         if how == "matched" and to < n:
             nxt = kfs[to]
             S["banner"] = f"Matched!  Next: {nxt['movement_name']} {nxt['sub_name']}".strip()
@@ -207,7 +211,7 @@ def main():
             if res is not None:
                 draw_skeleton(view, res[0], flip_x=True, color=(0, 220, 0) if sc["matched"] else (0, 165, 255))
 
-            if sc["matched"]:
+            if sc["matched"] and now >= S["ready_at"]:
                 S["last_match"] = now
                 S["hold"] = S["hold"] or now
             elif S["hold"] is not None and now - S["last_match"] > args.dropout:
@@ -265,7 +269,7 @@ def main():
         elif key == ord("n") and not done and not setup:
             advance(idx + 1, "skipped")
         elif key == ord("p") and idx > 0:
-            S["idx"], S["hold"], S["entered"] = idx - 1, None, now
+            S["idx"], S["hold"], S["entered"], S["ready_at"] = idx - 1, None, now, 0.0
 
     if any(st != "not_reached" for st in S["status"]):
         write_log(kfs, S["status"], S["best"], S["secs"], S["problems"])
