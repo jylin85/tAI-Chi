@@ -8,6 +8,3 @@ M08.3,L_knee,150.5,V1=177.7; V2=154.4; V3=146.5; V4=133.3,V1,"check review/ imag
 M010.2,L_knee,160.0,V1=173.9; V2=172.7; V3=147.2; V4=130.7,V4,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
 M012.3,L_knee,157.4,V1=175.1; V2=170.5; V3=144.4; V4=123.3,V4,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
 M014.1,L_knee,175.2,V1=176.5; V2=175.2; V3=146.6,V3,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"
-M015.2,R_elbow,115.6,V1=137.2; V3=94.0,"V1,V3","check review/ images; ignore_video, set_target, or confirm it's a real style difference"
-M015.2,L_knee,128.6,V2=108.9; V3=148.2,"V2,V3","check review/ images; ignore_video, set_target, or confirm it's a real style difference"
-M017.2,R_knee,161.4,V1=159.5; V2=163.3; V3=165.7; V4=129.4,V4,"check review/ images; ignore_video, set_target, or confirm it's a real style difference"

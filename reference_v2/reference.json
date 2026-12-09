@@ -364,8 +364,8 @@
    "movement_name": "Beginning",
    "sub_name": "Hands hold a big ball",
    "hold_s": 0.25,
-   "instruction": "Move your hands to the right as you pivot right on your left foot. Imagine you start to hold a ball, your left hand supporting the bottom and your right hand supporting the top.",
-   "key_points": "Maintain your posture. Weight should be mostly on the left. Arms should be curved. Left hand should be by hip and right hand roughly at chest level.",
+   "instruction": "Shift your weight to the right and move up your left foot to your right. At the same time, move your hands to the right as you pivot right on your left foot. Imagine you start to hold a ball a couple feet wide, your left hand supporting the bottom and your right hand supporting the top.",
+   "key_points": "Maintain your posture. Weight should be mostly on the right. Arms should be curved. Left hand should be by hip and right hand roughly at chest level.",
    "mistakes": "Hands too close together. Right should be around pelvis level and left at heart level.",
    "target": [
     null,
@@ -448,8 +448,8 @@
    "movement_name": "Ward Off Left",
    "sub_name": "",
    "hold_s": 0.25,
-   "instruction": "Shift your weight to the right and move up your left foot to your right. Your right hand, palm down, comes down to your hips and your left hand, palm up, rises up to heart level. Step up and slightly to the left with your left foot and shift your weight to your left.",
-   "key_points": "Weight should be mostly on your right. Arms should be curved. Right hand at hips and left hand at heart level.",
+   "instruction": "Your right hand, palm down, comes down below your hips and your left hand, palm facing you, rises up to heart level. Simultaneously, step up with your left foot and shift your weight to your left.",
+   "key_points": "Weight should be mostly on your left. Arms should be curved. Right hand below hips and left hand at heart level.",
    "mistakes": "Hands in the wrong place (too high, too low, too far back), feet not wide enough apart",
    "target": [
     141.7,
@@ -560,7 +560,7 @@
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Ward off right",
    "hold_s": 0.6,
-   "instruction": "Step forward with your right foot and shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up. Left palm next to right elbow.",
+   "instruction": "Both hands turn over as you turn clockwise, pivoting on your left foot. Right foot steps in towards your left foot as you pivot right while moving your hands towards your chest. Imagine that you're holding a small ball a few inches wide with your hands, your right hand supporting the bottom and the left supporting the top. Then, step forward with your right foot and shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up. Left palm next to right elbow.",
    "key_points": "Make sure you are facing northeast relative to where you started (starting direction is north).",
    "mistakes": "",
    "target": [
@@ -784,7 +784,7 @@
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Press",
    "hold_s": 0.25,
-   "instruction": "After your hands come back, move your hands towards your chest while pressing your palms together",
+   "instruction": "After your hands come back, move your hands towards your chest while pressing your palms together. Push forwards with your hands still pressed together",
    "key_points": "Pressing your palms together is very important.",
    "mistakes": "Hands aren't together",
    "target": [
@@ -896,7 +896,7 @@
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Push",
    "hold_s": 0.25,
-   "instruction": "Push forwards with your hands still pressed together",
+   "instruction": "Separate your hands, making sure your palms are turned downwards, keeping them at shoulder level. Move your hands down and back towards your hips. Then, push up from your hips. Your hands should end at roughly shoulder level.",
    "key_points": "Press forward with your hands while shifting your weight forwards.",
    "mistakes": "Pushes in the wrong direction. Should be pushing eastward relative to your starting direction.",
    "target": [
@@ -1002,168 +1002,14 @@
    ]
   },
   {
-   "id": "M05.1",
+   "id": "M05.3",
    "index": 9,
    "movement_no": 5,
    "movement_name": "Single whip",
-   "sub_name": "Hands sweep across",
+   "sub_name": "",
    "hold_s": 0.25,
-   "instruction": "Separate your hands, making sure your palms are turned downwards, keeping them at shoulder level. Keep your hands extended. Pivot counterclockwise until you are facing west.",
-   "key_points": "Keep your arms extended and your palms down.",
-   "mistakes": "",
-   "target": [
-    124.8,
-    null,
-    109.3,
-    71.9,
-    132.8,
-    156.5,
-    173.9,
-    156.7
-   ],
-   "tol": [
-    18.0,
-    null,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    1,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M05.1.jpg",
-   "thumbnail_flip": false,
-   "sources": [
-    {
-     "video": "V4",
-     "time": 103.0,
-     "angles": [
-      124.8,
-      null,
-      109.3,
-      71.9,
-      132.8,
-      156.5,
-      173.9,
-      156.7
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M05.2",
-   "index": 10,
-   "movement_no": 5,
-   "movement_name": "Single whip",
-   "sub_name": "Right hand forms a downward beak shape",
-   "hold_s": 0.25,
-   "instruction": "Pivot clockwise until your right hand extends north. Direct your right hand's fingers towards the ground.",
-   "key_points": "Your right hand, just behind your shoulder, should look like a peacock's beak.",
-   "mistakes": "",
-   "target": [
-    123.6,
-    140.6,
-    54.1,
-    80.7,
-    117.1,
-    162.2,
-    100.3,
-    110.9
-   ],
-   "tol": [
-    18.0,
-    18.0,
-    18.0,
-    33.3,
-    18.0,
-    18.2,
-    22.8,
-    23.1
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    1,
-    1,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M05.2.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V2",
-     "time": 81.0,
-     "angles": [
-      123.6,
-      140.6,
-      59.4,
-      97.4,
-      114.9,
-      171.3,
-      111.7,
-      122.4
-     ]
-    },
-    {
-     "video": "V4",
-     "time": 111.0,
-     "angles": [
-      null,
-      null,
-      48.8,
-      64.1,
-      119.2,
-      153.0,
-      88.9,
-      99.3
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M05.3",
-   "index": 11,
-   "movement_no": 5,
-   "movement_name": "Single whip",
-   "sub_name": "Left hand extends outwards",
-   "hold_s": 0.6,
-   "instruction": "Left hand, bladed, extends west. Turn your left palm so that it is angled towards your right corner.",
-   "key_points": "Lead with your hand's pisaform.",
+   "instruction": "Keep your hands extended. Pivot counterclockwise until you are facing west. Pivot clockwise until your right hand extends north. Direct your right hand's fingers towards the ground.  Left hand, bladed, extends west. Turn your left palm so that it is angled towards your right corner.",
+   "key_points": "When your hands sweep across, keep your arms extended and your palms down. Right hand: it should be just behind your shoulder, and look like a peacock's beak. Left hand: lead with your hand's pisaform.",
    "mistakes": "Make sure your right arm is slightly behind the shoulder",
    "target": [
     145.7,
@@ -1268,84 +1114,14 @@
    ]
   },
   {
-   "id": "M06.1",
-   "index": 12,
-   "movement_no": 6,
-   "movement_name": "Step Forward and Raise Hands",
-   "sub_name": "Hands come down",
-   "hold_s": 0.25,
-   "instruction": "Start lowering your hands as you pivot clockwise on your left foot, your wrists and biceps follow the hands.",
-   "key_points": "Maintain your posture and balance as you move.",
-   "mistakes": "",
-   "target": [
-    null,
-    null,
-    40.0,
-    null,
-    157.6,
-    161.4,
-    154.8,
-    158.8
-   ],
-   "tol": [
-    null,
-    null,
-    18.0,
-    null,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    0,
-    0,
-    1,
-    0,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M06.1.jpg",
-   "thumbnail_flip": false,
-   "sources": [
-    {
-     "video": "V3",
-     "time": 138.0,
-     "angles": [
-      null,
-      null,
-      40.0,
-      null,
-      157.6,
-      161.4,
-      154.8,
-      158.8
-     ]
-    }
-   ]
-  },
-  {
    "id": "M06.2",
-   "index": 13,
+   "index": 10,
    "movement_no": 6,
    "movement_name": "Step Forward and Raise Hands",
-   "sub_name": "Hands come back up, right foot now in front",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Align your right hand so that it is angled away from you at shoulder level. Your palm should be facing your left corner. Move your left towards your heart. Your right foot steps forward.",
-   "key_points": "Your heels should be between each other, on the same line. Your right heel should be directly in front of your left.",
+   "instruction": "Start lowering your hands as you pivot clockwise on your left foot, your wrists and biceps follow the hands. Align your right hand so that it is angled away from you at shoulder level. Your palm should be facing your left corner. Move your left towards your heart. Your right foot steps forward.",
+   "key_points": "Maintain your posture and balance as you move. Your heels should be between each other, on the same line. Your right heel should be directly in front of your left.",
    "mistakes": "Fingers straight",
    "target": [
     101.7,
@@ -1436,68 +1212,13 @@
    ]
   },
   {
-   "id": "M07.1",
-   "index": 14,
-   "movement_no": 7,
-   "movement_name": "White Crane Spreads Wings",
-   "sub_name": "Shoulder strike",
-   "hold_s": 0.25,
-   "instruction": "Left hand moves by your right shoulder as if you're striking something with your right shoulder. Right hand moves down. Pivot counterclockwise so that you're facing west.",
-   "key_points": "Most of your weight should be on the right foot. Pretend that you're blocking someone's strike with your left hand and hitting something with your right shoulder.",
-   "mistakes": "",
-   "target": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "tol": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "cues": [],
-   "thumbnail": null,
-   "thumbnail_flip": false,
-   "sources": []
-  },
-  {
    "id": "M07.2",
-   "index": 15,
+   "index": 11,
    "movement_no": 7,
    "movement_name": "White Crane Spreads Wings",
-   "sub_name": "Right hand above head, left hand by hip",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Raise your right hand above your head, like you're asking a question in class, and lower your left hand so that it is by your left hip",
+   "instruction": "Left hand moves to your right shoulder. Shift your weight to your right as if you're striking something with your right shoulder. Right hand moves down, palm facing out. Pivot counterclockwise so that you're facing west. Pretend that you're blocking someone's strike with your left hand and hitting something with your right shoulder. Raise your right hand above your head, like you're asking a question in class, and lower your left hand so that it is by your left hip",
    "key_points": "Most of your weight should be on the right foot. Your left foot should barely be touching the ground; only the ball of your foot should be in contact. You should be in an empty stance",
    "mistakes": "If you feel off balance, shift a bit of weight on to your front foot.",
    "target": [
@@ -1603,153 +1324,13 @@
    ]
   },
   {
-   "id": "M08.1",
-   "index": 16,
-   "movement_no": 8,
-   "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Right hand comes down",
-   "hold_s": 0.25,
-   "instruction": "Right hand comes down and across to the left",
-   "key_points": "Keep most of your weight on the right foot.",
-   "mistakes": "",
-   "target": [
-    104.1,
-    151.4,
-    58.7,
-    45.9,
-    147.7,
-    175.7,
-    141.9,
-    141.5
-   ],
-   "tol": [
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M08.1.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 98.0,
-     "angles": [
-      104.1,
-      151.4,
-      58.7,
-      45.9,
-      147.7,
-      175.7,
-      141.9,
-      141.5
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M08.2",
-   "index": 17,
-   "movement_no": 8,
-   "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Right brush knee",
-   "hold_s": 0.25,
-   "instruction": "Left hand goes up, comes down, and right hand brushes right knee simultaneously while the left hand comes down",
-   "key_points": "Keep most of your weight on the right foot.",
-   "mistakes": "",
-   "target": [
-    117.4,
-    83.7,
-    41.3,
-    60.6,
-    172.6,
-    150.3,
-    150.2,
-    158.4
-   ],
-   "tol": [
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M08.2.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 100.0,
-     "angles": [
-      117.4,
-      83.7,
-      41.3,
-      60.6,
-      172.6,
-      150.3,
-      150.2,
-      158.4
-     ]
-    }
-   ]
-  },
-  {
    "id": "M08.3",
-   "index": 18,
+   "index": 12,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Left brush knee",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Left hand brushes knee and right hand moves by right ear. Shift more of your weight on your left foot.Your left palm should be just in front of your left hip.",
+   "instruction": "Right hand comes down towards your hips and across to the left while your left hand rises up to roughly ear level. Then your left hand comes down and across to the right towards your hips, and right hand makes a brushing motion towards your right knee simultaneously while the left hand comes down. Left hand brushes knee and right hand moves by right ear. Shift more of your weight on your left foot.Your left palm should be just in front of your left hip.",
    "key_points": "You should now be in a bow stance.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
@@ -1855,68 +1436,13 @@
    ]
   },
   {
-   "id": "M09.1",
-   "index": 19,
-   "movement_no": 9,
-   "movement_name": "Hand Strums the Lute",
-   "sub_name": "Step up with right foot",
-   "hold_s": 0.25,
-   "instruction": "Step up with right foot while your left hand starts to rise to neck level and your right hand to chest level",
-   "key_points": "",
-   "mistakes": "",
-   "target": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "tol": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "weight": [
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "cues": [],
-   "thumbnail": null,
-   "thumbnail_flip": false,
-   "sources": []
-  },
-  {
    "id": "M09.2",
-   "index": 20,
+   "index": 13,
    "movement_no": 9,
    "movement_name": "Hand Strums the Lute",
-   "sub_name": "Hands come up while stepping up with left foot",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Hands come up while stepping up with left foot, such that your left hand is higher than your right.",
+   "instruction": "Step up with right foot while your left hand starts to rise to neck level and your right hand to chest level. Hands come up while stepping up with left foot, such that your left hand is higher than your right.",
    "key_points": "Fingers should be pointing diagnoally upwards. Left foot in front of right. Your right heel should be touching the ground while your right heel is off the ground.",
    "mistakes": "Too much weight on front foot",
    "target": [
@@ -2023,12 +1549,12 @@
   },
   {
    "id": "M010.2",
-   "index": 21,
+   "index": 14,
    "movement_no": 10,
    "movement_name": "Left Brush Knee and Push 1",
-   "sub_name": "Go back to left brush knee",
+   "sub_name": "",
    "hold_s": 0.25,
-   "instruction": "Left hand brushes knee and right hand moves by right ear and extends forward. Shift your weight to your left foot.",
+   "instruction": "Left hand makes a brushing motion towards your left knee and right hand moves by right ear and extends forward. Step up with your left foot, then shift your weight to your left foot.",
    "key_points": "Keep the key points from the previous left brush knee in mind.",
    "mistakes": "",
    "target": [
@@ -2134,155 +1660,15 @@
    ]
   },
   {
-   "id": "M011.1",
-   "index": 22,
-   "movement_no": 11,
-   "movement_name": "Right Brush Knee and Push 2",
-   "sub_name": "Left foot pivots counterclockwise",
-   "hold_s": 0.25,
-   "instruction": "Left foot pivots counterclockwise",
-   "key_points": "Keep most of your weight on the left foot. The right brush knee is very similar to the left brush knee except it is on the other side.",
-   "mistakes": "",
-   "target": [
-    null,
-    103.5,
-    null,
-    77.5,
-    154.8,
-    168.8,
-    176.5,
-    167.1
-   ],
-   "tol": [
-    null,
-    18.0,
-    null,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1.0,
-    1.0,
-    1.0,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    0,
-    1,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M011.1.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 123.0,
-     "angles": [
-      null,
-      103.5,
-      null,
-      77.5,
-      154.8,
-      168.8,
-      176.5,
-      167.1
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M011.2",
-   "index": 23,
-   "movement_no": 11,
-   "movement_name": "Right Brush Knee and Push 2",
-   "sub_name": "Brush right knee while moving forward",
-   "hold_s": 0.25,
-   "instruction": "Left hand moves back to left ear while right foot steps up and right hand brushes right knee",
-   "key_points": "Keep most of your weight on the left foot.",
-   "mistakes": "Stepping too far. If you feel like you need to really reach forward or lower yourself to step, you're overdoing it.",
-   "target": [
-    72.8,
-    119.3,
-    84.2,
-    65.6,
-    159.1,
-    130.9,
-    173.2,
-    161.1
-   ],
-   "tol": [
-    18.0,
-    1.5,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M011.2.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 128.0,
-     "angles": [
-      72.8,
-      119.3,
-      84.2,
-      65.6,
-      159.1,
-      130.9,
-      173.2,
-      161.1
-     ]
-    }
-   ]
-  },
-  {
    "id": "M011.3",
-   "index": 24,
+   "index": 15,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
-   "sub_name": "Finish moving forward",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Left hand extends outwards while right foot steps up again",
-   "key_points": "You should now be in a bow stance.",
-   "mistakes": "Right palm too far back; left hand too high or low",
+   "instruction": "Shift your weight backwards. Left foot pivots counterclockwise while your left hand moves back to left ear while right foot steps up and right hand makes a brushing motion towards the right knee. Left hand extends outwards while right foot steps up again. Shift your weight forwards.",
+   "key_points": "Keep most of your weight on the left foot. The right brush knee is very similar to the left brush knee except it is on the other side. You should now be in a bow stance.",
+   "mistakes": "Right palm too far back; left hand too high or low. Another is stepping too far. If you feel like you need to really reach forward or lower yourself to step, you're overdoing it.",
    "target": [
     136.9,
     142.4,
@@ -2386,153 +1772,13 @@
    ]
   },
   {
-   "id": "M012.1",
-   "index": 25,
-   "movement_no": 12,
-   "movement_name": "Left Brush Knee and Push 3",
-   "sub_name": "Right foot pivots counterclockwise",
-   "hold_s": 0.25,
-   "instruction": "Right foot pivots counterclockwise",
-   "key_points": "Keep most of your weight on the right foot.",
-   "mistakes": "",
-   "target": [
-    null,
-    111.2,
-    null,
-    49.0,
-    165.9,
-    148.5,
-    177.4,
-    170.5
-   ],
-   "tol": [
-    null,
-    18.0,
-    null,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1.0,
-    1.0,
-    0.5,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    0,
-    1,
-    0,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M012.1.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 134.0,
-     "angles": [
-      null,
-      111.2,
-      null,
-      49.0,
-      165.9,
-      148.5,
-      177.4,
-      170.5
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M012.2",
-   "index": 26,
-   "movement_no": 12,
-   "movement_name": "Left Brush Knee and Push 3",
-   "sub_name": "Brush left knee while moving forward",
-   "hold_s": 0.25,
-   "instruction": "Right hand moves back to right ear while left foot steps up and left hand brushes left knee",
-   "key_points": "Keep most of your weight on the right foot.",
-   "mistakes": "Stepping too far. If you feel like you need to really reach forward or lower yourself to step, you're overdoing it.",
-   "target": [
-    110.1,
-    105.8,
-    48.5,
-    58.4,
-    172.0,
-    154.2,
-    142.4,
-    140.1
-   ],
-   "tol": [
-    1.5,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M012.2.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 139.0,
-     "angles": [
-      110.1,
-      105.8,
-      48.5,
-      58.4,
-      172.0,
-      154.2,
-      142.4,
-      140.1
-     ]
-    }
-   ]
-  },
-  {
    "id": "M012.3",
-   "index": 27,
+   "index": 16,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
-   "sub_name": "Finish moving forward",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Right hand extends outwards while left foot steps up again",
+   "instruction": "Shift your weight backwards. Right foot pivots counterclockwise while your right hand moves back to right ear while left foot steps up and left hand makes a brushing motion towards the left knee. Right hand extends outwards while left foot steps up again. Shift your weight forwards.",
    "key_points": "You should now be in a bow stance.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
@@ -2638,69 +1884,14 @@
    ]
   },
   {
-   "id": "M013.1",
-   "index": 28,
-   "movement_no": 13,
-   "movement_name": "Hand Strums the Lute",
-   "sub_name": "Step up with right foot",
-   "hold_s": 0.25,
-   "instruction": "Step up with right foot",
-   "key_points": "",
-   "mistakes": "",
-   "target": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "tol": [
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    null
-   ],
-   "weight": [
-    0.5,
-    0.5,
-    0.5,
-    0.5,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
-   ],
-   "cues": [],
-   "thumbnail": null,
-   "thumbnail_flip": false,
-   "sources": []
-  },
-  {
    "id": "M013.2",
-   "index": 29,
+   "index": 17,
    "movement_no": 13,
    "movement_name": "Hand Strums the Lute",
-   "sub_name": "Hands come up while stepping up with left foot",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Hands come up while stepping up with left foot, such that your left hand is higher than your right.",
-   "key_points": "Fingers should be pointing forwards. Left foot in front of right. Your right heel should be touching the ground while your right heel is off the ground.",
+   "instruction": "Step up with right foot while your left hand starts to rise to neck level and your right hand to chest level. Hands come up while stepping up with left foot, such that your left hand is higher than your right.",
+   "key_points": "Fingers should be pointing diagnoally upwards. Left foot in front of right. Your right heel should be touching the ground while your right heel is off the ground.",
    "mistakes": "Too much weight on front foot",
    "target": [
     129.8,
@@ -2806,12 +1997,12 @@
   },
   {
    "id": "M014.1",
-   "index": 30,
+   "index": 18,
    "movement_no": 14,
    "movement_name": "Left Brush Knee and Push",
-   "sub_name": "Go back to left brush knee",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Left hand brushes knee and right hand moves by right ear and extends forward. Shift your weight to your left foot.",
+   "instruction": "Left hand makes a brushing motion towards your left knee and right hand moves by right ear and extends forward. Step up with your left foot, then shift your weight to your left foot.",
    "key_points": "Keep the key points from the previous left brush knee in mind.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
@@ -2917,336 +2108,14 @@
    ]
   },
   {
-   "id": "M015.1",
-   "index": 31,
-   "movement_no": 15,
-   "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Prepare to move forward",
-   "hold_s": 0.25,
-   "instruction": "Left foot pivots counterclockwise, hands shift left",
-   "key_points": "Your weight gradually shifts forward to the left foot after it has pivoted.",
-   "mistakes": "",
-   "target": [
-    138.2,
-    143.1,
-    28.4,
-    84.1,
-    157.2,
-    164.3,
-    158.7,
-    161.5
-   ],
-   "tol": [
-    18.0,
-    13.2,
-    18.9,
-    12.0,
-    28.7,
-    12.0,
-    12.0,
-    12.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    1.0,
-    1.0,
-    1.0,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    2,
-    3,
-    2,
-    3,
-    2,
-    4,
-    3,
-    3
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M015.1.jpg",
-   "thumbnail_flip": false,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 162.0,
-     "angles": [
-      null,
-      103.5,
-      null,
-      75.8,
-      null,
-      160.7,
-      null,
-      161.5
-     ]
-    },
-    {
-     "video": "V2",
-     "time": 186.0,
-     "angles": [
-      null,
-      143.1,
-      null,
-      84.1,
-      142.8,
-      167.1,
-      173.7,
-      152.5
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 286.0,
-     "angles": [
-      147.1,
-      124.0,
-      19.0,
-      32.1,
-      171.5,
-      163.8,
-      158.7,
-      162.2
-     ]
-    },
-    {
-     "video": "V4",
-     "time": 223.0,
-     "angles": [
-      129.2,
-      149.7,
-      37.9,
-      88.4,
-      118.5,
-      164.9,
-      153.0,
-      139.9
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M015.2",
-   "index": 32,
-   "movement_no": 15,
-   "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Kick and brush",
-   "hold_s": 0.25,
-   "instruction": "Right foot kicks the ground, as your right hand moves down and inward",
-   "key_points": "Most of your weight should be on the the left.",
-   "mistakes": "",
-   "target": [
-    108.8,
-    115.6,
-    65.0,
-    46.1,
-    157.3,
-    129.9,
-    128.6,
-    153.7
-   ],
-   "tol": [
-    18.4,
-    40.0,
-    18.0,
-    18.0,
-    18.0,
-    18.0,
-    39.3,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    0.5,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M015.2.jpg",
-   "thumbnail_flip": false,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 164.0,
-     "angles": [
-      null,
-      137.2,
-      null,
-      52.1,
-      null,
-      159.9,
-      null,
-      146.4
-     ]
-    },
-    {
-     "video": "V2",
-     "time": 190.0,
-     "angles": [
-      118.0,
-      null,
-      66.1,
-      null,
-      151.6,
-      129.0,
-      108.9,
-      125.4
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 290.0,
-     "angles": [
-      99.6,
-      94.0,
-      63.9,
-      40.2,
-      163.0,
-      130.8,
-      148.2,
-      161.1
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M015.3",
-   "index": 33,
-   "movement_no": 15,
-   "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Block",
-   "hold_s": 0.25,
-   "instruction": "Left hand blocks at heart level, right foot steps up, and right hand forms a fist while moving towards your right side",
-   "key_points": "You are blocking an attack with your left hand by brushing it away.",
-   "mistakes": "",
-   "target": [
-    121.7,
-    122.5,
-    63.5,
-    45.9,
-    164.8,
-    159.7,
-    163.6,
-    152.9
-   ],
-   "tol": [
-    12.0,
-    18.0,
-    18.0,
-    28.5,
-    12.0,
-    12.0,
-    26.8,
-    23.0
-   ],
-   "weight": [
-    1.0,
-    0.5,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    3,
-    2,
-    2,
-    2,
-    3,
-    3,
-    2,
-    3
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M015.3.jpg",
-   "thumbnail_flip": false,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 172.0,
-     "angles": [
-      123.0,
-      130.4,
-      65.2,
-      31.7,
-      164.8,
-      160.6,
-      171.9,
-      141.4
-     ]
-    },
-    {
-     "video": "V2",
-     "time": 196.0,
-     "angles": [
-      null,
-      114.6,
-      null,
-      60.2,
-      145.7,
-      158.6,
-      177.0,
-      152.9
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 292.0,
-     "angles": [
-      115.9,
-      null,
-      61.9,
-      null,
-      170.0,
-      159.7,
-      150.2,
-      168.2
-     ]
-    },
-    {
-     "video": "V4",
-     "time": 226.0,
-     "angles": [
-      121.7,
-      null,
-      46.3,
-      null,
-      124.8,
-      118.4,
-      101.3,
-      101.2
-     ]
-    }
-   ]
-  },
-  {
    "id": "M015.4",
-   "index": 34,
+   "index": 19,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
-   "sub_name": "Punch and step up",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Right hand punches, left foot steps up",
-   "key_points": "The punch is a counter to that attack.",
+   "instruction": "Shift your weight backwards while your left foot pivots counterclockwise, hands shift left. Your weight gradually shifts forward to the left foot after it has pivoted. Next, your right foot kicks the ground, as your right hand moves down and inward. At this point, most of your weight should be on the the left. Left hand then blocks at heart level, right foot steps up, and right hand forms a fist while moving towards your right side. You are blocking an attack with your left hand by brushing it away. Finally, right hand punches at chest level while your left foot steps up. Your left palm brushes against the left side of your right wrist as you punch.",
+   "key_points": "The punch is a counter to that attack",
    "mistakes": "All movements not combined together. This is a complex set of actions",
    "target": [
     105.4,
@@ -3351,125 +2220,13 @@
    ]
   },
   {
-   "id": "M016.1",
-   "index": 35,
-   "movement_no": 16,
-   "movement_name": "Apparent Close Up, Push",
-   "sub_name": "Retract",
-   "hold_s": 0.25,
-   "instruction": "Right hand moves back and left hand brushes bottom of wrist",
-   "key_points": "Almost like you're wiping something off of the bottom of your right wrist",
-   "mistakes": "",
-   "target": [
-    null,
-    93.7,
-    52.7,
-    36.7,
-    137.7,
-    157.8,
-    160.4,
-    148.1
-   ],
-   "tol": [
-    null,
-    20.7,
-    18.0,
-    18.0,
-    18.0,
-    13.7,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    0,
-    2,
-    2,
-    2,
-    2,
-    3,
-    2,
-    2
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M016.1.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 180.0,
-     "angles": [
-      null,
-      83.3,
-      null,
-      33.5,
-      null,
-      157.8,
-      null,
-      159.2
-     ]
-    },
-    {
-     "video": "V2",
-     "time": 205.0,
-     "angles": [
-      null,
-      104.0,
-      null,
-      39.8,
-      null,
-      164.6,
-      null,
-      149.5
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 305.0,
-     "angles": [
-      119.7,
-      null,
-      44.5,
-      null,
-      145.6,
-      null,
-      153.9,
-      null
-     ]
-    },
-    {
-     "video": "V4",
-     "time": 245.0,
-     "angles": [
-      102.1,
-      null,
-      60.9,
-      null,
-      129.9,
-      146.3,
-      166.9,
-      146.8
-     ]
-    }
-   ]
-  },
-  {
    "id": "M016.2",
-   "index": 36,
+   "index": 20,
    "movement_no": 16,
    "movement_name": "Apparent Close Up, Push",
-   "sub_name": "Push",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Both hands push forwards.",
+   "instruction": "Right fist unclenches and moves back while your left hand wipes bottom of wrist and right hand, almost like you're wiping something strange off of the bottom of your right wrist. After you've wiped your right hand, both hands push forwards.",
    "key_points": "Express your energy with your palms",
    "mistakes": "Not pushing in front of you.",
    "target": [
@@ -3575,211 +2332,15 @@
    ]
   },
   {
-   "id": "M017.1",
-   "index": 37,
-   "movement_no": 17,
-   "movement_name": "Cross Hands",
-   "sub_name": "Turn 90 degrees",
-   "hold_s": 0.25,
-   "instruction": "Both hands turn 90 degrees and both feet turn roughly 90 degrees, your right foot going first",
-   "key_points": "",
-   "mistakes": "Not facing forwards, the direction you started with.",
-   "target": [
-    134.4,
-    117.6,
-    72.4,
-    70.4,
-    154.7,
-    160.0,
-    158.3,
-    154.0
-   ],
-   "tol": [
-    18.0,
-    18.0,
-    18.0,
-    23.9,
-    21.9,
-    23.9,
-    18.0,
-    18.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "n_videos_per_joint": [
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2,
-    2
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M017.1.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 190.0,
-     "angles": [
-      130.5,
-      119.0,
-      66.6,
-      58.5,
-      165.6,
-      171.9,
-      162.5,
-      148.5
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 319.0,
-     "angles": [
-      138.4,
-      116.3,
-      78.3,
-      82.4,
-      143.8,
-      148.0,
-      154.1,
-      159.5
-     ]
-    }
-   ]
-  },
-  {
-   "id": "M017.2",
-   "index": 38,
-   "movement_no": 17,
-   "movement_name": "Cross Hands",
-   "sub_name": "Hands cross",
-   "hold_s": 0.25,
-   "instruction": "Hands come down and then raise up, your forearms crossing.",
-   "key_points": "Your left forearm is in front of your right.",
-   "mistakes": "Left forearm behind the right forearm",
-   "target": [
-    118.1,
-    112.2,
-    47.4,
-    48.7,
-    162.9,
-    161.9,
-    143.9,
-    161.4
-   ],
-   "tol": [
-    18.0,
-    18.0,
-    12.0,
-    14.3,
-    12.0,
-    19.9,
-    14.7,
-    12.0
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    2,
-    2,
-    3,
-    4,
-    4,
-    4,
-    3,
-    4
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M017.2.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 196.0,
-     "angles": [
-      125.6,
-      104.9,
-      47.4,
-      37.4,
-      168.3,
-      171.8,
-      143.9,
-      159.5
-     ]
-    },
-    {
-     "video": "V2",
-     "time": 224.0,
-     "angles": [
-      110.5,
-      119.4,
-      45.6,
-      41.7,
-      166.5,
-      171.9,
-      156.7,
-      163.3
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 332.0,
-     "angles": [
-      null,
-      null,
-      60.9,
-      56.0,
-      159.4,
-      152.0,
-      167.5,
-      165.7
-     ]
-    },
-    {
-     "video": "V4",
-     "time": 270.0,
-     "angles": [
-      null,
-      null,
-      null,
-      55.6,
-      147.6,
-      142.4,
-      136.5,
-      129.4
-     ]
-    }
-   ]
-  },
-  {
    "id": "M017.3",
-   "index": 39,
+   "index": 21,
    "movement_no": 17,
    "movement_name": "Cross Hands",
-   "sub_name": "Hands go to the side and then go down",
+   "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Palms rotate downward as your hands go to the side and then go down.",
+   "instruction": "Both hands turn 90 degrees and both feet turn roughly 90 degrees, your right foot going first. Hands come down and then raise up, your forearms crossing. Your left forearm should be in front of your right. Palms rotate downward as your hands go to the side and then go down.",
    "key_points": "You should end up in the beginning position.",
-   "mistakes": "",
+   "mistakes": "Left forearm behind the right forearm while the hands cross.",
    "target": [
     141.2,
     null,

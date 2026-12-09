@@ -127,6 +127,13 @@ def validate(data, file_exists=lambda p: True):
         if k.get("display_video", "") not in ("",) and k["display_video"] not in vids:
             errs.append(f"keyframes row {k['_row']}: display_video {k['display_video']} not in videos sheet")
     order = {k: i for i, k in enumerate(kf_ids)}
+    # Rows for a keyframe_id that is not in the keyframes sheet are skipped with a warning, not an error,
+    # so a pose can be dropped by deleting its keyframes row while its annotations are kept for later.
+    orphans = {}   # keyframe_id -> {sheet: row count}
+
+    def orphan(kid, sheet):
+        counts = orphans.setdefault(kid, {})
+        counts[sheet] = counts.get(sheet, 0) + 1
 
     seen = set()
     per_video = {}
@@ -148,7 +155,7 @@ def validate(data, file_exists=lambda p: True):
         if a["type"] != "keyframe":
             continue
         if a["keyframe_id"] not in order:
-            errs.append(f"{where}: keyframe_id '{a['keyframe_id']}' is not in the keyframes sheet")
+            orphan(a["keyframe_id"], "annotations")
             continue
         key = (a["video_id"], a["keyframe_id"])
         if key in seen:
@@ -177,7 +184,7 @@ def validate(data, file_exists=lambda p: True):
     for c in data["cues"]:
         where = f"cues row {c['_row']}"
         if c["keyframe_id"] not in order:
-            errs.append(f"{where}: unknown keyframe_id '{c['keyframe_id']}'")
+            orphan(c["keyframe_id"], "cues")
         if c["joint"] not in JOINT_NAMES:
             errs.append(f"{where}: unknown joint '{c['joint']}'")
         if c["problem"] not in PROBLEMS:
@@ -185,7 +192,7 @@ def validate(data, file_exists=lambda p: True):
     for o in data["overrides"]:
         where = f"overrides row {o['_row']}"
         if o["keyframe_id"] not in order:
-            errs.append(f"{where}: unknown keyframe_id '{o['keyframe_id']}'")
+            orphan(o["keyframe_id"], "overrides")
         if o["action"] not in ACTIONS:
             errs.append(f"{where}: action must be one of {sorted(ACTIONS)}")
         if o.get("joint", "") and o["joint"] not in JOINT_NAMES:
@@ -194,6 +201,10 @@ def validate(data, file_exists=lambda p: True):
             errs.append(f"{where}: {o['action']} needs a joint and a numeric value")
         if o["action"] == "ignore_video" and o.get("video_id", "") not in vids:
             errs.append(f"{where}: ignore_video needs a valid video_id")
+    for kid, counts in orphans.items():
+        rows = ", ".join(f"{n} {sheet}" for sheet, n in counts.items())
+        warns.append(f"{kid} is not in the keyframes sheet, so its rows are ignored ({rows}). "
+                     f"Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.")
     return errs, warns
 
 

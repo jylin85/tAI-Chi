@@ -1,51 +1,34 @@
-warning: M05.1: only 1 video - tolerances will be wide and unverified
-warning: M06.1: only 1 video - tolerances will be wide and unverified
-warning: M07.1: no video has a screenshot for this keyframe
-warning: M08.1: only 1 video - tolerances will be wide and unverified
-warning: M08.2: only 1 video - tolerances will be wide and unverified
-warning: M09.1: no video has a screenshot for this keyframe
-warning: M011.1: only 1 video - tolerances will be wide and unverified
-warning: M011.2: only 1 video - tolerances will be wide and unverified
-warning: M012.1: only 1 video - tolerances will be wide and unverified
-warning: M012.2: only 1 video - tolerances will be wide and unverified
-warning: M013.1: no video has a screenshot for this keyframe
 warning: M017.3: only 1 video - tolerances will be wide and unverified
-V1: 32 keyframe screenshots, 6 transition/unsure (not scored)
+warning: M08.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M08.2 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M011.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M011.2 is not in the keyframes sheet, so its rows are ignored (1 annotations, 1 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M012.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M012.2 is not in the keyframes sheet, so its rows are ignored (1 annotations, 1 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M015.1 is not in the keyframes sheet, so its rows are ignored (4 annotations, 4 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M015.2 is not in the keyframes sheet, so its rows are ignored (3 annotations, 3 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M015.3 is not in the keyframes sheet, so its rows are ignored (4 annotations, 6 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M016.1 is not in the keyframes sheet, so its rows are ignored (4 annotations, 3 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M017.1 is not in the keyframes sheet, so its rows are ignored (2 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M017.2 is not in the keyframes sheet, so its rows are ignored (4 annotations, 1 overrides). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M05.2 is not in the keyframes sheet, so its rows are ignored (2 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M06.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+warning: M05.1 is not in the keyframes sheet, so its rows are ignored (1 annotations). Delete them, add the keyframe back, or fix the keyframe_id if it is a typo.
+V1: 20 keyframe screenshots, 6 transition/unsure (not scored)
   reading reference_hd\V1.mp4
   ! V1 M02.1 @ 6.0s: pose changes by 43 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V1 M08.1 @ 98.0s: pose changes by 32 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V1 M08.2 @ 100.0s: pose changes by 40 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V1 M011.2 @ 128.0s: pose changes by 47 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V1 M015.2 @ 164.0s: pose changes by 41 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-V2: 26 keyframe screenshots, 2 transition/unsure (not scored)
+V2: 20 keyframe screenshots, 2 transition/unsure (not scored)
   reading reference_hd\V2.mp4
   ! V2 M05.3 @ 86.0s: pose changes by 47 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
   ! V2 M07.2 @ 106.0s: pose changes by 46 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V2 M015.2 @ 190.0s: pose changes by 46 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V2 M015.3 @ 196.0s: pose changes by 32 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-V3: 28 keyframe screenshots, 3 transition/unsure (not scored)
+V3: 21 keyframe screenshots, 3 transition/unsure (not scored)
   reading reference_hd\V3.mp4
-  ! V3 M015.2 @ 290.0s: pose changes by 70 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-V4: 27 keyframe screenshots, 5 transition/unsure (not scored)
+V4: 21 keyframe screenshots, 5 transition/unsure (not scored)
   reading reference_hd\V4.mp4
   ! V4 M03.1 @ 49.0s: pose changes by 31 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
-  ! V4 M015.3 @ 226.0s: pose changes by 53 deg within +/-0.3s (moving fast here) - consider a timestamp where the pose is steadier
 
 Keyframes with measurements from fewer than 3 videos:
   M02.3: 2 video(s)
-  M05.1: 1 video(s)
-  M05.2: 2 video(s)
-  M06.1: 1 video(s)
-  M07.1: 0 video(s)
-  M08.1: 1 video(s)
-  M08.2: 1 video(s)
-  M09.1: 0 video(s)
-  M011.1: 1 video(s)
-  M011.2: 1 video(s)
-  M012.1: 1 video(s)
-  M012.2: 1 video(s)
-  M013.1: 0 video(s)
-  M017.1: 2 video(s)
   M017.3: 1 video(s)
 
 Consecutive keyframes that are very similar (the coach may match both at once):
@@ -53,16 +36,10 @@ Consecutive keyframes that are very similar (the coach may match both at once):
   M04.1 -> M04.2: mean difference is only 0.87x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M04.2 -> M04.3: mean difference is only 0.95x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M04.3 -> M04.4: mean difference is only 0.63x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M06.1 -> M06.2: mean difference is only 0.45x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
+  M07.2 -> M08.3: mean difference is only 0.65x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
+  M08.3 -> M09.2: mean difference is only 0.94x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
   M09.2 -> M010.2: mean difference is only 0.95x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M010.2 -> M011.1: mean difference is only 0.58x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M011.1 -> M011.2: mean difference is only 0.73x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M011.3 -> M012.1: mean difference is only 0.99x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M012.1 -> M012.2: mean difference is only 0.85x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M014.1 -> M015.1: mean difference is only 0.44x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M015.2 -> M015.3: mean difference is only 0.50x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M015.4 -> M016.1: mean difference is only 0.97x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M016.2 -> M017.1: mean difference is only 0.37x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
-  M017.1 -> M017.2: mean difference is only 0.65x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
+  M012.3 -> M013.2: mean difference is only 0.93x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
+  M015.4 -> M016.2: mean difference is only 0.58x tolerance. Merge them, or mark which joint distinguishes them (critical_joints / overrides).
 
-12 joint conflict(s) written to conflicts.csv
+9 joint conflict(s) written to conflicts.csv

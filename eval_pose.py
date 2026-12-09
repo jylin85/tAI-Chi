@@ -347,6 +347,10 @@ def main():
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", UserWarning)  # openpyxl data-validation warning
         data = refdata.load(args.workbook)
+    # Skip rows for keyframes no longer in the keyframes sheet, as build_reference.py does.
+    kf_ids = {k["keyframe_id"] for k in data["keyframes"]}
+    data["annotations"] = [a for a in data["annotations"] if a["type"] != "keyframe" or a["keyframe_id"] in kf_ids]
+    data["overrides"] = [o for o in data["overrides"] if o["keyframe_id"] in kf_ids]
     {"extract": cmd_extract, "report": cmd_report, "noise": cmd_noise}[args.cmd](args, data)
 
 

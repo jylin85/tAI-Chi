@@ -99,5 +99,25 @@ class Similar(unittest.TestCase):
         self.assertEqual([(x, y) for x, y, _ in out], [("A", "B")])
 
 
+class Validate(unittest.TestCase):
+    def test_rows_for_a_removed_keyframe_are_a_warning_not_an_error(self):
+        data = {
+            "videos": [{"video_id": "V1", "file": "v1.mp4", "_row": 2}],
+            "keyframes": [{"keyframe_id": "K1", "_row": 2}],
+            "annotations": [
+                {"video_id": "V1", "type": "keyframe", "keyframe_id": "K1", "time": 1, "quality": "good", "_row": 2},
+                {"video_id": "V1", "type": "keyframe", "keyframe_id": "K2", "time": 2, "quality": "good", "_row": 3},
+            ],
+            "cues": [],
+            "overrides": [{"keyframe_id": "K2", "action": "set_target", "joint": JOINT_NAMES[0], "value": 90,
+                           "_row": 2}],
+        }
+        errs, warns = refdata.validate(data)
+        self.assertEqual(errs, [])
+        k2 = [w for w in warns if w.startswith("K2 ")]
+        self.assertEqual(len(k2), 1)
+        self.assertIn("1 annotations, 1 overrides", k2[0])
+
+
 if __name__ == "__main__":
     unittest.main()

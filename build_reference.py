@@ -141,8 +141,10 @@ def main():
 
     landmarker = create_landmarker(args.model, mode="image")
     samples = defaultdict(list)
+    kf_ids = {k["keyframe_id"] for k in data["keyframes"]}
     for v in data["videos"]:
-        annots = [a for a in data["annotations"] if a["video_id"] == v["video_id"] and a["type"] == "keyframe"]
+        annots = [a for a in data["annotations"] if a["video_id"] == v["video_id"] and a["type"] == "keyframe"
+                  and a["keyframe_id"] in kf_ids]   # rows for removed keyframes are skipped (see validate)
         n_trans = sum(1 for a in data["annotations"] if a["video_id"] == v["video_id"] and a["type"] != "keyframe")
         log(f"{v['video_id']}: {len(annots)} keyframe screenshots, {n_trans} transition/unsure (not scored)")
         path = refdata.video_file(v, args.video_dir)
