@@ -9,7 +9,7 @@ from mediapipe.tasks import python as mp_python
 from mediapipe.tasks.python import vision
 
 # Re-exported so older scripts (extract_reference.py, coach.py) keep working unchanged.
-from joints import CONNECTIONS, JOINT_NAMES, JOINTS, mirror_vector  # noqa: F401
+from joints import CONNECTIONS, JOINT_NAMES, JOINTS, REFERENCE_MIN_VIS, mirror_vector  # noqa: F401
 
 MODEL_URL = (
     "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
@@ -63,7 +63,7 @@ def _angle(a, b, c):
     return float(np.degrees(np.arccos(np.clip(cos, -1.0, 1.0))))
 
 
-def joint_angles(landmarks, world, min_vis=0.5):
+def joint_angles(landmarks, world, min_vis=REFERENCE_MIN_VIS):
     """8 joint angles in degrees (3D). NaN where a joint's landmarks aren't visible."""
     pts = np.array([[l.x, l.y, l.z] for l in world])
     vis = np.array([l.visibility for l in landmarks])

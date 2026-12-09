@@ -5,6 +5,7 @@ reference (target angle + tolerance + weight per joint, per keyframe).
 Pure Python/numpy/openpyxl: no MediaPipe or OpenCV needed.
 """
 import datetime
+import os
 from dataclasses import dataclass
 
 import numpy as np
@@ -53,6 +54,16 @@ def parse_time(v):
     for p in parts:
         secs = secs * 60 + float(p)
     return secs
+
+
+def video_file(video_row, video_dir=None):
+    """The file to read for a video: <video_dir>/<video_id>.mp4 if that exists (e.g. higher-resolution copies),
+    otherwise the workbook's 'file' column."""
+    if video_dir:
+        alt = os.path.join(video_dir, f"{video_row['video_id']}.mp4")
+        if os.path.exists(alt):
+            return alt
+    return video_row["file"]
 
 
 def tokens(s):

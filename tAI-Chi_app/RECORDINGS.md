@@ -54,7 +54,7 @@ IMU times are the moment the **band took the reading**, converted from the band'
 | `received_ns` | When the frame reached the pose detector |
 | `pose_index` | Which of the app's reference poses the coach was on (0-based). It follows the Prev/Restart/Skip buttons, so it is **not** a label of the move being performed. |
 | `person_detected` | 1 if a person was found in this frame, 0 if not. When 0, the remaining columns are empty. |
-| `L_elbow_deg` … `R_knee_deg` | The 8 joint angles in degrees, in the order of `joint_names` in `session.json`. Empty where that joint was not visible enough. |
+| `L_elbow_deg` … `R_knee_deg` | The 8 joint angles in degrees, in the order of `joint_names` in `session.json`. Empty where that joint was not visible enough (a landmark's `vis_i` below the coach's cut-off, 0.1 from app builds after December 2026, 0.5 before). |
 | `wx_i, wy_i, wz_i` | Landmark `i` (0–32, [BlazePose numbering](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker#pose_landmarker_model)) in metres, centred between the hips. y points down. |
 | `ix_i, iy_i` | Landmark `i` in the upright, **unmirrored** camera image, as fractions of width and height (0–1) |
 | `vis_i` | How confident the detector is that landmark `i` is visible, 0–1 |

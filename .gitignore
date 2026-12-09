@@ -20,3 +20,5 @@ tAI-Chi_app/.idea/misc.xml
 
 # Recorded practice sessions pulled from the tablet (videos of people; large). Share them another way.
 recordings/
+eval_cache/
+reference_hd/
