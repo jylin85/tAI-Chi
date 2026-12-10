@@ -42,14 +42,14 @@
     164.1
    ],
    "tol": [
-    12.0,
-    12.0,
+    25.0,
+    25.0,
     12.0,
     12.0,
     14.1,
     18.2,
-    12.0,
-    12.0
+    25.0,
+    25.0
    ],
    "weight": [
     1.0,
@@ -2338,7 +2338,7 @@
    "movement_name": "Cross Hands",
    "sub_name": "Hands cross",
    "hold_s": 0.25,
-   "instruction": "Hands come down and then raise up, your forearms crossing.",
+   "instruction": "Both hands turn 90 degrees and both feet turn roughly 90 degrees, your right foot going first. Hands come down and then raise up, your forearms crossing.",
    "key_points": "Your left forearm is in front of your right.",
    "mistakes": "Left forearm behind the right forearm",
    "target": [
@@ -2448,9 +2448,9 @@
    "index": 22,
    "movement_no": 17,
    "movement_name": "Cross Hands",
-   "sub_name": "",
+   "sub_name": "Opening stance",
    "hold_s": 0.6,
-   "instruction": "Both hands turn 90 degrees and both feet turn roughly 90 degrees, your right foot going first. Hands come down and then raise up, your forearms crossing. Your left forearm should be in front of your right. Palms rotate downward as your hands go to the side and then go down.",
+   "instruction": "Palms rotate downward as your hands go to the side and then go down.",
    "key_points": "You should end up in the beginning position.",
    "mistakes": "Left forearm behind the right forearm while the hands cross.",
    "target": [
@@ -2464,14 +2464,14 @@
     169.9
    ],
    "tol": [
-    18.0,
+    25.0,
     null,
     18.0,
     18.0,
     18.0,
     18.0,
-    18.0,
-    18.0
+    25.0,
+    25.0
    ],
    "weight": [
     1.0,
