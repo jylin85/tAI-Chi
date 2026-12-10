@@ -140,6 +140,17 @@ class CoachV2Test {
         assertEquals(V2Status.HOLDING, c.update(b.target, 2150).status)
     }
 
+    @Test fun pauseEndsOnceTheStudentLeavesThePosePassed() {
+        val a = kf("A", holdS = 0.25)
+        val bTarget = a.target.copyOf().also { it[2] += 50.0; it[3] += 50.0 }   // arms raised: clearly not A
+        val b = kf("B", target = bTarget, holdS = 0.25)
+        val c = TaiChiCoachV2(listOf(a, b, kf("C")), nextPoseDelayS = 1.5)
+        c.update(a.target, 0)
+        assertEquals(1, c.update(a.target, 300).index)
+        assertEquals(V2Status.HOLDING, c.update(b.target, 400).status)   // left A, so no 1.5 s wait
+        assertEquals(2, c.update(b.target, 700).index)
+    }
+
     @Test fun losingThePoseResetsTheHold() {
         val a = kf("A", holdS = 0.6)
         val c = TaiChiCoachV2(listOf(a, kf("B")))

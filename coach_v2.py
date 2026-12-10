@@ -97,8 +97,8 @@ def main():
     ap.add_argument("--dropout", type=float, default=0.25,
                     help="seconds of bad frames tolerated before the hold timer resets")
     ap.add_argument("--next-delay", type=float, default=1.5,
-                    help="seconds after a pose is passed before the next one can start its hold (stops rushing "
-                         "through poses that look alike)")
+                    help="seconds after a pose is passed before the next one can start its hold, ended early once "
+                         "you leave the pose just passed (stops rushing through poses that look alike)")
     args = ap.parse_args()
 
     ref = load_reference(args.ref)
@@ -207,6 +207,8 @@ def main():
             S["hold"] = None
         else:
             sc = score_pose(live, kf, tol_scale=args.tol_scale, skip=skip)
+            if now < S["ready_at"] and idx > 0 and not score_pose(live, kfs[idx - 1], tol_scale=args.tol_scale, skip=skip)["matched"]:
+                S["ready_at"] = now                                # left the pose just passed: no need to wait
             S["best"][idx] = max(S["best"][idx], sc["score"])
             if res is not None:
                 draw_skeleton(view, res[0], flip_x=True, color=(0, 220, 0) if sc["matched"] else (0, 165, 255))

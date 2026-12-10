@@ -248,8 +248,9 @@ internal class TaiChiCoachV2(
     private val holdLostS: Double = 0.7,     // coach_v2.py --hold-lost
     private val lostGraceS: Double = 1.5,    // coach_v2.py --lost-grace
     private val dropoutS: Double = 0.25,     // coach_v2.py --dropout
-    // After a pose is passed, the next one cannot start its hold for this long. Stops the coach rushing through
-    // consecutive poses that look alike while the student is still in the previous one (eval_pose.py --dwell).
+    // After a pose is passed, the next one cannot start its hold for this long, or until the student no longer
+    // matches the pose just passed, whichever comes first. Stops the coach rushing through consecutive poses that
+    // look alike while the student stands still, without slowing quick moves such as "Hands up" (eval_pose.py --dwell).
     private val nextPoseDelayS: Double = 1.5,
 ) {
     enum class PoseResult { NOT_REACHED, MATCHED, SKIPPED }
@@ -338,6 +339,12 @@ internal class TaiChiCoachV2(
         val kf = keyframes[idx]
         val res = scorePose(smooth, kf, lenient = lenient, tolScale = tolScale, skip = skip)
         if (res.score > best[idx]) best[idx] = res.score
+
+        // The pause after a pass ends early once the student has moved out of the pose just passed.
+        if (nowMs < readyAtMs && idx > 0 &&
+            !scorePose(smooth, keyframes[idx - 1], lenient = lenient, tolScale = tolScale, skip = skip).matched) {
+            readyAtMs = nowMs
+        }
 
         // ---- hold timer: tolerate brief glitches (dropoutS), not real misses
         if (res.matched && nowMs >= readyAtMs) {

@@ -257,7 +257,7 @@ private fun TaiChiCameraScreen() {
         // to copy and the camera view side by side as large as the screen allows, and a slim control bar.
         // Everything meant to be read up close (instructions, IMU readings, recording) is in the Details panel.
         Column(Modifier.fillMaxSize().systemBarsPadding()) {
-            MessageBar(feedback, Modifier.fillMaxWidth().height(128.dp).padding(horizontal = 16.dp, vertical = 8.dp))
+            MessageBar(feedback, imu.left.value, imu.right.value, Modifier.fillMaxWidth().height(128.dp).padding(horizontal = 16.dp, vertical = 8.dp))
             Row(
                 Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -621,26 +621,66 @@ private fun statusColor(status: PoseFeedback?): Color = when (status?.severity) 
 
 /**
  * One big message across the top, readable from across the room: a "Matched!" announcement, else up to two
- * corrections, else the hold progress while a pose is matched.
+ * corrections, else the hold progress while a pose is matched. On the right, the wristbands' verdict on how
+ * smoothly the student is moving.
  */
 @Composable
-private fun MessageBar(feedback: List<PoseFeedback>, modifier: Modifier = Modifier) {
+private fun MessageBar(
+    feedback: List<PoseFeedback>,
+    imuLeft: ImuClient.State,
+    imuRight: ImuClient.State,
+    modifier: Modifier = Modifier,
+) {
     val banner = feedback.firstOrNull { it.role == FeedbackRole.BANNER }
     val adjustments = feedback.filter { it.isAdjustment() }.take(2)
     val holding = feedback.firstOrNull { it.role == FeedbackRole.STATUS && it.severity == Severity.GOOD }
-    Box(
+    Row(
         modifier.background(PanelBg, RoundedCornerShape(14.dp)).padding(horizontal = 20.dp, vertical = 6.dp),
-        contentAlignment = Alignment.CenterStart
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        when {
-            banner != null -> BigLine(banner.detail, Green, maxLines = 2)
-            adjustments.isNotEmpty() -> Column {
-                adjustments.forEach {
-                    BigLine(it.detail, if (it.severity == Severity.WARNING) Red else Color.White,
-                        maxLines = if (adjustments.size == 1) 2 else 1)
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            when {
+                banner != null -> BigLine(banner.detail, Green, maxLines = 2)
+                adjustments.isNotEmpty() -> Column {
+                    adjustments.forEach {
+                        BigLine(it.detail, if (it.severity == Severity.WARNING) Red else Color.White,
+                            maxLines = if (adjustments.size == 1) 2 else 1)
+                    }
                 }
+                holding != null -> BigLine(holding.detail, Green, maxLines = 2)
             }
-            holding != null -> BigLine(holding.detail, Green, maxLines = 2)
+        }
+        SmoothnessBadge(imuLeft, imuRight)
+    }
+}
+
+/**
+ * The wristbands' own movement classifier (still / smooth / jerky), summed up for both bands. "Jerky" wins if
+ * either band said so recently, and names the wrist when only one did. Hidden when no band is streaming or the
+ * bands carry no trained model.
+ */
+@Composable
+private fun SmoothnessBadge(left: ImuClient.State, right: ImuClient.State) {
+    fun trained(s: ImuClient.State) = s.reading != null && s.motion?.label?.let { it != ImuClient.Motion.NONE } == true
+    val bands = listOf(left, right).filter(::trained)
+    if (bands.isEmpty()) return
+    val jerkyL = trained(left) && left.jerky
+    val jerkyR = trained(right) && right.jerky
+    val (value, hint, color) = when {
+        jerkyL && jerkyR -> Triple("Jerky", "Move more smoothly", Red)
+        jerkyL -> Triple("Jerky", "Smooth out your left arm", Red)
+        jerkyR -> Triple("Jerky", "Smooth out your right arm", Red)
+        bands.any { it.motion?.label == 1 } -> Triple("Smooth", "Nice and steady", Green)
+        else -> Triple("Still", "", Sage)
+    }
+    Column(
+        Modifier.padding(start = 16.dp).width(260.dp),
+        horizontalAlignment = Alignment.End
+    ) {
+        Text("MOVEMENT", color = Sage, fontSize = 14.sp, letterSpacing = 2.sp, fontWeight = FontWeight.Bold)
+        Text(value, color = color, fontSize = 34.sp, lineHeight = 38.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        if (hint.isNotEmpty()) {
+            Text(hint, color = color, fontSize = 18.sp, lineHeight = 22.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }

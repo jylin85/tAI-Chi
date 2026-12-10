@@ -79,6 +79,8 @@ class ImuClient(context: Context) {
      * running firmware that does not report the battery.
      * [motion]: the band's latest on-device movement decision, or null before the first one (and always
      * null for bands running firmware without the classifier).
+     * [jerky]: the band called the movement jerky (at least [JERKY_MIN_CONFIDENCE]%) within the last
+     * [JERKY_SHOW_MS]. Held for a moment so the on-screen message does not flicker between decisions.
      */
     data class State(
         val status: String,
@@ -87,6 +89,7 @@ class ImuClient(context: Context) {
         val battery: Battery? = null,
         val batterySupported: Boolean = true,
         val motion: Motion? = null,
+        val jerky: Boolean = false,
     )
 
     val left = mutableStateOf(State("Searching for tAIChi-L…"))
@@ -104,7 +107,8 @@ class ImuClient(context: Context) {
         var lastSeq = -1
         var lost = 0L
         var motion: Motion? = null
-        fun reset() { clock.reset(); lastSeq = -1; lost = 0; motion = null }
+        var lastJerkyMs = Long.MIN_VALUE / 2   // elapsedRealtime of the last confident "jerky" decision
+        fun reset() { clock.reset(); lastSeq = -1; lost = 0; motion = null; lastJerkyMs = Long.MIN_VALUE / 2 }
     }
     private val links = mapOf(Side.LEFT to Link(), Side.RIGHT to Link())
 
@@ -282,7 +286,10 @@ class ImuClient(context: Context) {
             if (characteristic.uuid == MOTION_UUID) {
                 // Byte 0: class, byte 1: confidence %. Shown with the next IMU reading (50 ms later at most).
                 if (value.size >= 2) {
-                    links.getValue(side).motion = Motion(value[0].toInt() and 0xFF, value[1].toInt() and 0xFF)
+                    val m = Motion(value[0].toInt() and 0xFF, value[1].toInt() and 0xFF)
+                    val link = links.getValue(side)
+                    link.motion = m
+                    if (m.label == 2 && m.confidence >= JERKY_MIN_CONFIDENCE) link.lastJerkyMs = SystemClock.elapsedRealtime()
                 }
             } else {
                 publish(side, value, arrivalNs)
@@ -344,7 +351,8 @@ class ImuClient(context: Context) {
         )
         onReading?.invoke(side, r)
         val motion = link.motion
-        main.post { stateOf(side).value = State("Connected", r, clockText, battery, batterySupported, motion) }
+        val jerky = SystemClock.elapsedRealtime() - link.lastJerkyMs < JERKY_SHOW_MS
+        main.post { stateOf(side).value = State("Connected", r, clockText, battery, batterySupported, motion, jerky) }
     }
 
     private fun clockLine(link: Link): String {
@@ -354,11 +362,16 @@ class ImuClient(context: Context) {
         return "Clock synced · $drift · delay %.0f ms · lost ${link.lost}".format(c.lastDelayNs / 1e6)
     }
 
-    private companion object {
-        val SERVICE_UUID: UUID = UUID.fromString("7a1c0001-5a1e-4c3b-9d00-7a1c1e5d0001")
-        val DATA_UUID: UUID = UUID.fromString("7a1c0002-5a1e-4c3b-9d00-7a1c1e5d0001")
-        val MOTION_UUID: UUID = UUID.fromString("7a1c0004-5a1e-4c3b-9d00-7a1c1e5d0001")
-        val HAPTIC_UUID: UUID = UUID.fromString("7a1c0003-5a1e-4c3b-9d00-7a1c1e5d0001")
-        val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+    companion object {
+        /** A "jerky" decision counts for the on-screen message only if the band is at least this sure (%). */
+        const val JERKY_MIN_CONFIDENCE = 60
+        /** How long the "move more smoothly" message stays after the band's last jerky decision. */
+        const val JERKY_SHOW_MS = 1500L
+
+        private val SERVICE_UUID: UUID = UUID.fromString("7a1c0001-5a1e-4c3b-9d00-7a1c1e5d0001")
+        private val DATA_UUID: UUID = UUID.fromString("7a1c0002-5a1e-4c3b-9d00-7a1c1e5d0001")
+        private val MOTION_UUID: UUID = UUID.fromString("7a1c0004-5a1e-4c3b-9d00-7a1c1e5d0001")
+        private val HAPTIC_UUID: UUID = UUID.fromString("7a1c0003-5a1e-4c3b-9d00-7a1c1e5d0001")
+        private val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
     }
 }
