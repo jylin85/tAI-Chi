@@ -17,6 +17,14 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Only the CPU types MediaPipe ships its native library for. MediaPipe 0.10.21 has no x86_64 build,
+        // but CameraX does, so without this an x86_64 device or emulator picks the x86_64 folder and fails
+        // with 'dlopen failed: library "libmediapipe_tasks_vision_jni.so" not found'. Such devices run the
+        // 32-bit x86 libraries instead.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86")
+        }
     }
 
     // Shared debug key, committed so that a debug build from any teammate's computer

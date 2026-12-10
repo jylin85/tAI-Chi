@@ -81,6 +81,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.em
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.example.poseengine.PoseFeedback
@@ -369,14 +373,14 @@ private fun TaiChiCameraScreen() {
                     }
                 }
             }
-            // How to do the pose, across the full width under both pictures.
-            Text(
+            // How to do the pose, across the full width under both pictures. Up to 3 lines; long instructions
+            // shrink (22 sp down to 16 sp) to fit instead of being cut off. The full text is also in Details.
+            BasicText(
                 pinnedReference?.instruction.orEmpty(),
-                color = Color(0xFFF2F5F2),
-                fontSize = 22.sp,
-                lineHeight = 28.sp,
+                style = TextStyle(color = Color(0xFFF2F5F2), lineHeight = 1.25.em),
+                autoSize = TextAutoSize.StepBased(minFontSize = 16.sp, maxFontSize = 22.sp, stepSize = 1.sp),
                 minLines = 2,
-                maxLines = 2,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp)
                     .tutorialAnchor(tutorialAnchors, TutorialTarget.INSTRUCTION)

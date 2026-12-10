@@ -560,7 +560,7 @@
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Ward off right",
    "hold_s": 0.6,
-   "instruction": "Both hands turn over as you turn clockwise, pivoting on your left foot. Right foot steps in towards your left foot as you pivot right while moving your hands towards your chest. Imagine that you're holding a small ball a few inches wide with your hands, your right hand supporting the bottom and the left supporting the top. Then, step forward with your right foot and shift forward, your hands extending outward to the northeast corner. Left palm down, right palm up. Left palm next to right elbow.",
+   "instruction": "Turn clockwise on your left foot as both hands turn over and come to your chest, holding a small ball (right hand below, left above) while your right foot steps in. Step forward with your right foot and shift forward, hands extending to the northeast corner: left palm down, right palm up, left palm next to your right elbow.",
    "key_points": "Make sure you are facing northeast relative to where you started (starting direction is north).",
    "mistakes": "",
    "target": [
@@ -672,7 +672,7 @@
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Roll back",
    "hold_s": 0.25,
-   "instruction": "Hands come back to your lower left waist as they hands turn over. Start shifting your weight back.",
+   "instruction": "Hands come back to your lower left waist as they turn over. Start shifting your weight back.",
    "key_points": "Your weight shifts left as your hands move back.",
    "mistakes": "",
    "target": [
@@ -1120,7 +1120,7 @@
    "movement_name": "Step Forward and Raise Hands",
    "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Start lowering your hands as you pivot clockwise on your left foot, your wrists and biceps follow the hands. Align your right hand so that it is angled away from you at shoulder level. Your palm should be facing your left corner. Move your left towards your heart. Your right foot steps forward.",
+   "instruction": "Start lowering your hands as you pivot clockwise on your left foot, your wrists and biceps follow the hands. Align your right hand so that it is angled away from you at shoulder level. Your palm should be facing your left corner. Move your left hand towards your heart. Your right foot steps forward.",
    "key_points": "Maintain your posture and balance as you move. Your heels should be between each other, on the same line. Your right heel should be directly in front of your left.",
    "mistakes": "Fingers straight",
    "target": [
@@ -1218,7 +1218,7 @@
    "movement_name": "White Crane Spreads Wings",
    "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Left hand moves to your right shoulder. Shift your weight to your right as if you're striking something with your right shoulder. Right hand moves down, palm facing out. Pivot counterclockwise so that you're facing west. Pretend that you're blocking someone's strike with your left hand and hitting something with your right shoulder. Raise your right hand above your head, like you're asking a question in class, and lower your left hand so that it is by your left hip",
+   "instruction": "Left hand moves to your right shoulder and right hand moves down, palm out, as you shift right as if striking with your right shoulder. Pivot counterclockwise to face west, as if blocking a strike with your left hand. Raise your right hand above your head, like asking a question in class, and lower your left hand to your left hip.",
    "key_points": "Most of your weight should be on the right foot. Your left foot should barely be touching the ground; only the ball of your foot should be in contact. You should be in an empty stance",
    "mistakes": "If you feel off balance, shift a bit of weight on to your front foot.",
    "target": [
@@ -1330,7 +1330,7 @@
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Right hand comes down towards your hips and across to the left while your left hand rises up to roughly ear level. Then your left hand comes down and across to the right towards your hips, and right hand makes a brushing motion towards your right knee simultaneously while the left hand comes down. Left hand brushes knee and right hand moves by right ear. Shift more of your weight on your left foot.Your left palm should be just in front of your left hip.",
+   "instruction": "Right hand comes down and across to the left as your left hand rises to ear level. Left hand then comes down and across to the right while your right hand brushes toward your right knee. Left hand brushes your left knee as your right hand moves by your right ear. Shift your weight onto your left foot, left palm just in front of your left hip.",
    "key_points": "You should now be in a bow stance.",
    "mistakes": "Left palm too far back; right hand too high or low",
    "target": [
@@ -2114,7 +2114,7 @@
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
    "sub_name": "",
    "hold_s": 0.6,
-   "instruction": "Shift your weight backwards while your left foot pivots counterclockwise, hands shift left. Your weight gradually shifts forward to the left foot after it has pivoted. Next, your right foot kicks the ground, as your right hand moves down and inward. At this point, most of your weight should be on the the left. Left hand then blocks at heart level, right foot steps up, and right hand forms a fist while moving towards your right side. You are blocking an attack with your left hand by brushing it away. Finally, right hand punches at chest level while your left foot steps up. Your left palm brushes against the left side of your right wrist as you punch.",
+   "instruction": "Shift back as your left foot pivots counterclockwise and your hands shift left, then shift forward onto your left foot. Right foot kicks the ground as your right hand moves down and in. Left hand blocks at heart level, brushing the attack away, as your right foot steps up and your right hand forms a fist at your right side. Step up with your left foot and punch at chest level, left palm brushing the left side of your right wrist.",
    "key_points": "The punch is a counter to that attack",
    "mistakes": "All movements not combined together. This is a complex set of actions",
    "target": [
