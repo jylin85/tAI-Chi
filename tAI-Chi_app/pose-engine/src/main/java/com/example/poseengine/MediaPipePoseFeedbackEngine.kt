@@ -49,6 +49,13 @@ class MediaPipePoseFeedbackEngine(
     override fun next() { coach?.next() ?: run { pendingCommand = 2 } }
     override fun previous() { coach?.previous() ?: run { pendingCommand = 3 } }
 
+    override fun poseIndex(): Int = coach?.index ?: -1
+
+    override fun poseIds(): List<String> = reference?.keyframes?.map { it.id }.orEmpty()
+
+    override fun deliberateMistake(index: Int): DeliberateMistake? =
+        reference?.keyframes?.getOrNull(index)?.let { deliberateMistake(it, index) }
+
     override fun currentReference(): ReferenceImage? {
         val ref = reference ?: return null
         val c = coach ?: return null
@@ -125,7 +132,8 @@ class MediaPipePoseFeedbackEngine(
         }
         val poseIndex = activeCoach.index   // the pose being compared in this frame, before update() may advance it
         val state = activeCoach.update(angles, tsMs)
-        lastFrame = PoseFrame(frameNs, poseIndex, activeCoach.total, angles, xyz, xy, vis, state.justPassed)
+        lastFrame = PoseFrame(frameNs, poseIndex, activeCoach.total, angles, xyz, xy, vis, state.justPassed,
+            state.status.name, state.score)
         return toFeedback(state, activeCoach)
     }
 

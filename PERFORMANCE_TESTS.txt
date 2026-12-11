@@ -1,0 +1,176 @@
+tAI-Chi PERFORMANCE TESTS
+=========================
+
+These tests produce every number in the final report's results tables. You record a few sessions on
+the tablet, copy them to a computer, and run one script, which writes the tables for you.
+
+Time needed: about 45 minutes, most of it Test 4 (15 minutes, unattended).
+
+What the tests measure:
+
+  Test 1  Correct form (3 runs)  How often the coach recognises a correctly done pose (pose hit rate)
+  Test 2  Wrong poses  (1 run)   How often the coach accepts a pose that is clearly wrong (false matches)
+  Test 3  Smoothness   (1 run)   How well the wristbands tell still, smooth and jerky movement apart
+  Test 4  Endurance    (1 run)   Run time, battery use and whether the app slows down over 15 minutes
+
+Tests 1, 2 and 4 also measure the feedback delay and how many updates per second the app gives.
+
+
+BEFORE YOU START
+----------------
+
+1. Install the latest app. On a computer with the repository, open a terminal in the repository:
+       git pull
+       cd tAI-Chi_app
+       tablet.cmd run          (Mac: ./tablet.sh run)
+   with the tablet plugged in by USB. The app opens on the tablet when it is done.
+
+2. Charge the tablet to at least 80%, and charge both wristbands.
+
+3. Set up the space as for the demo: tablet in landscape at about waist height, performer 2-3 m away,
+   whole body (head to feet) in view, even lighting, no one else in view.
+
+4. Put both wristbands on, left band on the left wrist. Open Details (bottom right of the screen) and
+   check that both IMU cards say Connected. Close Details.
+
+5. Use the same performer for all tests if you can, and type their name the same way each time.
+
+
+HOW TO START A TEST (the same for every test)
+---------------------------------------------
+
+1. Tap Details (bottom right), then "● Record session".
+2. Type the performer's name. Notes are optional.
+3. Under "Performance test", choose the test. Leave "Also record video" unticked: video slows the
+   pose detector down, and the tests measure its speed.
+4. Tap "Start recording". The panel closes, and a box near the top of the screen tells the performer
+   what to do. There is a 5-second countdown first, to walk back to the spot.
+5. Each test stops by itself when it is done, and the box disappears. The recording is then saved.
+
+To abandon a test: Details, then "■ Stop". Start that test again from the beginning; the script uses
+every finished run, so a stopped run is not wasted, but a complete one is better.
+
+Do not touch Prev, Restart or Skip during a test: the app skips poses by itself when needed.
+
+
+TEST 1: CORRECT FORM (do it 3 times)
+------------------------------------
+
+Choose "Test 1: Correct form".
+
+The performer does the whole form properly, exactly like practising, following the coach from pose 1
+to pose 22. Do not exaggerate or adjust to please the coach: do each pose the way the instructor does.
+
+If a pose is not recognised within 30 seconds, the app skips it by itself and counts it as a miss. The
+box shows how long is left on the current pose. Keep trying the pose correctly until then.
+
+After pose 22 the box says "Done!" and the recording stops. Take a short break, then do the next run.
+3 runs is the minimum; more runs (or a run by a second person) make the numbers more reliable.
+
+
+TEST 2: WRONG POSES (do it once)
+--------------------------------
+
+Choose "Test 2: Wrong poses".
+
+For every pose, the box says "Do it WRONG:" followed by ONE mistake, for example "Raise your left arm
+straight up above your head" or "Bend your right knee deeply". The performer copies the pose shown,
+but with that one mistake, clearly and for the whole time. Left and right mean the performer's own
+left and right.
+
+The app moves to the next pose every 10 seconds. If the coach says "Matched!" anyway, that is a result
+(a false match): don't fix anything, just carry on with the next pose's mistake.
+
+It takes about 4 minutes.
+
+
+TEST 3: SMOOTHNESS (do it once; wristbands on)
+----------------------------------------------
+
+Choose "Test 3: Smoothness (bands on)". First check in Details that both bands say Connected.
+
+The box shows one of three prompts at a time, in this order, twice (about 2 minutes in total):
+
+  STAND STILL     (15 s)  hold any pose and do not move your arms
+  MOVE SMOOTHLY   (25 s)  Tai Chi arm movements, done well: slow, continuous, relaxed
+  MOVE JERKILY    (25 s)  the same movements done badly: stop-start, sudden, stiff, shaky
+
+Switch as soon as the prompt changes. Do the movements with both arms. Jerky should look like a real
+beginner's mistake (rushed, stop-start), not wild flailing.
+
+
+TEST 4: ENDURANCE (do it once, last; about 15 minutes)
+------------------------------------------------------
+
+1. UNPLUG the tablet from the charger and the computer. The battery numbers are useless while it charges.
+2. Keep the wristbands on.
+3. Choose "Test 4: Endurance (unplugged)".
+
+Keep practising in front of the tablet: do the form again and again, with breaks if needed, but stay
+in view. Use the Prev, Restart and Skip buttons as normal if you like. Leave the app open the whole
+time: don't switch apps, and don't let the tablet sleep (the app keeps the screen on by itself).
+
+The box shows the time. It turns green at 10:00 (the target) and the recording stops by itself at 15:00.
+If the app crashes or closes before then, write down the time: that is a result too.
+
+
+GETTING THE RESULTS
+-------------------
+
+1. Plug the tablet into a computer with the repository, and in a terminal:
+       cd tAI-Chi_app
+       tablet.cmd pull          (Mac: ./tablet.sh pull)
+   The sessions are copied to the recordings folder in the repository.
+
+2. Go back to the repository's main folder and run:
+       cd ..
+       python measure_performance.py
+
+   It prints the tables and saves them to performance_results.md, ready to paste into the report.
+   It compares the coach at tolerances 1.0, 1.3 (what the app uses) and 1.6. For other values:
+       python measure_performance.py --tols 0.8 1.0 1.3 1.6 2.0
+
+The recordings folder is not on GitHub (it is large, and Test 1-4 sessions show the performer's
+movements). If someone else is running the script, share the recordings folder with them directly.
+
+
+WHAT THE NUMBERS MEAN (for writing the report)
+----------------------------------------------
+
+Table 1, pose detection
+  Pose hit rate     poses the coach passed / poses attempted, over all Test 1 runs
+  False matches     poses the coach passed / poses attempted in Test 2, where every pose was wrong
+  Time to match     how long a correctly done pose took to be recognised (median)
+  The 1.3 row is what the app really did. Other rows replay the same recordings with a different
+  tolerance. The script checks the replay against what the app did and prints how often they agree:
+  it should be close to 100%.
+  A note under the table says how many deliberate mistakes were really visible to the camera; a
+  "mistake" too small to see does not test much.
+
+Table 2, smoothness
+  Model, held-out   the accuracy measured when the model was trained (train_smoothness.py)
+  Live              the bands' decisions during Test 3 against what the performer was asked to do
+  Jerky caught      share of jerky movement the bands called jerky
+  False 'jerky'     share of smooth (or still) movement wrongly called jerky
+  The 'Jerky' message row is what the performer actually saw on screen.
+
+Table 3, system
+  Feedback latency  from the camera taking a frame to its feedback reaching the screen
+                    (median, 95th percentile = the slowest 1 in 20, and the worst)
+  Feedback rate     feedback updates per second
+  Run time, battery, temperature, and frame rate at the start and end of Test 4
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+
+- "Performance test" is missing from the Record dialog: the tablet has an old app. Redo step 1 of
+  BEFORE YOU START.
+- The script says "No performance-test sessions": the sessions were not pulled, or were recorded with
+  "No test" selected.
+- The script says the sessions "were recorded with different reference poses": someone changed the
+  poses (the workbook) after the app was installed. Run the script from the same version of the
+  repository the app was built from.
+- The smoothness table has no live row: the bands were not connected during Test 3, or their firmware
+  has no trained model (Details shows "not trained yet"). Fix that and redo Test 3.
+- Battery row says "plugged in during the test": redo Test 4 unplugged.

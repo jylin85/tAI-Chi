@@ -35,6 +35,9 @@ You can also copy `Download/tAI-Chi` over USB file transfer: plug the tablet in,
 | `camera.csv` | One row per analysed camera frame: the joint angles and all 33 body landmarks. About 9 rows per second on the team tablet. |
 | `imu.csv` | One row per IMU reading from either band. 20 per second per band. |
 | `haptics.csv` | One row per vibration sent to the bands: `time_ns` (shared clock) and `pattern` (7 = pose passed). The motor shakes the band for about half a second, so leave those moments out when training on `imu.csv`. `train_smoothness.py` does this by itself. Missing in sessions recorded before the bands had motors. |
+| `motion.csv` | One row per movement decision from a band's classifier, about 2 per second per band: `time_ns` (when it arrived), `side` (`L`/`R`), `label` (0 still, 1 smooth, 2 jerky, 255 no model on the band) and `confidence` (0–100). Missing in sessions recorded before December 2026. |
+| `events.csv` | What happened during the session: `time_ns`, `event`, `pose_index` (the pose the coach was on, -1 if not relevant) and `detail`. Events: `button_previous`, `button_restart`, `button_skip`, and for the performance tests `test_start`, `test_complete`, `auto_skip` (the app skipped a pose), `mistake` (the wrong-poses test asked for this mistake, detail `joint: what to do`) and `phase` (the smoothness test asked for `still`, `smooth` or `jerky` from here on). |
+| `battery.csv` | Every 30 s: the tablet's battery `tablet_pct`, `tablet_temp_c` and `plugged` (1 if charging), and each band's battery voltage `band_l_mv`, `band_r_mv` (-1 if unknown) |
 | `session.json` | Who, when, which device, the counts of rows, and video timing |
 
 ### Time
@@ -58,6 +61,13 @@ IMU times are the moment the **band took the reading**, converted from the band'
 | `wx_i, wy_i, wz_i` | Landmark `i` (0–32, [BlazePose numbering](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker#pose_landmarker_model)) in metres, centred between the hips. y points down. |
 | `ix_i, iy_i` | Landmark `i` in the upright, **unmirrored** camera image, as fractions of width and height (0–1) |
 | `vis_i` | How confident the detector is that landmark `i` is visible, 0–1 |
+| `analysed_ns` | When the detector and coach had finished with this frame |
+| `shown_ns` | When this frame's feedback was handed to the screen (drawn at the screen's next refresh, within 1/60 s) |
+| `coach_status` | The coach's verdict on this frame: `NO_PERSON`, `CANT_SEE`, `ADJUST`, `HOLDING` or `COMPLETE` |
+| `score` | The match score, 0–100 (70 is the edge of the allowed range). Empty when not computed. |
+| `pose_passed` | 1 in the frame where the pose at `pose_index` was held long enough and the coach moved on |
+
+The last five columns are missing in sessions recorded before December 2026.
 
 Left and right always mean the **performer's own** left and right.
 
@@ -88,7 +98,9 @@ The rows for the two bands are interleaved, so split them by `side`. If the band
 | `joint_names`, `landmark_count` | The column order used in `camera.csv` |
 | `camera_time_source` | See `time_ns` in `camera.csv` above |
 | `video_file`, `video_start_ns`, `video_duration_ns` | Video timing (see "Time" above) |
-| `video_error` | Present only if the video could not be recorded |
+| `video_error` | Present only if the video could not be recorded, or was turned off |
+| `test` | Which performance test this is (`correct_form`, `wrong_poses`, `smoothness`, `endurance`); absent for ordinary recordings. See `PERFORMANCE_TESTS.txt` in the repository. Test sessions are never used as training data. |
+| `tol_scale`, `reference_ids`, `video`, `give_up_s` | How the coach was set up: its tolerance scale, the reference poses in order, whether video was recorded, and after how many seconds the test skipped a pose |
 | `camera_frames`, `imu_readings_left`, `imu_readings_right` | How many rows each file has |
 
 ## Reading a session in Python

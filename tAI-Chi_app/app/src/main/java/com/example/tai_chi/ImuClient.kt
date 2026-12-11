@@ -74,6 +74,12 @@ class ImuClient(context: Context) {
     @Volatile var onReading: ((Side, Reading) -> Unit)? = null
 
     /**
+     * Called for every movement decision from a band's classifier (about twice a second), on a Bluetooth
+     * thread, with the time it arrived (elapsedRealtimeNanos). Used to record sessions; must return quickly.
+     */
+    @Volatile var onMotion: ((Side, Motion, Long) -> Unit)? = null
+
+    /**
      * [clock]: one line about time sync for the debug readout, or null before any data.
      * [battery]: the band's battery, or null if not known yet. [batterySupported] is false for bands
      * running firmware that does not report the battery.
@@ -290,6 +296,7 @@ class ImuClient(context: Context) {
                     val link = links.getValue(side)
                     link.motion = m
                     if (m.label == 2 && m.confidence >= JERKY_MIN_CONFIDENCE) link.lastJerkyMs = SystemClock.elapsedRealtime()
+                    onMotion?.invoke(side, m, arrivalNs)
                 }
             } else {
                 publish(side, value, arrivalNs)

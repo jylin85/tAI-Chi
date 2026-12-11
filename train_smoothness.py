@@ -62,7 +62,10 @@ def features(w):
 
 
 def label_of(meta):
-    """The class named in the session's notes (or performer), or None. Two different words = unclear = None."""
+    """The class named in the session's notes (or performer), or None. Two different words = unclear = None.
+    Performance-test sessions (PERFORMANCE_TESTS.txt) are never training data: they are how the model is tested."""
+    if meta.get("test"):
+        return None
     text = (meta.get("notes", "") + " " + meta.get("performer", "")).lower()
     found = [c for c in CLASSES if c in text or (c == "jerky" and "jerk" in text)]
     return found[0] if len(found) == 1 else None
@@ -222,7 +225,11 @@ def main():
         folder = os.path.join(args.recordings, name)
         if not os.path.exists(os.path.join(folder, "imu.csv")) or not os.path.exists(os.path.join(folder, "session.json")):
             continue
-        label = manual.get(name) or label_of(json.load(open(os.path.join(folder, "session.json"))))
+        meta = json.load(open(os.path.join(folder, "session.json")))
+        label = manual.get(name) or label_of(meta)
+        if meta.get("test") and name not in manual:
+            print(f"  {name:40s} skipped: performance test (measure_performance.py uses it)")
+            continue
         if label in (None, "skip"):
             print(f"  {name:40s} skipped: no label (put still / smooth / jerky in the notes, or use --label)")
             continue

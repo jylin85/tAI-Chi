@@ -2,6 +2,9 @@ package com.example.tai_chi
 
 import android.content.Context
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -72,18 +77,27 @@ fun RecordControls(
     }
 }
 
-/** Asks who is performing before a recording starts. The name is remembered for next time. */
+/**
+ * Asks who is performing, and whether this is one of the performance tests, before a recording starts.
+ * The name is remembered for next time. Video is off by default for tests: recording video slows the pose
+ * detector down, and the tests measure its speed.
+ */
 @Composable
-fun RecordDialog(onStart: (performer: String, notes: String) -> Unit, onDismiss: () -> Unit) {
+fun RecordDialog(
+    onStart: (performer: String, notes: String, test: PerfTest, video: Boolean) -> Unit,
+    onDismiss: () -> Unit,
+) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
     var performer by remember { mutableStateOf(prefs.getString(KEY_PERFORMER, "") ?: "") }
     var notes by remember { mutableStateOf("") }
+    var test by remember { mutableStateOf(PerfTest.NONE) }
+    var video by remember { mutableStateOf(true) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Record a session") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("Saves the video, the detected pose for every frame and both bands' readings to this tablet.")
                 OutlinedTextField(
                     value = performer, onValueChange = { performer = it },
@@ -93,6 +107,23 @@ fun RecordDialog(onStart: (performer: String, notes: String) -> Unit, onDismiss:
                     value = notes, onValueChange = { notes = it },
                     label = { Text("Notes, e.g. \"normal speed\", \"mistakes on purpose\"") },
                 )
+                Text("Performance test", fontWeight = FontWeight.Bold)
+                for (t in PerfTest.values()) {
+                    Row(
+                        Modifier.fillMaxWidth().clickable { test = t; video = t == PerfTest.NONE },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(selected = test == t, onClick = { test = t; video = t == PerfTest.NONE })
+                        Column {
+                            Text(t.label)
+                            Text(t.hint, fontSize = 12.sp, color = Color.Gray)
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth().clickable { video = !video }, verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = video, onCheckedChange = { video = it })
+                    Text("Also record video (slows the pose detector down)")
+                }
             }
         },
         confirmButton = {
@@ -100,7 +131,7 @@ fun RecordDialog(onStart: (performer: String, notes: String) -> Unit, onDismiss:
                 enabled = performer.isNotBlank(),
                 onClick = {
                     prefs.edit().putString(KEY_PERFORMER, performer.trim()).apply()
-                    onStart(performer, notes)
+                    onStart(performer, notes, test, video)
                 },
             ) { Text("Start recording") }
         },

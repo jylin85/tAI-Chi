@@ -25,7 +25,9 @@ import kotlin.math.roundToLong
 /**
  * Records a practice session as training data: every camera frame's pose (camera.csv), every IMU
  * reading from both bands (imu.csv), and a description of the session (session.json). The video
- * itself is recorded by CameraX into the same folder (see MainActivity).
+ * itself is recorded by CameraX into the same folder (see MainActivity). For the performance tests
+ * (PERFORMANCE_TESTS.txt) it also keeps the bands' movement decisions (motion.csv), what the app and
+ * the performer did (events.csv) and the tablet's battery (battery.csv).
  *
  * While recording, files are written to the app's private folder. When a session is finished (and its
  * video has been saved), the folder is moved to the tablet's public Download/tAI-Chi/ folder, where the
@@ -60,6 +62,9 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
     private var camera: BufferedWriter? = null      // io thread only
     private var imuOut: BufferedWriter? = null      // io thread only
     private var hapticOut: BufferedWriter? = null   // io thread only
+    private var motionOut: BufferedWriter? = null   // io thread only
+    private var eventOut: BufferedWriter? = null    // io thread only
+    private var batteryOut: BufferedWriter? = null  // io thread only
     private var meta = JSONObject()                 // io thread only
     private var cameraTimeSource: String? = null    // io thread only
 
@@ -70,8 +75,11 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
     val isRecording: Boolean get() = session != null
     val current: Session? get() = session
 
-    /** Starts a new session folder. [performer] and [notes] are saved in session.json. */
-    fun start(performer: String, notes: String, nowNs: Long): Session {
+    /**
+     * Starts a new session folder. [performer] and [notes] are saved in session.json, and so is every
+     * entry of [info] (e.g. which performance test this is, the coach's tolerance, the reference pose ids).
+     */
+    fun start(performer: String, notes: String, nowNs: Long, info: Map<String, Any?> = emptyMap()): Session {
         check(session == null) { "already recording" }
         val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
         val safeName = performer.trim().replace(Regex("[^A-Za-z0-9_-]+"), "_").trim('_').ifEmpty { "unknown" }
@@ -89,6 +97,11 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
                 newLine()
             }
             hapticOut = File(dir, "haptics.csv").bufferedWriter().apply { write("time_ns,pattern"); newLine() }
+            motionOut = File(dir, "motion.csv").bufferedWriter().apply { write("time_ns,side,label,confidence"); newLine() }
+            eventOut = File(dir, "events.csv").bufferedWriter().apply { write("time_ns,event,pose_index,detail"); newLine() }
+            batteryOut = File(dir, "battery.csv").bufferedWriter().apply {
+                write("time_ns,tablet_pct,tablet_temp_c,plugged,band_l_mv,band_r_mv"); newLine()
+            }
             meta = JSONObject().apply {
                 put("format_version", 1)
                 put("session_id", id)
@@ -102,14 +115,19 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
                 put("app_version", appVersion)
                 put("joint_names", JSONArray(POSE_JOINT_NAMES))
                 put("landmark_count", POSE_LANDMARK_COUNT)
+                for ((k, v) in info) put(k, if (v is List<*>) JSONArray(v) else v)
             }
             writeMeta(dir)
         }
         return s
     }
 
-    /** One analysed camera frame. [receivedNs] is when the frame reached the analyser. */
-    fun frame(receivedNs: Long, f: PoseFrame?) {
+    /**
+     * One analysed camera frame. [receivedNs]: when the frame reached the analyser. [analysedNs]: when the
+     * detector and coach had finished with it. [shownNs]: when its feedback was handed to the screen (the
+     * screen draws it at its next refresh, within 1/60 s).
+     */
+    fun frame(receivedNs: Long, f: PoseFrame?, analysedNs: Long = -1, shownNs: Long = -1) {
         if (f == null || session == null) return
         frames.incrementAndGet()
         post {
@@ -133,6 +151,9 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
                 appendFloats(sb, f.image, i * 2, 2)
                 appendFloats(sb, f.visibility, i, 1)
             }
+            sb.append(',').append(analysedNs).append(',').append(shownNs).append(',').append(f.status).append(',')
+            if (!f.score.isNaN()) sb.append((f.score * 10).roundToLong() / 10.0)
+            sb.append(',').append(if (f.posePassed) 1 else 0)
             w.write(sb.toString()); w.newLine()
         }
     }
@@ -163,6 +184,39 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
             w.write("$timeNs,$pattern"); w.newLine()
         }
     }
+
+    /** A movement decision from a band's classifier (0 still, 1 smooth, 2 jerky), arrived at [timeNs]. */
+    fun motion(side: ImuClient.Side, m: ImuClient.Motion, timeNs: Long) {
+        if (session == null) return
+        post {
+            val w = motionOut ?: return@post
+            w.write("$timeNs,${if (side == ImuClient.Side.LEFT) "L" else "R"},${m.label},${m.confidence}"); w.newLine()
+        }
+    }
+
+    /**
+     * Something that happened, for events.csv: a button press, a test step ("auto_skip", "phase", ...).
+     * [poseIndex] is the pose the coach was on (-1 if not relevant). [detail] must not contain line breaks.
+     */
+    fun event(timeNs: Long, name: String, poseIndex: Int = -1, detail: String = "") {
+        if (session == null) return
+        post {
+            val w = eventOut ?: return@post
+            w.write("$timeNs,$name,$poseIndex,${csvField(detail)}"); w.newLine()
+        }
+    }
+
+    /** The tablet's battery (percent, temperature, plugged in) and the bands' battery voltage (-1 if unknown). */
+    fun battery(timeNs: Long, pct: Int, tempC: Double, plugged: Boolean, bandLMv: Int, bandRMv: Int) {
+        if (session == null) return
+        post {
+            val w = batteryOut ?: return@post
+            w.write("$timeNs,$pct,$tempC,${if (plugged) 1 else 0},$bandLMv,$bandRMv"); w.newLine()
+        }
+    }
+
+    private fun csvField(s: String): String =
+        if (s.any { it == ',' || it == '"' }) "\"" + s.replace("\"", "\"\"") + "\"" else s
 
     /** Call right after [start] if a video recording is being started for this session. */
     fun expectVideo(sessionId: String) = post { pending[sessionId]?.videoPending = true }
@@ -203,6 +257,9 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
             camera?.close(); camera = null
             imuOut?.close(); imuOut = null
             hapticOut?.close(); hapticOut = null
+            motionOut?.close(); motionOut = null
+            eventOut?.close(); eventOut = null
+            batteryOut?.close(); batteryOut = null
             meta.put("status", "complete")
             meta.put("ended_ns", nowNs)
             meta.put("duration_s", (nowNs - s.startedNs) / 1e9)
@@ -304,6 +361,7 @@ class SessionRecorder(private val context: Context, private val appVersion: Stri
         for (i in 0 until POSE_LANDMARK_COUNT) {
             sb.append(",wx_$i,wy_$i,wz_$i,ix_$i,iy_$i,vis_$i")
         }
+        sb.append(",analysed_ns,shown_ns,coach_status,score,pose_passed")
         return sb.toString()
     }
 }

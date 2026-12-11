@@ -11,8 +11,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.activity.compose.BackHandler
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
+import android.os.BatteryManager
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
@@ -144,6 +147,9 @@ class MainActivity : ComponentActivity() {
     }
 }
 
+/** Multiplies every joint tolerance of the coach (>1 is more forgiving). Saved with each recording as tol_scale. */
+private const val LIVE_TOL_SCALE = 1.3
+
 @Composable
 private fun TaiChiCameraScreen() {
     val context = LocalContext.current
@@ -164,7 +170,7 @@ private fun TaiChiCameraScreen() {
     // camera pane can take exactly that shape instead of showing black bars.
     var cameraAspect by remember { mutableFloatStateOf(4f / 3f) }
     val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
-    val engine: PoseFeedbackEngine = remember { MediaPipePoseFeedbackEngine(context, tolScale = 1.3) }
+    val engine: PoseFeedbackEngine = remember { MediaPipePoseFeedbackEngine(context, tolScale = LIVE_TOL_SCALE) }
 
     val imu = remember { ImuClient(context) }
 
@@ -185,17 +191,30 @@ private fun TaiChiCameraScreen() {
     var session by remember { mutableStateOf<SessionRecorder.Session?>(null) }
     var recordMessage by remember { mutableStateOf<String?>(null) }
     var showRecordDialog by remember { mutableStateOf(false) }
+    var activeTest by remember { mutableStateOf(PerfTest.NONE) }
+    var testOverlay by remember { mutableStateOf<TestOverlayState?>(null) }
     var nowNs by remember { mutableLongStateOf(0L) }
     LaunchedEffect(session) {
         while (session != null) { nowNs = SystemClock.elapsedRealtimeNanos(); delay(500) }
     }
 
-    fun startRecording(performer: String, notes: String) {
-        val s = recorder.start(performer, notes, SystemClock.elapsedRealtimeNanos())
+    fun startRecording(performer: String, notes: String, test: PerfTest, withVideo: Boolean) {
+        val info = mapOf(
+            "test" to test.id.ifEmpty { null },
+            "tol_scale" to LIVE_TOL_SCALE,
+            "reference_ids" to engine.poseIds(),
+            "video" to withVideo,
+        ) + testInfo(test)
+        val s = recorder.start(performer, notes, SystemClock.elapsedRealtimeNanos(), info)
+        activeTest = test
         session = s
         nowNs = s.startedNs
         recordMessage = null
         activity.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LOCKED   // turning would end the session
+        if (!withVideo) {
+            recorder.videoUnavailable(s.id, "video turned off for this recording")
+            return
+        }
         val vc = videoCapture
         if (vc == null) {
             recorder.videoUnavailable(s.id, "this tablet cannot record video while the pose detector runs")
@@ -230,6 +249,25 @@ private fun TaiChiCameraScreen() {
             "${recorder.frames.get()} frames · IMU L ${recorder.imuLeft.get()} / R ${recorder.imuRight.get()}…"
     }
 
+    // Tablet battery (and the bands' battery voltage) for battery.csv.
+    fun logBattery() {
+        val b = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+        val level = b?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
+        val scale = b?.getIntExtra(BatteryManager.EXTRA_SCALE, 100) ?: 100
+        val pct = if (level >= 0 && scale > 0) level * 100 / scale else -1
+        val tempC = (b?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -10) ?: -10) / 10.0
+        val plugged = (b?.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) ?: 0) != 0
+        recorder.battery(SystemClock.elapsedRealtimeNanos(), pct, tempC, plugged,
+            imu.left.value.battery?.millivolts ?: -1, imu.right.value.battery?.millivolts ?: -1)
+    }
+
+    // Guides the performer through a performance test (TestProtocol.kt) while a session is recorded.
+    // Cancelled when the recording stops, whether the test finished it or Stop was pressed.
+    LaunchedEffect(session) {
+        if (session == null) return@LaunchedEffect
+        runPerformanceTest(activeTest, engine, recorder, ::logBattery, { testOverlay = it }) { stopRecording() }
+    }
+
     DisposableEffect(Unit) {
         recorder.onSaved = { id, location ->
             activity.runOnUiThread {
@@ -239,10 +277,12 @@ private fun TaiChiCameraScreen() {
         }
         recorder.moveLeftovers()
         imu.onReading = { side, r -> recorder.imu(side, r) }
+        imu.onMotion = { side, m, t -> recorder.motion(side, m, t) }
         imu.start()
         onDispose {
             if (recorder.isRecording) { activeVideo?.stop(); recorder.stop(SystemClock.elapsedRealtimeNanos()) }
             imu.onReading = null
+            imu.onMotion = null
             imu.stop()
             recorder.close()
             engine.close()
@@ -305,8 +345,8 @@ private fun TaiChiCameraScreen() {
                                                 else image.height.toFloat() / image.width
                                             try {
                                                 val latest = engine.analyze(image)
+                                                val analysedNs = SystemClock.elapsedRealtimeNanos()
                                                 val frame = engine.lastFrame()
-                                                recorder.frame(receivedNs, frame)
                                                 // One buzz on both wristbands when a pose has been held correctly.
                                                 if (frame?.posePassed == true) {
                                                     imu.vibrate(ImuClient.HapticPattern.POSE_PASSED)
@@ -318,6 +358,8 @@ private fun TaiChiCameraScreen() {
                                                     if (reference != null) pinnedReference = reference
                                                     feedback.clear()
                                                     feedback.addAll(latest)
+                                                    // Recorded here, so the row has when the feedback reached the screen.
+                                                    recorder.frame(receivedNs, frame, analysedNs, SystemClock.elapsedRealtimeNanos())
                                                 }
                                             } catch (e: Exception) {
                                                 activity.runOnUiThread {
@@ -386,9 +428,9 @@ private fun TaiChiCameraScreen() {
                     .tutorialAnchor(tutorialAnchors, TutorialTarget.INSTRUCTION)
             )
             BottomBar(
-                onPrev = { engine.previous() },
-                onRestart = { engine.restart() },
-                onSkip = { engine.next() },
+                onPrev = { recorder.event(SystemClock.elapsedRealtimeNanos(), "button_previous", engine.poseIndex()); engine.previous() },
+                onRestart = { recorder.event(SystemClock.elapsedRealtimeNanos(), "button_restart", engine.poseIndex()); engine.restart() },
+                onSkip = { recorder.event(SystemClock.elapsedRealtimeNanos(), "button_skip", engine.poseIndex()); engine.next() },
                 onHelp = { showTutorial = true },
                 onDetails = { showDetails = true },
                 imuLeft = imu.left.value,
@@ -411,9 +453,17 @@ private fun TaiChiCameraScreen() {
             }
         }
 
+        testOverlay?.let {
+            TestOverlay(it, Modifier.align(Alignment.TopCenter).padding(top = 140.dp, start = 16.dp, end = 16.dp))
+        }
+
         if (showRecordDialog) {
             RecordDialog(
-                onStart = { performer, notes -> showRecordDialog = false; startRecording(performer, notes) },
+                onStart = { performer, notes, test, video ->
+                    showRecordDialog = false
+                    if (test != PerfTest.NONE) showDetails = false   // the performer needs to see the prompts
+                    startRecording(performer, notes, test, video)
+                },
                 onDismiss = { showRecordDialog = false },
             )
         }

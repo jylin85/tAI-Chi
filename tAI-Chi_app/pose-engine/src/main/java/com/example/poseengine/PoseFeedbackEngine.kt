@@ -31,6 +31,15 @@ interface PoseFeedbackEngine {
      * Call it on the same thread right after [analyze]. Null if the engine does not provide it.
      */
     fun lastFrame(): PoseFrame? = null
+
+    /** The pose the coach is on (0-based; equals the number of poses once the routine is complete), or -1. */
+    fun poseIndex(): Int = -1
+
+    /** The reference poses' ids (e.g. "M02.1"), in order. Empty if the engine has no reference yet. */
+    fun poseIds(): List<String> = emptyList()
+
+    /** A clearly wrong version of pose [index], for the wrong-poses performance test. Null if none. */
+    fun deliberateMistake(index: Int): DeliberateMistake? = null
 }
 
 /** Names of the joint angles in [PoseFrame.angles], in order. */
@@ -50,6 +59,8 @@ const val POSE_LANDMARK_COUNT = 33
  * @param visibility per-landmark visibility, 0..1
  * @param posePassed true only for the frame in which the user finished holding a pose correctly and the
  *   coach moved on (never for the Skip button). The app uses it to buzz the wristbands.
+ * @param status the coach's verdict on this frame: NO_PERSON, CANT_SEE, ADJUST, HOLDING or COMPLETE
+ * @param score the match score, 0-100 (70 = edge of the allowed range), NaN when not computed
  */
 class PoseFrame(
     val imageTimestampNs: Long,
@@ -60,6 +71,8 @@ class PoseFrame(
     val image: FloatArray?,
     val visibility: FloatArray?,
     val posePassed: Boolean = false,
+    val status: String = "",
+    val score: Double = Double.NaN,
 )
 
 /**
