@@ -155,8 +155,7 @@ def build_kfs(data, tracks, exclude, cfg, window=0.3):
 def run_coach(t, M, kfs, hold_scale=1.0, give_up_s=20.0, dwell_s=0.0):
     """Sequential coach over a match matrix M[frame, kf]. Keyframes with no target are skipped. A pose not
     matched within give_up_s is skipped (like a student pressing Skip), so one miss doesn't end the run.
-    After a pose is passed, the next one cannot start its hold for dwell_s seconds, or until the pose just
-    passed stops matching (as the app's coach does)."""
+    After a pose is passed, the next one cannot start its hold for dwell_s seconds (as the app's coach does)."""
     idx, hold_start, entered = 0, None, t[0]
     log = []  # (kf index, 'matched'/'skipped', time)
     n = len(kfs)
@@ -165,8 +164,7 @@ def run_coach(t, M, kfs, hold_scale=1.0, give_up_s=20.0, dwell_s=0.0):
     for f in range(len(t)):
         if idx >= n:
             break
-        ready = t[f] - entered >= dwell_s or idx == 0 or not M[f, idx - 1]   # waited, or left the pose passed
-        if M[f, idx] and ready:
+        if M[f, idx] and t[f] - entered >= dwell_s:
             hold_start = t[f] if hold_start is None else hold_start
             if t[f] - hold_start >= kfs[idx]["hold_s"] * hold_scale:
                 log.append((idx, "matched", t[f])); idx += 1; hold_start, entered = None, t[f]

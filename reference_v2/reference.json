@@ -160,8 +160,8 @@
     32.6,
     12.0,
     16.2,
-    12.0,
-    12.0
+    19.0,
+    18.0
    ],
    "weight": [
     1.0,
@@ -272,8 +272,8 @@
     12.0,
     16.8,
     15.7,
-    12.0,
-    12.0
+    15.0,
+    17.0
    ],
    "weight": [
     1.0,
@@ -468,8 +468,8 @@
     25.0,
     18.0,
     18.0,
-    18.0,
-    14.5
+    22.0,
+    26.0
    ],
    "weight": [
     1.0,
@@ -479,7 +479,7 @@
     1.0,
     1.0,
     1.0,
-    1.0
+    0.0
    ],
    "n_videos_per_joint": [
     2,
@@ -686,14 +686,14 @@
     163.8
    ],
    "tol": [
+    23.4,
+    23.4,
+    23.4,
+    15.6,
     18.0,
-    18.0,
-    18.0,
-    12.0,
-    13.9,
-    12.0,
-    24.6,
-    12.0
+    15.6,
+    32.0,
+    15.0
    ],
    "weight": [
     1.0,
@@ -701,7 +701,7 @@
     1.0,
     1.0,
     0.5,
-    0.5,
+    0.0,
     0.5,
     0.5
    ],
@@ -778,120 +778,8 @@
    ]
   },
   {
-   "id": "M04.3",
-   "index": 7,
-   "movement_no": 4,
-   "movement_name": "Grasp the Bird's tail",
-   "sub_name": "Press",
-   "hold_s": 0.25,
-   "instruction": "After your hands come back, move your hands towards your chest while pressing your palms together. Push forwards with your hands still pressed together",
-   "key_points": "Pressing your palms together is very important.",
-   "mistakes": "Hands aren't together",
-   "target": [
-    null,
-    92.8,
-    null,
-    68.4,
-    156.0,
-    170.9,
-    152.0,
-    160.2
-   ],
-   "tol": [
-    null,
-    18.0,
-    null,
-    17.2,
-    12.0,
-    12.0,
-    16.2,
-    17.7
-   ],
-   "weight": [
-    1.0,
-    1.0,
-    1.0,
-    1.0,
-    0.5,
-    0.5,
-    0.5,
-    0.5
-   ],
-   "n_videos_per_joint": [
-    0,
-    2,
-    0,
-    3,
-    3,
-    3,
-    3,
-    4
-   ],
-   "cues": [],
-   "thumbnail": "thumbs/M04.3.jpg",
-   "thumbnail_flip": true,
-   "sources": [
-    {
-     "video": "V1",
-     "time": 44.0,
-     "angles": [
-      81.8,
-      null,
-      38.6,
-      null,
-      143.3,
-      170.9,
-      152.0,
-      154.9
-     ]
-    },
-    {
-     "video": "V2",
-     "time": 55.0,
-     "angles": [
-      153.4,
-      105.4,
-      87.6,
-      77.0,
-      158.3,
-      152.8,
-      137.0,
-      133.3
-     ]
-    },
-    {
-     "video": "V3",
-     "time": 89.0,
-     "angles": [
-      null,
-      88.8,
-      null,
-      68.4,
-      null,
-      172.3,
-      null,
-      172.5
-     ]
-    },
-    {
-     "video": "V4",
-     "time": 73.0,
-     "angles": [
-      null,
-      96.8,
-      null,
-      56.2,
-      156.0,
-      127.5,
-      160.1,
-      165.6
-     ]
-    }
-   ]
-  },
-  {
    "id": "M04.4",
-   "index": 8,
+   "index": 7,
    "movement_no": 4,
    "movement_name": "Grasp the Bird's tail",
    "sub_name": "Push",
@@ -917,7 +805,7 @@
     22.0,
     17.2,
     12.0,
-    12.0
+    16.0
    ],
    "weight": [
     1.0,
@@ -1003,7 +891,7 @@
   },
   {
    "id": "M05.3",
-   "index": 9,
+   "index": 8,
    "movement_no": 5,
    "movement_name": "Single whip",
    "sub_name": "",
@@ -1012,24 +900,24 @@
    "key_points": "When your hands sweep across, keep your arms extended and your palms down. Right hand: it should be just behind your shoulder, and look like a peacock's beak. Left hand: lead with your hand's pisaform.",
    "mistakes": "Make sure your right arm is slightly behind the shoulder",
    "target": [
-    145.7,
-    157.6,
-    85.0,
-    96.2,
-    145.3,
-    154.2,
-    145.9,
-    157.0
+    133.3,
+    142.7,
+    79.1,
+    76.4,
+    141.7,
+    170.9,
+    156.8,
+    159.9
    ],
    "tol": [
-    13.1,
     18.0,
-    12.0,
     18.0,
-    24.6,
-    12.0,
-    31.9,
-    19.0
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0
    ],
    "weight": [
     1.0,
@@ -1042,14 +930,14 @@
     0.5
    ],
    "n_videos_per_joint": [
-    4,
-    2,
-    4,
-    2,
-    4,
-    3,
-    3,
-    3
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
    ],
    "cues": [],
    "thumbnail": "thumbs/M05.3.jpg",
@@ -1110,12 +998,26 @@
       129.9,
       146.9
      ]
+    },
+    {
+     "video": "V5",
+     "time": 61.0,
+     "angles": [
+      133.3,
+      142.7,
+      79.1,
+      76.4,
+      141.7,
+      170.9,
+      156.8,
+      159.9
+     ]
     }
    ]
   },
   {
    "id": "M06.2",
-   "index": 10,
+   "index": 9,
    "movement_no": 6,
    "movement_name": "Step Forward and Raise Hands",
    "sub_name": "",
@@ -1141,7 +1043,7 @@
     12.0,
     18.0,
     12.0,
-    18.0
+    23.0
    ],
    "weight": [
     1.0,
@@ -1151,7 +1053,7 @@
     0.5,
     0.5,
     1.0,
-    1.0
+    0.0
    ],
    "n_videos_per_joint": [
     2,
@@ -1213,7 +1115,7 @@
   },
   {
    "id": "M07.2",
-   "index": 11,
+   "index": 10,
    "movement_no": 7,
    "movement_name": "White Crane Spreads Wings",
    "sub_name": "",
@@ -1225,7 +1127,7 @@
     146.1,
     144.9,
     26.8,
-    115.6,
+    100.0,
     148.6,
     158.5,
     156.2,
@@ -1235,7 +1137,7 @@
     18.0,
     12.0,
     18.0,
-    18.6,
+    25.0,
     13.9,
     12.0,
     21.9,
@@ -1325,7 +1227,7 @@
   },
   {
    "id": "M08.3",
-   "index": 12,
+   "index": 11,
    "movement_no": 8,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "",
@@ -1351,7 +1253,7 @@
     24.7,
     23.0,
     21.2,
-    12.0
+    16.0
    ],
    "weight": [
     1.0,
@@ -1437,7 +1339,7 @@
   },
   {
    "id": "M09.2",
-   "index": 13,
+   "index": 12,
    "movement_no": 9,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "",
@@ -1456,14 +1358,14 @@
     158.3
    ],
    "tol": [
-    12.0,
+    26.0,
     18.0,
     22.0,
     18.0,
     18.5,
-    12.0,
-    12.0,
-    13.2
+    16.0,
+    22.0,
+    18.0
    ],
    "weight": [
     1.0,
@@ -1549,7 +1451,7 @@
   },
   {
    "id": "M010.2",
-   "index": 14,
+   "index": 13,
    "movement_no": 10,
    "movement_name": "Left Brush Knee and Push 1",
    "sub_name": "",
@@ -1575,7 +1477,7 @@
     19.2,
     24.4,
     26.7,
-    18.0
+    22.0
    ],
    "weight": [
     1.0,
@@ -1661,7 +1563,7 @@
   },
   {
    "id": "M011.3",
-   "index": 15,
+   "index": 14,
    "movement_no": 11,
    "movement_name": "Right Brush Knee and Push 2",
    "sub_name": "",
@@ -1672,7 +1574,7 @@
    "target": [
     136.9,
     142.4,
-    83.9,
+    65.0,
     29.9,
     158.6,
     136.2,
@@ -1682,12 +1584,12 @@
    "tol": [
     12.0,
     18.0,
-    12.0,
+    22.0,
     18.0,
     12.0,
     12.0,
-    18.0,
-    13.1
+    27.0,
+    17.0
    ],
    "weight": [
     1.0,
@@ -1773,7 +1675,7 @@
   },
   {
    "id": "M012.3",
-   "index": 16,
+   "index": 15,
    "movement_no": 12,
    "movement_name": "Left Brush Knee and Push 3",
    "sub_name": "",
@@ -1799,7 +1701,7 @@
     16.6,
     13.7,
     30.7,
-    12.0
+    25.0
    ],
    "weight": [
     1.0,
@@ -1885,7 +1787,7 @@
   },
   {
    "id": "M013.2",
-   "index": 17,
+   "index": 16,
    "movement_no": 13,
    "movement_name": "Hand Strums the Lute",
    "sub_name": "",
@@ -1904,12 +1806,12 @@
     147.3
    ],
    "tol": [
-    12.0,
+    33.0,
     18.0,
     22.0,
     18.0,
-    12.6,
-    12.0,
+    26.0,
+    22.0,
     13.4,
     18.0
    ],
@@ -1997,7 +1899,7 @@
   },
   {
    "id": "M014.1",
-   "index": 18,
+   "index": 17,
    "movement_no": 14,
    "movement_name": "Left Brush Knee and Push",
    "sub_name": "",
@@ -2022,8 +1924,8 @@
     12.0,
     12.0,
     15.2,
-    12.0,
-    12.0
+    31.0,
+    25.0
    ],
    "weight": [
     1.0,
@@ -2109,7 +2011,7 @@
   },
   {
    "id": "M015.4",
-   "index": 19,
+   "index": 18,
    "movement_no": 15,
    "movement_name": "Twist, Deflect, Step, Parry and Punch",
    "sub_name": "",
@@ -2135,7 +2037,7 @@
     31.4,
     18.0,
     32.6,
-    18.0
+    29.0
    ],
    "weight": [
     0.5,
@@ -2221,7 +2123,7 @@
   },
   {
    "id": "M016.2",
-   "index": 20,
+   "index": 19,
    "movement_no": 16,
    "movement_name": "Apparent Close Up, Push",
    "sub_name": "",
@@ -2247,7 +2149,7 @@
     18.0,
     23.7,
     25.9,
-    12.2
+    18.0
    ],
    "weight": [
     1.0,
@@ -2333,7 +2235,7 @@
   },
   {
    "id": "M017.2",
-   "index": 21,
+   "index": 20,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Hands cross",
@@ -2359,7 +2261,7 @@
     12.0,
     19.9,
     14.7,
-    12.0
+    14.0
    ],
    "weight": [
     1.0,
@@ -2445,7 +2347,7 @@
   },
   {
    "id": "M017.3",
-   "index": 22,
+   "index": 21,
    "movement_no": 17,
    "movement_name": "Cross Hands",
    "sub_name": "Opening stance",
